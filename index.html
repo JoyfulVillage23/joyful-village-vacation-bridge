@@ -1,0 +1,467 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Joyful Village Vacation Bridge</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: purple hero with level tabs, then name and streak, the two month calendars, a day dialog, materials, resources and a copyable summary. Category colors follow the printed legend. */
+:root{
+  --bg:#f7f5fc; --surface:#ffffff; --ink:#26164a; --muted:#645b80; --line:#ded7ee;
+  --brand:#5b1fa3; --on-brand:#ffffff; --hero:#5b1fa3; --yellow:#f7c80f; --on-yellow:#2b1650;
+  --songs:#6a2bb8; --rel:#0b8a34; --mind:#d5232a; --video:#d96f00; --goals:#0b4fb8; --on-cat:#ffffff;
+  --display:"Fredoka","Nunito",system-ui,sans-serif; --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#140e26; --surface:#1e1639; --ink:#f0ebfb; --muted:#a59dbf; --line:#35294f;
+    --brand:#c4a2fb; --on-brand:#150f27; --hero:#2c1560;
+    --songs:#bd92ff; --rel:#4ccb7c; --mind:#ff7479; --video:#ffa44d; --goals:#74a8ff; --on-cat:#150f27;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#140e26; --surface:#1e1639; --ink:#f0ebfb; --muted:#a59dbf; --line:#35294f;
+  --brand:#c4a2fb; --on-brand:#150f27; --hero:#2c1560;
+  --songs:#bd92ff; --rel:#4ccb7c; --mind:#ff7479; --video:#ffa44d; --goals:#74a8ff; --on-cat:#150f27;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);padding-bottom:3rem}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.15}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hero{background:var(--hero);color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 1.25rem);padding-bottom:1.4rem}
+.brand{margin:0;font:700 1rem var(--display);letter-spacing:.04em;color:var(--yellow)}
+.hero h1{font-size:clamp(2rem,7vw,3.2rem);font-weight:700;margin-top:.1rem}
+.sub{margin:.3rem 0 1rem;opacity:.9;min-height:1.4em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{padding:.5rem .95rem;border-radius:999px;border:2px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font-weight:800;font-size:.92rem}
+.tab:hover{background:rgba(255,255,255,.14)}
+.tab[aria-current="page"]{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)}
+.tab:focus-visible{outline-color:#fff}
+main{display:flex;flex-direction:column;gap:2rem;padding-top:1.6rem}
+.lead{margin:.3rem 0 0;color:var(--muted);max-width:62ch}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:1rem}
+.level{display:flex;flex-direction:column;gap:.35rem;padding:1.1rem;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);text-decoration:none}
+.level:hover{border-color:var(--brand)}
+.level b{font:700 1.35rem var(--display)}
+.level .age{font-weight:800;color:var(--brand)}
+.level span.go{margin-top:auto;font-weight:800;color:var(--brand)}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:1.1rem}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:.85rem;color:var(--muted)}
+input[type=text],textarea{font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:.55rem .7rem;width:100%;min-width:0}
+textarea{resize:vertical;min-height:88px}
+.streak{display:flex;flex-direction:column;justify-content:center;gap:.4rem}
+.streak h2{font-size:1rem;color:var(--muted);font-weight:600}
+.streak .num{font:700 3rem/1 var(--display);color:var(--brand);font-variant-numeric:tabular-nums}
+.streak .num small{font-size:1.1rem;color:var(--muted);font-weight:600}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:999px;transition:width .3s}
+details.card>summary{cursor:pointer;font:700 1.15rem var(--display);list-style-position:inside}
+details.card[open]>summary{margin-bottom:.6rem}
+ol.steps{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:.35rem}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:.3rem .7rem .3rem .5rem;border-radius:999px;font-weight:800;font-size:.9rem;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface));border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line))}
+.chip svg{width:20px;height:20px}
+.songs{--c:var(--songs)} .rel{--c:var(--rel)} .mind{--c:var(--mind)} .video{--c:var(--video)} .goals{--c:var(--goals)}
+.months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:.8rem}
+.month h3{font-size:1.4rem;margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wd{text-align:center;font-size:.72rem;font-weight:800;color:var(--muted);padding-bottom:2px}
+.day{position:relative;display:flex;align-items:center;justify-content:center;min-height:64px;padding:14px 2px 4px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 11%,var(--surface));color:var(--c);font:inherit;cursor:pointer}
+.day:hover{background:color-mix(in srgb,var(--c) 22%,var(--surface))}
+.day svg{width:26px;height:26px}
+.day .n{position:absolute;top:3px;left:6px;font-size:.72rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.day .sg{position:absolute;bottom:2px;right:5px;font-size:.66rem;font-weight:800}
+.day[data-done="true"]{background:var(--c);border-color:var(--c);color:var(--on-cat)}
+.day[data-done="true"] .n{color:var(--on-cat)}
+.day.off{background:transparent;border:1px dashed var(--line);color:var(--muted);cursor:default}
+.day.off .n{color:var(--muted);font-weight:600}
+.day.blank{border:0;background:none;cursor:default}
+.day.today{box-shadow:0 0 0 2.5px var(--surface),0 0 0 4.5px var(--ink)}
+.note{margin:.6rem 0 0;font-size:.85rem;color:var(--muted)}
+.materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.materials ul{margin:.5rem 0 0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.25rem}
+.bhc{background:color-mix(in srgb,var(--brand) 9%,var(--surface))}
+.bhc h3{font-size:1.15rem;margin-bottom:.4rem}
+.bhc ol{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:.25rem}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:.8rem}
+.rcard{display:flex;flex-direction:column;gap:.2rem;padding:.9rem 1rem;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none}
+.rcard small{font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.7rem}
+.rcard b{font:600 1.05rem var(--display)}
+a.rcard:hover{border-color:var(--brand)}
+.rcard .lk{font-weight:800;color:var(--brand);font-size:.9rem}
+.rcard.soon{border-style:dashed;color:var(--muted)}
+.btn{font:800 .95rem var(--body);padding:.6rem 1.1rem;border-radius:999px;border:2px solid var(--brand);background:var(--brand);color:var(--on-brand);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn.warn{border-color:var(--mind);color:var(--mind);background:transparent}
+.btn.warn.armed{background:var(--mind);color:var(--on-cat)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:.7rem}
+#sumtxt{min-height:170px;font:600 .85rem/1.45 ui-monospace,Menlo,Consolas,monospace}
+.flash{font-weight:800;color:var(--rel)}
+dialog{border:0;padding:0;border-radius:20px;width:calc(100% - 24px);max-width:580px;max-height:calc(100dvh - 24px);overflow:auto;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,10,40,.6)}
+.dh{display:flex;align-items:center;gap:12px;padding:1rem 1.1rem;background:color-mix(in srgb,var(--c) 15%,var(--surface));border-bottom:1.5px solid color-mix(in srgb,var(--c) 40%,var(--line))}
+.dh .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--c);color:var(--on-cat);flex:none}
+.dh .ic svg{width:26px;height:26px}
+.dh h2{font-size:1.25rem}
+.dh p{margin:0;font-weight:800;color:var(--c);font-size:.9rem}
+.dh .x{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:700 1.2rem var(--body);cursor:pointer}
+.db{display:flex;flex-direction:column;gap:12px;padding:1rem 1.1rem 1.2rem}
+.hint{margin:0;color:var(--muted);font-weight:700;font-size:.9rem}
+.item{display:flex;flex-direction:column;gap:8px;padding:.7rem .8rem;border-radius:12px;border:1.5px solid var(--line)}
+.item:has(input[type=checkbox]:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.item label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.item input[type=checkbox]{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--c)}
+.item.dis{opacity:.5}
+.item.dis label{cursor:not-allowed}
+.emo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-left:32px}
+@media (max-width:720px){
+  .top,.months,.materials{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:420px){
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .day{min-height:54px}
+  .day svg{width:22px;height:22px}
+}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="brand">Joyful Village</p>
+    <h1>Vacation Bridge</h1>
+    <p class="sub" id="sub"></p>
+    <nav class="tabs" id="tabs" aria-label="Níveis" hidden></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="landing">
+    <h2>Escolha o nível do aluno</h2>
+    <p class="lead">Cada nível tem seu próprio calendário e suas próprias atividades. O progresso fica salvo neste aparelho, então use sempre o mesmo celular ou computador.</p>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <div id="app" hidden style="display:flex;flex-direction:column;gap:2rem">
+    <section class="top">
+      <div class="card">
+        <div class="fields">
+          <label class="f">Name<input type="text" id="fName" autocomplete="off"></label>
+          <label class="f">Teacher<input type="text" id="fTeacher" autocomplete="off"></label>
+        </div>
+      </div>
+      <div class="card streak">
+        <h2>Day Streak!</h2>
+        <div class="num"><span id="sNum">0</span> <small>de <span id="sTot">40</span> dias</small></div>
+        <div class="bar" role="progressbar" aria-label="Dias concluídos" aria-valuemin="0" aria-valuemax="40" id="sBar"><i id="sFill" style="width:0"></i></div>
+      </div>
+    </section>
+
+    <details class="card" open>
+      <summary>Vacation Bridge Instructions</summary>
+      <ol class="steps">
+        <li>Veja o ícone do dia no calendário;</li>
+        <li>Confira na legenda o que o ícone representa;</li>
+        <li>Toque no dia, encontre a lista correspondente ao tema do dia e escolha até 2 objetivos para realizar (em qualquer ordem);</li>
+        <li>Depois de concluir, marque a caixinha;</li>
+        <li>Peça a assinatura do seu responsável (campo “Assinatura do responsável” em cada dia);</li>
+        <li>Traga as atividades que você completou para o Village e receba seu prêmio!</li>
+      </ol>
+    </details>
+
+    <section>
+      <h2>Calendar</h2>
+      <div class="legend" id="legend" style="margin-top:.7rem"></div>
+      <div class="months">
+        <div class="month"><h3>December 2026</h3><div class="grid" id="gDec"></div><p class="note">25 Christmas · 31 New Year’s Eve</p></div>
+        <div class="month"><h3>January 2027</h3><div class="grid" id="gJan"></div></div>
+      </div>
+    </section>
+
+    <section class="materials">
+      <div class="card">
+        <h3 style="font-size:1.15rem">Lista de materiais</h3>
+        <ul>
+          <li>Calendário da Vacation Bridge;</li>
+          <li>Um caderno para anotar;</li>
+          <li>O script do Brain Heart Coherence.</li>
+        </ul>
+      </div>
+      <div class="card bhc">
+        <h3>Brain Heart Coherence</h3>
+        <ol>
+          <li>Get comfortable and close your eyes.</li>
+          <li>Take a deep breath in… out…</li>
+          <li>Now focus on your heart area. Think of the word “HAPPY”. Let yourself FEEL happy.</li>
+          <li>With your super powers, send happiness to your friends… Family… Brasília… Brasil…</li>
+          <li>Now gently go back to your happy heart.</li>
+          <li>Take a deep breath in… out…</li>
+          <li>Put a smile on your heart and a smile on your face.</li>
+          <li>When you are ready, open your eyes!</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2>Recursos Digitais</h2>
+      <div class="res" id="res"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:1.25rem">Resumo para o Village</h2>
+      <p class="lead" style="margin-bottom:.6rem">Os dias concluídos aparecem aqui. Copie e envie para a teacher, ou mostre esta tela na aula.</p>
+      <textarea id="sumtxt" readonly aria-label="Resumo dos dias concluídos"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBtn" type="button">Copiar resumo</button>
+        <span class="flash" id="flash" role="status"></span>
+        <button class="btn warn" id="resetBtn" type="button" style="margin-left:auto">Apagar progresso</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dTitle"></dialog>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+var CAT={songs:"Songs",rel:"Relationships",mind:"Mindfulness",video:"Video",goals:"Goals"};
+var ORDER=["songs","rel","mind","video","goals"];
+var PATH={
+  songs:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  rel:'<circle cx="12" cy="6" r="2.5"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="9" r="2"/><path d="M7.5 20v-5a4.5 4.5 0 0 1 9 0v5"/><path d="M2.5 18v-3a2.5 2.5 0 0 1 3-2.4"/><path d="M21.5 18v-3a2.5 2.5 0 0 0-3-2.4"/>',
+  mind:'<circle cx="12" cy="5" r="2.2"/><path d="M12 8v5"/><path d="M7 14c1.5 1 3 1.5 5 1.5s3.5-.5 5-1.5"/><path d="M3.5 19.5c3 0 5-2 8.5-2s5.500 2 8.500 2"/>',
+  video:'<circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l6-3.500z"/>',
+  goals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.500"/>'
+};
+function ico(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+PATH[k]+'</svg>'}
+
+/* Calendar as printed in the PDFs (same for all three levels). */
+var DEC={23:"mind",24:"video",25:"songs",26:"goals",27:"rel",28:"mind",29:"video",30:"songs",31:"goals"};
+var JAN=[null,"songs","rel","mind","video","goals","songs","rel","mind","video","goals","songs","rel","mind","video","goals","songs","rel","mind","video","goals","songs","rel","mind","video","songs","goals","rel","mind","video","songs","goals"];
+var DAYS=[];
+Object.keys(DEC).forEach(function(d){DAYS.push({m:12,d:+d,cat:DEC[d],key:"12-"+d})});
+for(var d=1;d<=31;d++)DAYS.push({m:1,d:d,cat:JAN[d],key:"1-"+d});
+
+var RES_LABEL={video:"Vídeo",song:"Música",playlist:"Playlist"};
+
+var LEVELS={
+ "wolf-cubs":{name:"Wolf Cubs",age:"0–3",blurb:"Atividades curtas e divertidas para praticar inglês em casa.",
+  res:[["Affirmation","song"],["Happy","song"],["Merry Christmas","song"],["Be Kind","video"],["Two Wolves","video"],["Super Minds 2","playlist"],["Perseverance","playlist"],["Power Up 1","playlist"],["I Forgive You","video"]],
+  lists:{
+   songs:["Listen to a song in English that you like;","Sing the learning formula to a family member;","Listen to the “Affirmation Song”;","Do a Karaoke at home;","Watch a concert of your favorite artist in English;","Listen to a song in English and read its lyrics;","Listen to a song in English and write down 3 new words you learned;","How many times can you hear the word “Happy” in the song “Happy”?;","Practice the song “We wish you a merry christmas” and do a presentation;","Make a list or a playlist of your favorite songs in English."],
+   mind:["Smell something you like for 30 seconds;","Observe the clouds for at least 1 minute;","Do the Tree Pose and hold for 3 deep breaths;","Take 2 deep breaths before a meal;","Do the Chair Pose and hold for as long as you can count;","Have a Brain Break with your family using the script;","Share the highlight of your day with someone from your family;",{t:"Write here 2 emotions that you felt today:",emo:true},"Close your eyes and focus on the sounds around you for 30 seconds;","Repeat your favorite activity from this list."],
+   video:["Rewatch an episode of a cartoon that you like in English;","Show the video “Be kind to others” to a friend or family member;","Look for a Mojo video you have never seen and watch it;","Watch the “Tale of Two Wolves” and explain it to your parents;","Choose a video from the “Super Minds 2” playlist and watch it;","Watch the 3 Mojo videos about perseverance and make a drawing;","Choose a video from the “Power Up 1” playlist and watch it;","Rewatch the “I Forgive You” video: Think of a time when you forgave someone or someone forgave you. Tell your parents how it made you feel;","Do a Movie Night with subtitles!"],
+   goals:["Draw your 5 favorite animals and write their names down;","Play Speed Speaking with the words: Book, Pencil, Eraser, Paper, Notebook, Ruler, Pen, Sharpener, and Glue;","Find at least 5 nature elements in your surroundings and say their names;","Ask 2 questions using “WH” questions;","Write down your daily routine;","Go for a walk, take photos of numbers on signs, clocks, or other places. Then, write the numbers down in full (Example: Five; Sixteen; One hundred);","Record a video introducing yourself and saying 5 foods you like and 5 you don’t like;","Make a drawing using 10 different colors and write the names of the colors;","Write a list of the Christmas gifts you received;","Choose a body part and create an Acronym using other body parts."],
+   rel:["Watch a movie in English with your family (you can also rewatch your favorite movie in English!);","Have a dance party with people you like;","Teach someone how to play your favorite game from Village;","Say “Good morning!” to at least 3 people;","Cook something using a recipe in English;","Ask “How can I help you?” to someone in your house;","Play “Name 3” colors with a friend or a family member;","Ask “Can I have a hug, please?” to a person you love;","Teach the Joyful Jiggle to a friend;","With your parent’s permission, write a message to a Village friend asking “How was your day?”, then, send them an audio of your own routine! (You can use the list you wrote down in the Goals sheet!)."]
+  }},
+ "wolves":{name:"Wolves",age:"2–3",blurb:"Músicas, vídeos e desafios para praticar em família e com os amigos do Village.",
+  res:[["Two Wolves","video"],["Happy","song"],["Super Minds 2","playlist"],["Power Up 1","playlist"]],
+  lists:{
+   songs:["Learn the chorus of a song I like in English;","Learn all the lyrics of a song I like in English;","Sing a song karaoke mode at home;","Listen to a song in English and write down as many new words as you can;","How many times can you hear the word “Happy” in the song “Happy”?","Make a list or a playlist of your favorite songs in English.","Translate the “Village Song” (“Some people like presents…”) to your parents;","Translate your favorite English song to Portuguese;","Watch a video of a concert of your favorite artist in English;","With your family or friends, play songs from movies and see who can guess the correct movie the most times!"],
+   mind:["Choose and observe a single cloud for at least 1 minute;","Research and practice a new yoga pose;","Do the Tree Pose and hold for 5 deep breaths;","Do the Chair Pose and hold for as long as you can while counting;","Have a Brain Break with your family using the script;","Share the highlight of your day to someone in your family;","Write 3 emotions you felt today;","Close your eyes and focus on the sounds around you for 1 minute;","Repeat your favorite activity from this list;","During a meal (Breakfast/Lunch/Snack/Dinner), invite your family to do a minute of silence whilst focusing on your breath and a positive emotion, then, share how you feel."],
+   video:["Have a Movie Night with subtitles;","Watch the video “A Tale of Two Wolves” again and translate it to your parents;","Choose a video from the “Super Minds 2” playlist and watch it;","Watch an episode of a cartoon that you like in English;","Look for a Mojo video you have never seen and watch it;","Choose a video from the “Power Up 1” playlist and watch it;","Watch a movie or TV show that you’ve watched many times in English without subtitles."],
+   goals:["Listen to a song that has adjectives (big, small, fast, slow, etc.) in the lyrics, write it down and show it in class;","Look around and find 3 objects that you don’t know the name in English and research their names;","Record a video about your routine or do a Get Ready With Me;","Look around and name as many objects in English as you can in 1 minute, see if you can name more on the second try;","Go for a walk, take 3 photos of numbers on signs, clocks, or other places, then, write the numbers down in full;","Play mimics with your family using a specific vocabulary you learned at Village. Example: actions, nature elements, etc;","Make a list with the presents that you got for Christmas;","Teach your mom/dad 3 words they don’t know in English;","Write a note with 3 questions for your future self in English; 30 days later… Answer your past self’s questions!"],
+   rel:["Watch a movie in English with your family;","Have a dance party with people you like;","Teach someone how to play a game you’ve learned at Village;","Write a message to a Village friend asking “How was your week?”, then, answer with an audio about your own!","Cook something using a recipe in English;","Ask “How can I help you today?” to someone in your house;","Say “Thank you for being here” to someone important to you;","Ask “Good morning, what did you dream about?” to 2 people;","Count how many things written in English you can find during the day and take pictures of them, then write them down and send them to a Village Friend, and see who has more items;","Call a Village friend and invite them to play an online game whilst doing the “Stay in English” Challenge for 15 minutes!"]
+  }},
+ "advanced":{name:"Wolves 4 Advanced",age:"Advanced",blurb:"Desafios de tradução, escrita e criação para alunos avançados.",
+  res:[["Embrace Your Mistakes","video"],["Think 1","playlist"],["Think 3","playlist"]],
+  lists:{
+   songs:["Translate a Brazilian song from Portuguese to English and show it in class;","Learn the lyrics of a song in English that you like;","Have a Karaoke session in English;","Listen to a song in English and write down as many new words as you can;","Make a list/playlist of your favorite songs in English;","Translate the Village Song (“Some people like presents…”) to someone in your family and explain it;","Watch a concert of your favorite artist in English;","Pick a song, then, look for the top 3 most repeated words;","With your family or friends, play songs from movies and see who can guess the correct movie the most times;","Use your creativity, let’s see if YOU can create a new village song!"],
+   mind:["Write the Highlight of today or yesterday;","Write a TWM based on something that happened this week;","Explain the concept of “The Dip” to your parents giving real life examples;","Guide your family through a brain-heart coherence in a moment of your choice;","Start a journal answering the question “What’s one thing you’re grateful for today?” or “Describe a moment when you felt truly calm.”;","Start a Gratitude Jar: Each day, write something you are thankful for on a small piece of paper and put it in it. By the end of vacation, read them aloud.","Challenge by Choice: Set aside your phone for at least 30 minutes. Use that time to identify any eyesores in your room or house;","Observe the clouds for 2 minutes and describe what shapes you can find!","Search a new Energizer and Breathing Technique to show in class next year;","Repeat your favorite activity from this list!"],
+   video:["Watch a TV show in English without captions;","Rewatch the video “Embrace your Mistakes” and translate it to your parents;","Pick a Village Concept, then find a video you like related to it (directly or indirectly). Then, save it to show in class;","Choose a video from the “Think 1” or “Think 3” playlist and watch it;","Rewatch your favorite video from the semester, then write down your Highlight and “Take With Me” from the video;","Choose a funny video in Portuguese and record an English voice-over/dub to send to your teacher;"],
+   goals:["Write about a special day you had at Joyful Village and how you felt;","Count how many things written in English you can find during the day and take pictures of them;","Look around and find at least 3 objects that you don’t know the name in English and research their names;","Record a video about your routine or a GRWM;","Look around and name as many objects in English as you can in 1 minute, see if you can name more on the second try.","Play mimics with your family using a specific vocabulary you learned at Village;","Stay in English for 15 minutes during dinner: Encourage your parents to participate! Remember to use “How can I say?” ;)","Write a short review of a movie, book, or show you enjoyed recently;","Find a fun fact about an English-speaking country and make a video presentation about it;","Write a letter with 5 things you want for 2027 and why;","Record a recipe or tutorial in English!"],
+   rel:["Watch a movie in English with your family;","Go to someone that does not speak English and just start to speak in English to see their reaction;","Teach someone how to play a game you learned at Village;","Cook something for the first time using a recipe in English;","Ask “How can I help you today?” to someone in your house;","Tell someone why they are important to you;","Call a Village friend and invite them to play a game while doing the “Stay in English” Challenge for 30 minutes!","Count how many things written in English you can find during the day and take pictures of them, then write them down and send it to a Village Friend, and see who has more items!","Write a message to a Village friend asking “How was your week?”, then, send them an audio of your own!","Write a 5-line message in English to five Village members, wishing them a Merry Christmas and a Happy New Year!"]
+  }}
+};
+/* Paste the QR-code links here, keyed by resource title, to turn the cards into links. */
+var URLS={};
+
+var level=null,S={days:{},name:"",teacher:""};
+function skey(){return "vb2026-"+level}
+function load(){
+  var raw=null;
+  try{raw=localStorage.getItem(skey())}catch(e){}
+  var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}
+  S=(o&&typeof o==="object")?o:{};
+  if(!S.days||typeof S.days!=="object")S.days={};
+  S.name=S.name||"";S.teacher=S.teacher||"";
+}
+function save(){try{localStorage.setItem(skey(),JSON.stringify(S))}catch(e){}}
+function rec(key){return S.days[key]||(S.days[key]={acts:[],sig:"",note:"",emo:["",""]})}
+function doneCount(){var n=0;DAYS.forEach(function(x){var r=S.days[x.key];if(r&&r.acts&&r.acts.length)n++});return n}
+
+function pad(n){return n<10?"0"+n:""+n}
+function todayKey(){var t=new Date();var y=t.getFullYear(),m=t.getMonth()+1,d=t.getDate();if((y===2026&&m===12)||(y===2027&&m===1))return m+"-"+d;return ""}
+
+function renderLanding(){
+  $("#levels").innerHTML=Object.keys(LEVELS).map(function(id){var L=LEVELS[id];
+    return '<a class="level" href="#'+id+'"><span class="age">'+esc(L.age)+'</span><b>'+esc(L.name)+'</b><span>'+esc(L.blurb)+'</span><span class="go">Abrir calendário</span></a>'}).join("");
+}
+function renderTabs(){
+  $("#tabs").innerHTML=Object.keys(LEVELS).map(function(id){var L=LEVELS[id];
+    return '<a class="tab" href="#'+id+'"'+(id===level?' aria-current="page"':'')+'>'+esc(L.name)+' · '+esc(L.age)+'</a>'}).join("");
+}
+function renderLegend(){
+  $("#legend").innerHTML=ORDER.map(function(k){return '<span class="chip '+k+'">'+ico(k)+CAT[k]+'</span>'}).join("");
+}
+function buildMonth(el,m){
+  var first=(m===12)?2:5, len=(m===12)?31:31, tk=todayKey();
+  var h=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(function(w){return '<div class="wd">'+w+'</div>'}).join("");
+  for(var i=0;i<first;i++)h+='<div class="day blank"></div>';
+  for(var d=1;d<=len;d++){
+    var key=m+"-"+d, day=null;
+    for(var j=0;j<DAYS.length;j++)if(DAYS[j].key===key){day=DAYS[j];break}
+    var today=(tk===key)?" today":"";
+    if(!day){h+='<div class="day off'+today+'"><span class="n">'+d+'</span></div>';continue}
+    var r=S.days[key]||{},done=!!(r.acts&&r.acts.length);
+    h+='<button type="button" class="day '+day.cat+today+'" data-key="'+key+'" data-done="'+done+'" aria-label="'+(m===12?"December":"January")+' '+d+', '+CAT[day.cat]+(done?', concluído':'')+'">'+
+       '<span class="n">'+d+'</span>'+ico(day.cat)+(r.sig?'<span class="sg">&#10003;</span>':'')+'</button>';
+  }
+  el.innerHTML=h;
+}
+function renderCal(){
+  buildMonth($("#gDec"),12);buildMonth($("#gJan"),1);
+  document.querySelectorAll(".day[data-key]").forEach(function(b){
+    b.addEventListener("click",function(){openDay(b.getAttribute("data-key"))});
+  });
+}
+function renderStreak(){
+  var n=doneCount(),t=DAYS.length;
+  $("#sNum").textContent=n;$("#sTot").textContent=t;
+  $("#sFill").style.width=(100*n/t)+"%";
+  $("#sBar").setAttribute("aria-valuenow",n);$("#sBar").setAttribute("aria-valuemax",t);
+}
+function renderRes(){
+  var L=LEVELS[level];
+  $("#res").innerHTML=L.res.map(function(r){
+    var u=URLS[r[0]];
+    var inner='<small>'+RES_LABEL[r[1]]+'</small><b>'+esc(r[0])+'</b>';
+    return u&&/^https:\/\//.test(u)
+      ?'<a class="rcard" href="'+esc(u)+'" target="_blank" rel="noopener">'+inner+'<span class="lk">Abrir</span></a>'
+      :'<div class="rcard soon">'+inner+'<span>Link em breve</span></div>';
+  }).join("");
+}
+function monthName(m){return m===12?"Dec":"Jan"}
+function summary(){
+  var L=LEVELS[level],lines=[];
+  lines.push("Vacation Bridge · "+L.name+" "+L.age);
+  lines.push("Name: "+(S.name||"—")+"   Teacher: "+(S.teacher||"—"));
+  lines.push("Dias concluídos: "+doneCount()+" de "+DAYS.length);
+  DAYS.forEach(function(x){
+    var r=S.days[x.key];if(!r||!r.acts||!r.acts.length)return;
+    var list=L.lists[x.cat];
+    lines.push("");
+    lines.push(monthName(x.m)+" "+x.d+" · "+CAT[x.cat]+(r.sig?" · Assinado: "+r.sig:" · Sem assinatura"));
+    r.acts.slice().sort(function(a,b){return a-b}).forEach(function(i){
+      var it=list[i];if(!it)return;
+      var t=typeof it==="string"?it:it.t;
+      if(typeof it!=="string"&&it.emo){var e=(r.emo||[]).filter(Boolean).join(" / ");if(e)t+=" "+e}
+      lines.push("  - "+t);
+    });
+    if(r.note)lines.push("  Notas: "+r.note);
+  });
+  return lines.join("\n");
+}
+function refresh(){renderCal();renderStreak();$("#sumtxt").value=summary()}
+
+function openDay(key){
+  var day=null;for(var j=0;j<DAYS.length;j++)if(DAYS[j].key===key)day=DAYS[j];
+  if(!day)return;
+  var L=LEVELS[level],list=L.lists[day.cat],r=rec(key);
+  var dt=new Date(day.m===12?2026:2027,day.m-1,day.d);
+  var label=dt.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+  var dlg=$("#dlg");
+  dlg.className=day.cat;
+  var items=list.map(function(it,i){
+    var t=typeof it==="string"?it:it.t,emo=typeof it!=="string"&&it.emo;
+    return '<div class="item" data-i="'+i+'"><label><input type="checkbox" data-i="'+i+'"'+(r.acts.indexOf(i)>-1?' checked':'')+'><span>'+esc(t)+'</span></label>'+
+      (emo?'<div class="emo"><input type="text" class="emoIn" data-e="0" aria-label="Emotion 1" placeholder="emotion 1"><input type="text" class="emoIn" data-e="1" aria-label="Emotion 2" placeholder="emotion 2"></div>':'')+'</div>';
+  }).join("");
+  dlg.innerHTML=
+   '<div class="dh"><span class="ic">'+ico(day.cat)+'</span><div><h2 id="dTitle">'+esc(label)+'</h2><p>'+CAT[day.cat]+'</p></div><button type="button" class="x" id="dClose" aria-label="Fechar">&times;</button></div>'+
+   '<div class="db"><p class="hint" id="dHint"></p>'+items+
+   '<label class="f">Notes (opcional)<textarea id="dNote" placeholder="Write here / Escreva aqui"></textarea></label>'+
+   '<label class="f">Assinatura do responsável<input type="text" id="dSig" autocomplete="off" placeholder="Nome do responsável"></label>'+
+   '<div class="row" style="margin-top:0"><button type="button" class="btn" id="dDone">Pronto</button></div></div>';
+  $("#dNote").value=r.note||"";
+  $("#dSig").value=r.sig||"";
+  dlg.querySelectorAll(".emoIn").forEach(function(inp){inp.value=(r.emo&&r.emo[+inp.getAttribute("data-e")])||""});
+  function sync(){
+    var n=r.acts.length;
+    dlg.querySelectorAll(".item").forEach(function(it){
+      var cb=it.querySelector("input[type=checkbox]");
+      var off=!cb.checked&&n>=2;
+      cb.disabled=off;it.classList.toggle("dis",off);
+    });
+    $("#dHint").textContent=n===0?"Escolha até 2 objetivos e marque a caixinha.":(n===1?"1 de 2 escolhido. Você pode marcar mais 1.":"2 de 2 escolhidos. Muito bem!");
+  }
+  sync();
+  dlg.querySelectorAll("input[type=checkbox]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      var i=+cb.getAttribute("data-i"),p=r.acts.indexOf(i);
+      if(cb.checked&&p<0&&r.acts.length<2)r.acts.push(i);
+      else if(!cb.checked&&p>-1)r.acts.splice(p,1);
+      else if(cb.checked&&r.acts.length>=2){cb.checked=false}
+      save();sync();refresh();
+    });
+  });
+  dlg.querySelectorAll(".emoIn").forEach(function(inp){
+    inp.addEventListener("input",function(){r.emo=r.emo||["",""];r.emo[+inp.getAttribute("data-e")]=inp.value;save();$("#sumtxt").value=summary()});
+  });
+  $("#dNote").addEventListener("input",function(){r.note=this.value;save();$("#sumtxt").value=summary()});
+  $("#dSig").addEventListener("input",function(){r.sig=this.value.trim();save();refresh()});
+  $("#dClose").addEventListener("click",function(){dlg.close()});
+  $("#dDone").addEventListener("click",function(){dlg.close()});
+  if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}}
+}
+$("#dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
+
+function route(){
+  var h=location.hash.slice(1);
+  level=LEVELS[h]?h:null;
+  var app=$("#app"),landing=$("#landing"),tabs=$("#tabs");
+  if(!level){
+    landing.hidden=false;app.hidden=true;app.style.display="none";tabs.hidden=true;
+    $("#sub").textContent="Atividades de férias em inglês, de 23 de dezembro a 31 de janeiro.";
+    renderLanding();return;
+  }
+  load();
+  landing.hidden=true;app.hidden=false;app.style.display="flex";tabs.hidden=false;
+  $("#sub").textContent=LEVELS[level].name+" · "+LEVELS[level].age+" · December 23 – January 31";
+  renderTabs();renderLegend();renderRes();
+  $("#fName").value=S.name;$("#fTeacher").value=S.teacher;
+  refresh();
+  if($("#dlg").open)$("#dlg").close();
+}
+$("#fName").addEventListener("input",function(){S.name=this.value;save();$("#sumtxt").value=summary()});
+$("#fTeacher").addEventListener("input",function(){S.teacher=this.value;save();$("#sumtxt").value=summary()});
+
+var flashT;
+function flash(msg){var f=$("#flash");f.textContent=msg;clearTimeout(flashT);flashT=setTimeout(function(){f.textContent=""},3000)}
+$("#copyBtn").addEventListener("click",function(){
+  var ta=$("#sumtxt");
+  try{
+    navigator.clipboard.writeText(ta.value).then(function(){flash("Copiado!")},function(){ta.focus();ta.select();flash("Selecione o texto e copie.")});
+  }catch(e){ta.focus();ta.select();flash("Selecione o texto e copie.")}
+});
+var armT;
+$("#resetBtn").addEventListener("click",function(){
+  var b=this;
+  if(!b.classList.contains("armed")){b.classList.add("armed");b.textContent="Toque de novo para apagar tudo";clearTimeout(armT);armT=setTimeout(function(){b.classList.remove("armed");b.textContent="Apagar progresso"},4000);return}
+  clearTimeout(armT);b.classList.remove("armed");b.textContent="Apagar progresso";
+  S={days:{},name:"",teacher:""};save();
+  $("#fName").value="";$("#fTeacher").value="";refresh();flash("Progresso apagado.");
+});
+window.addEventListener("hashchange",route);
+route();
+})();
+</script>
+
+</body></html>
