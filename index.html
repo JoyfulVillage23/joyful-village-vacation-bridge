@@ -121,6 +121,7 @@ dialog::backdrop{background:rgba(20,10,40,.6)}
 .rl{display:flex;flex-wrap:wrap;gap:8px;padding-left:32px}
 .rl a{display:inline-flex;align-items:center;gap:6px;padding:.4rem .85rem;border-radius:999px;background:var(--c);color:var(--on-cat);font-weight:800;font-size:.85rem;text-decoration:none}
 .rl a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+select{font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:.55rem .7rem;width:100%;min-width:0}
 .pts{display:flex;align-items:baseline;gap:8px;font-weight:800;color:var(--muted)}
 .pts b{font:700 1.8rem var(--display);color:var(--brand)}
 @media (max-width:720px){
@@ -159,8 +160,9 @@ dialog::backdrop{background:rgba(20,10,40,.6)}
         </div>
         <div id="online" hidden>
           <div class="fields" style="margin-top:12px">
+            <label class="f">Session<select id="fSess"><option value="">Escolha…</option><option value="MWM">MWM · Mon/Wed Morning</option><option value="MWA">MWA · Mon/Wed Afternoon</option><option value="TTHM">TTHM · Tue/Thu Morning</option><option value="TTHA">TTHA · Tue/Thu Afternoon</option></select></label>
             <label class="f">PIN (4 números)<input type="text" id="fPin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
-            <div style="display:flex;align-items:flex-end"><button type="button" class="btn" id="goBtn">Salvar online</button></div>
+            <div style="display:flex;grid-column:1/-1"><button type="button" class="btn" id="goBtn">Salvar online</button></div>
           </div>
           <p class="note" id="onMsg"></p>
         </div>
@@ -343,7 +345,7 @@ function push(){
   if(!API||!o)return;
   if(busy){again=true;return}
   busy=true;
-  post({action:"save",level:level,name:o.name,pin:o.pin,state:{days:S.days}})
+  post({action:"save",level:level,name:o.name,pin:o.pin,session:o.session,teacher:S.teacher,state:{days:S.days}})
    .then(function(j){S.dirty=false;applySummary(j.summary);rawSave();setMsg("Salvo online ✓ ("+o.name+")")})
    .catch(function(e){S.dirty=true;rawSave();setMsg("Não deu para salvar online agora. Seu progresso continua salvo neste aparelho. ("+e.message+")",true)})
    .then(function(){busy=false;if(again){again=false;push()}});
@@ -355,12 +357,14 @@ function mergeDays(base,top){
   return out;
 }
 function enter(){
-  var name=$("#fName").value.trim(),pin=$("#fPin").value.trim();
+  var name=$("#fName").value.trim(),pin=$("#fPin").value.trim(),sess=$("#fSess").value,teacher=$("#fTeacher").value.trim();
   if(!name){setMsg("Digite o primeiro nome.",true);return}
+  if(!teacher){setMsg("Digite o nome da teacher.",true);return}
+  if(!sess){setMsg("Escolha a sessão.",true);return}
   if(!/^\d{4}$/.test(pin)){setMsg("O PIN precisa ter 4 números.",true);return}
   setMsg("Conectando…");
-  post({action:"enter",level:level,name:name,pin:pin}).then(function(j){
-    S.name=name;S.online={name:name,pin:pin};
+  post({action:"enter",level:level,name:name,pin:pin,session:sess,teacher:teacher}).then(function(j){
+    S.name=name;S.teacher=teacher;S.session=sess;S.online={name:name,pin:pin,session:sess};
     S.days=mergeDays(S.days,j.state&&j.state.days);
     applySummary(j.summary);rawSave();refresh();
     setMsg((j.created?"Cadastro criado! ":"Bem-vindo de volta! ")+"Salvo online ✓");
@@ -369,7 +373,7 @@ function enter(){
 }
 function resume(){
   var o=S.online,lv=level;
-  post({action:"enter",level:lv,name:o.name,pin:o.pin}).then(function(j){
+  post({action:"enter",level:lv,name:o.name,pin:o.pin,session:o.session,teacher:S.teacher}).then(function(j){
     if(lv!==level||!S.online)return;
     var sv=j.state&&j.state.days;
     S.days=S.dirty?mergeDays(sv,S.days):mergeDays(S.days,sv);
@@ -431,7 +435,7 @@ function monthName(m){return m===12?"Dec":"Jan"}
 function summary(){
   var L=LEVELS[level],lines=[];
   lines.push("Vacation Bridge · "+L.name+" "+L.age);
-  lines.push("Name: "+(S.name||"—")+"   Teacher: "+(S.teacher||"—"));
+  lines.push("Name: "+(S.name||"—")+"   Teacher: "+(S.teacher||"—")+(S.session?"   Session: "+S.session:""));
   lines.push("Dias concluídos: "+doneCount()+" de "+DAYS.length);
   if(S.sum)lines.push("Pontos: "+S.sum.total);
   DAYS.forEach(function(x){
@@ -528,7 +532,8 @@ function route(){
   $("#sub").textContent=LEVELS[level].name+" · "+LEVELS[level].age+" · December 23 – January 31";
   renderTabs();renderLegend();renderRes();
   $("#fName").value=S.name;$("#fTeacher").value=S.teacher;
-  $("#online").hidden=!API;$("#fPin").value=S.online?S.online.pin:"";
+  if(S.online&&!S.online.session)S.online=null;
+  $("#online").hidden=!API;$("#fPin").value=S.online?S.online.pin:"";$("#fSess").value=S.online?S.online.session:(S.session||"");
   refresh();renderPts();
   if(API&&S.online){setMsg("Conectado como "+S.online.name+".");resume()}else if(API){setMsg("Use só o primeiro nome. O PIN protege o progresso: anote e use o mesmo sempre.")}
   if($("#dlg").open)$("#dlg").close();
@@ -553,6 +558,7 @@ $("#resetBtn").addEventListener("click",function(){
   $("#fName").value="";$("#fTeacher").value="";refresh();flash("Progresso apagado neste aparelho.");
 });
 $("#goBtn").addEventListener("click",enter);
+$("#fSess").addEventListener("change",function(){S.session=this.value;rawSave()});
 $("#fPin").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,4)});
 window.addEventListener("hashchange",route);
 route();
