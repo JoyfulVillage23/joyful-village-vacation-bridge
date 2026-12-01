@@ -121,6 +121,8 @@ dialog::backdrop{background:rgba(20,10,40,.6)}
 .rl{display:flex;flex-wrap:wrap;gap:8px;padding-left:32px}
 .rl a{display:inline-flex;align-items:center;gap:6px;padding:.4rem .85rem;border-radius:999px;background:var(--c);color:var(--on-cat);font-weight:800;font-size:.85rem;text-decoration:none}
 .rl a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pts{display:flex;align-items:baseline;gap:8px;font-weight:800;color:var(--muted)}
+.pts b{font:700 1.8rem var(--display);color:var(--brand)}
 @media (max-width:720px){
   .top,.months,.materials{grid-template-columns:minmax(0,1fr)}
 }
@@ -152,14 +154,23 @@ dialog::backdrop{background:rgba(20,10,40,.6)}
     <section class="top">
       <div class="card">
         <div class="fields">
-          <label class="f">Name<input type="text" id="fName" autocomplete="off"></label>
+          <label class="f">First name<input type="text" id="fName" autocomplete="off" maxlength="40"></label>
           <label class="f">Teacher<input type="text" id="fTeacher" autocomplete="off"></label>
+        </div>
+        <div id="online" hidden>
+          <div class="fields" style="margin-top:12px">
+            <label class="f">PIN (4 números)<input type="text" id="fPin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+            <div style="display:flex;align-items:flex-end"><button type="button" class="btn" id="goBtn">Salvar online</button></div>
+          </div>
+          <p class="note" id="onMsg"></p>
         </div>
       </div>
       <div class="card streak">
         <h2>Day Streak!</h2>
         <div class="num"><span id="sNum">0</span> <small>de <span id="sTot">40</span> dias</small></div>
         <div class="bar" role="progressbar" aria-label="Dias concluídos" aria-valuemin="0" aria-valuemax="40" id="sBar"><i id="sFill" style="width:0"></i></div>
+        <div class="pts"><span>Pontos</span> <b id="pts">—</b></div>
+        <p class="note" id="ptsNote" style="margin:0"></p>
       </div>
     </section>
 
@@ -309,10 +320,62 @@ function load(){
   if(!S.days||typeof S.days!=="object")S.days={};
   S.name=S.name||"";S.teacher=S.teacher||"";
 }
-function save(){try{localStorage.setItem(skey(),JSON.stringify(S))}catch(e){}}
+function rawSave(){try{localStorage.setItem(skey(),JSON.stringify(S))}catch(e){}}
+function save(){rawSave();schedulePush()}
 function rec(key){return S.days[key]||(S.days[key]={acts:[],sig:"",note:"",emo:["",""]})}
 function doneCount(){var n=0;DAYS.forEach(function(x){var r=S.days[x.key];if(r&&r.acts&&r.acts.length)n++});return n}
 
+/* Online saving: paste the Apps Script web app URL between the quotes to turn it on. */
+var API="https://script.google.com/macros/s/AKfycbxhZt1D6aNfpNtDuuokSprSmcAZO2FyfJnRx4l-Tfo0wV3XwjMSNxb6AykEmXGgT6jt/exec";
+var pushT=null,busy=false,again=false;
+function post(obj){return fetch(API,{method:"POST",body:JSON.stringify(obj)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"Erro");return j})}
+function setMsg(t,bad){var m=$("#onMsg");if(m){m.textContent=t;m.style.color=bad?"var(--mind)":""}}
+function renderPts(){
+  var el=$("#pts");if(!el)return;
+  var s=S.sum;
+  el.textContent=s?s.total:"—";
+  $("#ptsNote").textContent=s?("Atividades "+s.activities+" · Assinaturas "+s.signed+" · Sequência "+s.streakBonus+" · Professor "+s.bonus):(API?"Salve online para ver seus pontos.":"");
+}
+function applySummary(s){S.sum=s;renderPts()}
+function schedulePush(){if(!API||!S.online)return;clearTimeout(pushT);pushT=setTimeout(push,1500)}
+function push(){
+  var o=S.online;
+  if(!API||!o)return;
+  if(busy){again=true;return}
+  busy=true;
+  post({action:"save",level:level,name:o.name,pin:o.pin,state:{days:S.days}})
+   .then(function(j){S.dirty=false;applySummary(j.summary);rawSave();setMsg("Salvo online ✓ ("+o.name+")")})
+   .catch(function(e){S.dirty=true;rawSave();setMsg("Não deu para salvar online agora. Seu progresso continua salvo neste aparelho. ("+e.message+")",true)})
+   .then(function(){busy=false;if(again){again=false;push()}});
+}
+function mergeDays(base,top){
+  var out={};
+  Object.keys(base||{}).forEach(function(k){out[k]=base[k]});
+  Object.keys(top||{}).forEach(function(k){out[k]=top[k]});
+  return out;
+}
+function enter(){
+  var name=$("#fName").value.trim(),pin=$("#fPin").value.trim();
+  if(!name){setMsg("Digite o primeiro nome.",true);return}
+  if(!/^\d{4}$/.test(pin)){setMsg("O PIN precisa ter 4 números.",true);return}
+  setMsg("Conectando…");
+  post({action:"enter",level:level,name:name,pin:pin}).then(function(j){
+    S.name=name;S.online={name:name,pin:pin};
+    S.days=mergeDays(S.days,j.state&&j.state.days);
+    applySummary(j.summary);rawSave();refresh();
+    setMsg((j.created?"Cadastro criado! ":"Bem-vindo de volta! ")+"Salvo online ✓");
+    push();
+  }).catch(function(e){setMsg(e.message,true)});
+}
+function resume(){
+  var o=S.online,lv=level;
+  post({action:"enter",level:lv,name:o.name,pin:o.pin}).then(function(j){
+    if(lv!==level||!S.online)return;
+    var sv=j.state&&j.state.days;
+    S.days=S.dirty?mergeDays(sv,S.days):mergeDays(S.days,sv);
+    applySummary(j.summary);rawSave();refresh();push();
+  }).catch(function(){setMsg("Sem conexão com o servidor. Seu progresso está salvo neste aparelho.",true)});
+}
 function pad(n){return n<10?"0"+n:""+n}
 function todayKey(){var t=new Date();var y=t.getFullYear(),m=t.getMonth()+1,d=t.getDate();if((y===2026&&m===12)||(y===2027&&m===1))return m+"-"+d;return ""}
 
@@ -370,6 +433,7 @@ function summary(){
   lines.push("Vacation Bridge · "+L.name+" "+L.age);
   lines.push("Name: "+(S.name||"—")+"   Teacher: "+(S.teacher||"—"));
   lines.push("Dias concluídos: "+doneCount()+" de "+DAYS.length);
+  if(S.sum)lines.push("Pontos: "+S.sum.total);
   DAYS.forEach(function(x){
     var r=S.days[x.key];if(!r||!r.acts||!r.acts.length)return;
     var list=L.lists[x.cat];
@@ -464,7 +528,9 @@ function route(){
   $("#sub").textContent=LEVELS[level].name+" · "+LEVELS[level].age+" · December 23 – January 31";
   renderTabs();renderLegend();renderRes();
   $("#fName").value=S.name;$("#fTeacher").value=S.teacher;
-  refresh();
+  $("#online").hidden=!API;$("#fPin").value=S.online?S.online.pin:"";
+  refresh();renderPts();
+  if(API&&S.online){setMsg("Conectado como "+S.online.name+".");resume()}else if(API){setMsg("Use só o primeiro nome. O PIN protege o progresso: anote e use o mesmo sempre.")}
   if($("#dlg").open)$("#dlg").close();
 }
 $("#fName").addEventListener("input",function(){S.name=this.value;save();$("#sumtxt").value=summary()});
@@ -484,8 +550,10 @@ $("#resetBtn").addEventListener("click",function(){
   if(!b.classList.contains("armed")){b.classList.add("armed");b.textContent="Toque de novo para apagar tudo";clearTimeout(armT);armT=setTimeout(function(){b.classList.remove("armed");b.textContent="Apagar progresso"},4000);return}
   clearTimeout(armT);b.classList.remove("armed");b.textContent="Apagar progresso";
   S={days:{},name:"",teacher:""};save();
-  $("#fName").value="";$("#fTeacher").value="";refresh();flash("Progresso apagado.");
+  $("#fName").value="";$("#fTeacher").value="";refresh();flash("Progresso apagado neste aparelho.");
 });
+$("#goBtn").addEventListener("click",enter);
+$("#fPin").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,4)});
 window.addEventListener("hashchange",route);
 route();
 })();
