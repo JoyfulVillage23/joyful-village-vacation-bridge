@@ -117,6 +117,8 @@ dialog::backdrop{background:rgba(20,10,40,.6)}
 .item input[type=checkbox]{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--c)}
 .item.dis{opacity:.5}
 .item.dis label{cursor:not-allowed}
+.ans{padding-left:32px}
+.ans textarea{min-height:64px}
 .emo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-left:32px}
 .rl{display:flex;flex-wrap:wrap;gap:8px;padding-left:32px}
 .rl a{display:inline-flex;align-items:center;gap:6px;padding:.4rem .85rem;border-radius:999px;background:var(--c);color:var(--on-cat);font-weight:800;font-size:.85rem;text-decoration:none}
@@ -286,7 +288,7 @@ var LEVELS={
    goals:["Listen to a song that has adjectives (big, small, fast, slow, etc.) in the lyrics, write it down and show it in class;","Look around and find 3 objects that you don’t know the name in English and research their names;","Record a video about your routine or do a Get Ready With Me;","Look around and name as many objects in English as you can in 1 minute, see if you can name more on the second try;","Go for a walk, take 3 photos of numbers on signs, clocks, or other places, then, write the numbers down in full;","Play mimics with your family using a specific vocabulary you learned at Village. Example: actions, nature elements, etc;","Make a list with the presents that you got for Christmas;","Teach your mom/dad 3 words they don’t know in English;","Write a note with 3 questions for your future self in English; 30 days later… Answer your past self’s questions!"],
    rel:["Watch a movie in English with your family;","Have a dance party with people you like;","Teach someone how to play a game you’ve learned at Village;","Write a message to a Village friend asking “How was your week?”, then, answer with an audio about your own!","Cook something using a recipe in English;","Ask “How can I help you today?” to someone in your house;","Say “Thank you for being here” to someone important to you;","Ask “Good morning, what did you dream about?” to 2 people;","Count how many things written in English you can find during the day and take pictures of them, then write them down and send them to a Village Friend, and see who has more items;","Call a Village friend and invite them to play an online game whilst doing the “Stay in English” Challenge for 15 minutes!"]
   }},
- "advanced":{name:"Wolves 4 Advanced",age:"Advanced",blurb:"Desafios de tradução, escrita e criação para alunos avançados.",
+ "advanced":{name:"Wolves 4 & Advanced",age:"Advanced",blurb:"Desafios de tradução, escrita e criação para alunos avançados.",
   res:[["Embrace Your Mistakes","video"],["Think 1","playlist"],["Think 3","playlist"]],
   lists:{
    songs:["Translate a Brazilian song from Portuguese to English and show it in class;","Learn the lyrics of a song in English that you like;","Have a Karaoke session in English;","Listen to a song in English and write down as many new words as you can;","Make a list/playlist of your favorite songs in English;","Translate the Village Song (“Some people like presents…”) to someone in your family and explain it;","Watch a concert of your favorite artist in English;","Pick a song, then, look for the top 3 most repeated words;","With your family or friends, play songs from movies and see who can guess the correct movie the most times;","Use your creativity, let’s see if YOU can create a new village song!"],
@@ -345,7 +347,7 @@ function push(){
   if(!API||!o)return;
   if(busy){again=true;return}
   busy=true;
-  post({action:"save",level:level,name:o.name,pin:o.pin,session:o.session,teacher:S.teacher,state:{days:S.days}})
+  post({action:"save",level:level,name:o.name,pin:o.pin,session:o.session,teacher:S.teacher,state:{days:S.days},answers:answersList()})
    .then(function(j){S.dirty=false;applySummary(j.summary);rawSave();setMsg("Salvo online ✓ ("+o.name+")")})
    .catch(function(e){S.dirty=true;rawSave();setMsg("Não deu para salvar online agora. Seu progresso continua salvo neste aparelho. ("+e.message+")",true)})
    .then(function(){busy=false;if(again){again=false;push()}});
@@ -446,8 +448,8 @@ function summary(){
     r.acts.slice().sort(function(a,b){return a-b}).forEach(function(i){
       var it=list[i];if(!it)return;
       var t=typeof it==="string"?it:it.t;
-      if(typeof it!=="string"&&it.emo){var e=(r.emo||[]).filter(Boolean).join(" / ");if(e)t+=" "+e}
-      lines.push("  - "+t);
+      var an=ansOf(r,i,t);
+      lines.push("  - "+t);if(an)lines.push("      → "+an);
     });
     if(r.note)lines.push("  Notas: "+r.note);
   });
@@ -466,6 +468,34 @@ function linkHtml(t){
   });
   return out.length?'<div class="rl">'+out.join("")+'</div>':"";
 }
+var IN_RULES=/\bwrite\b|\bjournal\b|(?<!this )\blist\b|\bdescribe\b|\bacronym\b|research their names|\bfun fact\b|\bEnergizer\b|most repeated words|create a new village song|save it to show|Count how many things written/i;
+function emoN(t){var m=/(\d)\s+emotions/i.exec(t);return m?Math.min(3,+m[1]):0}
+function needsIn(t){return emoN(t)===0&&IN_RULES.test(t)}
+function ansOf(r,i,t){
+  var n=emoN(t);
+  if(n)return (r.emo||[]).slice(0,n).filter(Boolean).join(" / ");
+  return (r.ans&&r.ans[i])||"";
+}
+function inputsHtml(t){
+  var n=emoN(t);
+  if(n){var h='<div class="emo">';for(var e=0;e<n;e++)h+='<input type="text" class="emoIn" data-e="'+e+'" maxlength="60" aria-label="Emotion '+(e+1)+'" placeholder="emotion '+(e+1)+'">';return h+'</div>'}
+  if(needsIn(t))return '<div class="ans"><textarea class="ansIn" maxlength="300" rows="2" aria-label="Sua resposta" placeholder="Digite aqui / Type here"></textarea></div>';
+  return "";
+}
+function answersList(){
+  var L=LEVELS[level],out=[];
+  DAYS.forEach(function(x){
+    var r=S.days[x.key];if(!r)return;
+    var list=L.lists[x.cat];
+    (r.acts||[]).forEach(function(i){
+      var it=list[i];if(!it)return;
+      var t=typeof it==="string"?it:it.t;
+      var a=ansOf(r,i,t);
+      if(a)out.push({date:monthName(x.m)+" "+x.d,theme:CAT[x.cat],q:t,a:a});
+    });
+  });
+  return out;
+}
 function openDay(key){
   var day=null;for(var j=0;j<DAYS.length;j++)if(DAYS[j].key===key)day=DAYS[j];
   if(!day)return;
@@ -477,7 +507,7 @@ function openDay(key){
   var items=list.map(function(it,i){
     var t=typeof it==="string"?it:it.t,emo=typeof it!=="string"&&it.emo;
     return '<div class="item" data-i="'+i+'"><label><input type="checkbox" data-i="'+i+'"'+(r.acts.indexOf(i)>-1?' checked':'')+'><span>'+esc(t)+'</span></label>'+linkHtml(t)+
-      (emo?'<div class="emo"><input type="text" class="emoIn" data-e="0" aria-label="Emotion 1" placeholder="emotion 1"><input type="text" class="emoIn" data-e="1" aria-label="Emotion 2" placeholder="emotion 2"></div>':'')+'</div>';
+      inputsHtml(t)+'</div>';
   }).join("");
   dlg.innerHTML=
    '<div class="dh"><span class="ic">'+ico(day.cat)+'</span><div><h2 id="dTitle">'+esc(label)+'</h2><p>'+CAT[day.cat]+'</p></div><button type="button" class="x" id="dClose" aria-label="Fechar">&times;</button></div>'+
@@ -488,12 +518,14 @@ function openDay(key){
   $("#dNote").value=r.note||"";
   $("#dSig").value=r.sig||"";
   dlg.querySelectorAll(".emoIn").forEach(function(inp){inp.value=(r.emo&&r.emo[+inp.getAttribute("data-e")])||""});
+  dlg.querySelectorAll(".ansIn").forEach(function(ta){var i=ta.closest(".item").getAttribute("data-i");ta.value=(r.ans&&r.ans[i])||""});
   function sync(){
     var n=r.acts.length;
     dlg.querySelectorAll(".item").forEach(function(it){
       var cb=it.querySelector("input[type=checkbox]");
       var off=!cb.checked&&n>=2;
       cb.disabled=off;it.classList.toggle("dis",off);
+      it.querySelectorAll("textarea,.emoIn").forEach(function(x){x.disabled=off});
     });
     $("#dHint").textContent=n===0?"Escolha até 2 objetivos e marque a caixinha.":(n===1?"1 de 2 escolhido. Você pode marcar mais 1.":"2 de 2 escolhidos. Muito bem!");
   }
@@ -510,6 +542,12 @@ function openDay(key){
   dlg.querySelectorAll(".emoIn").forEach(function(inp){
     inp.addEventListener("input",function(){r.emo=r.emo||["",""];r.emo[+inp.getAttribute("data-e")]=inp.value;save();$("#sumtxt").value=summary()});
   });
+  function autoTick(el){
+    var it=el.closest(".item"),cb=it.querySelector("input[type=checkbox]");
+    if(el.value.trim()&&!cb.checked&&r.acts.length<2){cb.checked=true;r.acts.push(+it.getAttribute("data-i"));save();sync();refresh()}
+  }
+  dlg.querySelectorAll(".emoIn").forEach(function(inp){inp.addEventListener("input",function(){autoTick(inp)})});
+  dlg.querySelectorAll(".ansIn").forEach(function(ta){ta.addEventListener("input",function(){var i=ta.closest(".item").getAttribute("data-i");r.ans=r.ans||{};r.ans[i]=ta.value;save();autoTick(ta);$("#sumtxt").value=summary()})});
   $("#dNote").addEventListener("input",function(){r.note=this.value;save();$("#sumtxt").value=summary()});
   $("#dSig").addEventListener("input",function(){r.sig=this.value.trim();save();refresh()});
   $("#dClose").addEventListener("click",function(){dlg.close()});
