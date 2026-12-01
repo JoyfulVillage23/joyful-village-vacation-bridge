@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Joyful Village Vacation Bridge</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -119,6 +118,9 @@ dialog::backdrop{background:rgba(20,10,40,.6)}
 .item.dis{opacity:.5}
 .item.dis label{cursor:not-allowed}
 .emo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-left:32px}
+.rl{display:flex;flex-wrap:wrap;gap:8px;padding-left:32px}
+.rl a{display:inline-flex;align-items:center;gap:6px;padding:.4rem .85rem;border-radius:999px;background:var(--c);color:var(--on-cat);font-weight:800;font-size:.85rem;text-decoration:none}
+.rl a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media (max-width:720px){
   .top,.months,.materials{grid-template-columns:minmax(0,1fr)}
 }
@@ -240,6 +242,7 @@ var PATH={
   video:'<circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l6-3.500z"/>',
   goals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.500"/>'
 };
+PATH.mind='<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/>';
 function ico(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+PATH[k]+'</svg>'}
 
 /* Calendar as printed in the PDFs (same for all three levels). */
@@ -281,7 +284,20 @@ var LEVELS={
   }}
 };
 /* Paste the QR-code links here, keyed by resource title, to turn the cards into links. */
-var URLS={};
+var URLS={
+ "Affirmation":"https://youtu.be/1XYoduQMAjU?si=XVmP53PFPaMzmYuT",
+ "Happy":"https://youtu.be/ZbZSe6N_BXs?si=fruayGD4eNUDgIe9",
+ "Merry Christmas":"https://youtu.be/hNkvV4PR-q0?si=3lJ9pQ8j_OHWCE1R",
+ "Be Kind":"https://youtu.be/WXudxua0IKo?si=fUpOhKXcNTwfJfMs",
+ "Two Wolves":"https://youtu.be/JPABCn8NMU0?si=NQJ4aFUwsWTWbmrg",
+ "Super Minds 2":"https://www.youtube.com/playlist?list=PL2y4YLn5dvpgVJFITzOgS8UhgLe0Ftcss",
+ "Perseverance":"https://youtube.com/playlist?list=PLIChyVOpASG0jvCBwS5Rv6IAT6OH5DsJ1&si=91mbhX95-tcHGwJb",
+ "Power Up 1":"https://youtube.com/playlist?list=PL2y4YLn5dvphNxN4-SczZVWeD-T2W8etA&si=hbTDeshpP8--0w8A",
+ "I Forgive You":"https://youtu.be/2c9dsAu7jVc?si=B3BhiZi23mYJJ0sq",
+ "Embrace Your Mistakes":"https://youtu.be/QVZfl5fTfs4?si=lOfdjLMm229fDZzy",
+ "Think 1":"https://youtube.com/playlist?list=PL2y4YLn5dvph1tV-yUMf-UPtcCFipjjxf&si=j23YN8-ou6bWAFDQ",
+ "Think 3":"https://youtube.com/playlist?list=PL2y4YLn5dvpif1RJEYvFb4srSlrvnKTFi&si=SYtgRSzPYanXSk6T"
+};
 
 var level=null,S={days:{},name:"",teacher:""};
 function skey(){return "vb2026-"+level}
@@ -371,6 +387,17 @@ function summary(){
 }
 function refresh(){renderCal();renderStreak();$("#sumtxt").value=summary()}
 
+var RULES=[[/Affirmation/,"Affirmation"],[/song “Happy”/,"Happy"],[/We wish you a merry christmas/i,"Merry Christmas"],[/Be kind to others/i,"Be Kind"],[/Two Wolves/,"Two Wolves"],[/Super Minds 2/,"Super Minds 2"],[/perseverance/i,"Perseverance"],[/Power Up 1/,"Power Up 1"],[/I Forgive You/,"I Forgive You"],[/Embrace your Mistakes/i,"Embrace Your Mistakes"],[/Think 1/,"Think 1"],[/Think 3/,"Think 3"]];
+var ACT={video:"Abrir vídeo",song:"Abrir música",playlist:"Abrir playlist"};
+function typeOf(title){var ty="video";Object.keys(LEVELS).forEach(function(id){LEVELS[id].res.forEach(function(r){if(r[0]===title)ty=r[1]})});return ty}
+function linkHtml(t){
+  var out=[];
+  RULES.forEach(function(x){
+    if(x[0].test(t)){var u=URLS[x[1]];
+      if(u&&/^https:\/\//.test(u))out.push('<a href="'+esc(u)+'" target="_blank" rel="noopener">&#9654; '+ACT[typeOf(x[1])]+': '+esc(x[1])+'</a>');}
+  });
+  return out.length?'<div class="rl">'+out.join("")+'</div>':"";
+}
 function openDay(key){
   var day=null;for(var j=0;j<DAYS.length;j++)if(DAYS[j].key===key)day=DAYS[j];
   if(!day)return;
@@ -381,7 +408,7 @@ function openDay(key){
   dlg.className=day.cat;
   var items=list.map(function(it,i){
     var t=typeof it==="string"?it:it.t,emo=typeof it!=="string"&&it.emo;
-    return '<div class="item" data-i="'+i+'"><label><input type="checkbox" data-i="'+i+'"'+(r.acts.indexOf(i)>-1?' checked':'')+'><span>'+esc(t)+'</span></label>'+
+    return '<div class="item" data-i="'+i+'"><label><input type="checkbox" data-i="'+i+'"'+(r.acts.indexOf(i)>-1?' checked':'')+'><span>'+esc(t)+'</span></label>'+linkHtml(t)+
       (emo?'<div class="emo"><input type="text" class="emoIn" data-e="0" aria-label="Emotion 1" placeholder="emotion 1"><input type="text" class="emoIn" data-e="1" aria-label="Emotion 2" placeholder="emotion 2"></div>':'')+'</div>';
   }).join("");
   dlg.innerHTML=
@@ -463,5 +490,3 @@ window.addEventListener("hashchange",route);
 route();
 })();
 </script>
-
-</body></html>
