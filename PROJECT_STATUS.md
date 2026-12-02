@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-02 15:34:06 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-02 17:10:27 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD no início da tarefa atual | `ff9231d` — interruptor de tema e logo sem base registrados e disponíveis no remoto |
-| Fase atual | Avaliação da identidade de alunos e preparação de issue em inglês; nenhuma mudança funcional de cadastro aprovada/implementada |
+| HEAD no início da tarefa atual | `4a3d015` — proposta de identificação registrada e disponível no remoto |
+| Fase atual | Capturas comparativas locais para aprovação visual; código da aplicação preservado |
 
 ## Resumo executivo
 
@@ -37,6 +37,8 @@ Nesta tarefa, o controle foi simplificado para um switch acessível com clique/t
 
 O interruptor e a remoção da base da logo foram posteriormente registrados em `ff9231d`. Na consulta atual, o usuário pediu uma abordagem para evitar mistura por nomes iguais e um título/descrição de issue em inglês. Proposta preparada: identificador interno único e estável por aluno, nome apenas para exibição, identificador de entrada único separado do PIN e isolamento por aluno também no navegador e na aba Answers. Migração deve preservar dados e encaminhar registros ambíguos à revisão manual. É proposta para avaliação, sem implementação nem publicação automática de issue; apenas este status foi atualizado.
 
+A proposta anterior foi registrada em `4a3d015`. Para a solicitação de prints, foram gerados 28 PNGs da versão local e da versão publicada, em desktop e celular, além de galeria comparativa e ZIP em `.local/`, ignorado pelo Git. O GitHub Pages do repositório respondeu HTTP 200 e seu HTML corresponde integralmente à `origin/main` em `08e04b6`. Capturas diretas do site publicado e da aplicação local, com fontes carregadas, perfil limpo e Apps Script bloqueado; sem alterações funcionais, commit, push ou deploy.
+
 ## Arquitetura e tecnologias
 
 - **Cliente:** `index.html` contém a estrutura da interface; `styles.css` reúne o antigo bloco de estilos; `script.js` contém dados, regras, integração e funções encapsuladas em uma IIFE. Roteamento pelo hash da URL, SVGs gerados pelo JavaScript e atributos de apresentação preexistentes preservados. CSS carregado por link relativo; script clássico carregado ao final do HTML, após o diálogo. Sem framework, módulos ou build.
@@ -55,7 +57,7 @@ O interruptor e a remoção da base da logo foram posteriormente registrados em 
 - **Pontos:** o cliente exibe os valores retornados pelo serviço. O script recebido soma 1 por atividade (até duas/dia), 1 por dia com atividade e assinatura não vazia, 5 por bloco completo de cinco dias consecutivos com atividade e o bônus manual da teacher. A fórmula na coluna L é J + K. A sequência considera o calendário fixo, não comprova realização física das atividades ou sua data real. A regra foi testada em memória; integração publicada não verificada.
 - **Outros serviços:** Google Fonts (Fredoka/Nunito); links para vídeos e playlists no YouTube; Clipboard para cópia, com alternativa de seleção manual.
 - **Estrutura:** três arquivos de aplicação (`index.html`, `styles.css`, `script.js`), pasta `assets/` com a logo e quatro arquivos de documentação/configuração local, detalhados no README. Os três arquivos e a pasta de imagens precisam acompanhar qualquer cópia ou publicação autorizada. Sem `package.json`, lockfile, build ou dependências instaláveis declaradas.
-- **Hospedagem e deploy:** pendentes de confirmação. Não há workflows, configuração de provedor, domínio ou script de deploy nos arquivos/histórico disponíveis. A integração Apps Script não identifica onde o cliente está hospedado.
+- **Hospedagem e deploy:** [GitHub Pages do repositório](https://joyfulvillage23.github.io/joyful-village-vacation-bridge/) acessível em 2026-12-02, com HTML idêntico à `origin/main` em `08e04b6`; usado como referência publicada nos prints. Processo/configuração de deploy, responsáveis e ambiente de teste ainda não confirmados. Nenhuma publicação executada.
 - **Execução local:** abrir `index.html` ou usar servidor estático conforme o README. Nenhuma variável de ambiente é consumida atualmente.
 
 ## Funcionalidades
@@ -78,8 +80,9 @@ Estados permitidos: **Concluído**, **Em desenvolvimento**, **Pendente**, **Agua
 | Interruptor de tema e logo no cabeçalho | Concluído | 36 cenários de quatro larguras, três preferências iniciais do sistema e três níveis; clique, arraste de mouse/toque, cancelamento, teclado, movimento reduzido, persistência e abas verificados; fundo da logo transparente e arquivo original preservado |
 | Acessibilidade ampliada e compatibilidade entre navegadores | Necessita revisão | Escape fecha o diálogo e zoom não é bloqueado; auditoria de foco/contraste/leitor de tela, aparelhos físicos e Safari ainda pendentes |
 | Separação HTML/CSS/JavaScript | Concluído | Extração fiel, sintaxe, HTTP 200 e comparação de DOM/estilos/estado em 12 cenários Chrome; integração real não acessada |
-| Governança e documentação inicial | Concluído | Documentação e menu/logo anteriores disponíveis no remoto até `cdaea1c`; simplificação atual ainda local |
-| Identificação da hospedagem/deploy e ambiente de teste | Aguardando definição | Requer informações da organização; nenhuma configuração local comprova o processo |
+| Governança e documentação inicial | Concluído | Documentação e interface atuais disponíveis no remoto em `4a3d015`; registro desta entrega de prints ainda local |
+| Capturas comparativas para aprovação | Concluído | 28 PNGs, galeria local e ZIP; desktop 1440 × 1000 e mobile emulado 390 × 844; antes publicado e depois local; pasta ignorada pelo Git |
+| Identificação da hospedagem/deploy e ambiente de teste | Necessita revisão | GitHub Pages acessível e conteúdo comparado à main; processo de publicação e ambiente de teste ainda pendentes |
 
 ## Decisões tomadas
 
@@ -127,6 +130,8 @@ Datas dos commits abaixo conferidas no Git; descrições derivadas da leitura do
 | 2026-12-02 | Interruptor deslizante com sol/lua e gestos; detecção automática sem opção Sistema e fallback claro; base branca removida da logo. HTML/CSS/JS e documentação atualizados; 36 cenários e testes de gestos aprovados | Sem commit da tarefa; base `cdaea1c` |
 | 2026-12-02 | Registro do interruptor e ajuste de fundo, observado na consulta seguinte | `ff9231d` — `feat: adiciona interruptor de tema e remove fundo da logo` |
 | 2026-12-02 | Análise de identidade/nome, proposta de isolamento por aluno e preparação de issue em inglês; somente este status atualizado, sem alterações funcionais ou publicação de issue | Sem commit da consulta; base `ff9231d` |
+| 2026-12-02 | Registro da proposta anterior, observado no Git no início da tarefa de prints | `4a3d015` — `docs: registra proposta de identificacao unica de alunos` |
+| 2026-12-02 | Capturas de antes/depois em desktop/mobile, galeria e ZIP locais; confirmação da referência publicada no GitHub Pages. Código da aplicação preservado; somente este status alterado no versionamento | Sem commit/push da tarefa; base `4a3d015` |
 
 ## Bugs e problemas conhecidos
 
@@ -140,7 +145,7 @@ As prioridades são uma avaliação técnica inicial, sujeita à triagem do usu�
 | B04 / P2 — Média | Documento antes sem doctype, charset, viewport padrão ou idioma; em tela móvel de 390px, Chrome reproduziu largura de 980px e escala de 0,398 | Informações e controles reduzidos a aproximadamente 40% do tamanho; layout móvel não era aplicado como esperado | Resolvido nesta tarefa: estrutura HTML, idioma, charset e viewport restaurados; `CSS1Compat`, largura real e ausência de overflow verificados em 36 cenários. Regras/conteúdo preservados |
 | B05 / P2 — Média | `rawSave()` ignora exceções do armazenamento; `load()` só faz validação parcial da estrutura | Falhas de quota/permissão podem ficar silenciosas; dados malformados podem afetar a aplicação | Confirmado por inspeção; cenários de navegador pendentes. Proposta: validar estado e comunicar falhas mantendo compatibilidade |
 | B06 / P2 — Média | Reset remove cadastro do estado, mas chama apenas `refresh()`; pontos e campos online podem permanecer visualmente antigos; não há cancelamento explícito de operação pendente | Interface pode indicar dados anteriores após apagar progresso local; reconexão pode recuperar dados existentes no servidor | Suspeita fundamentada na leitura; teste de interação pendente. Proposta: definir comportamento e sincronizar interface/operações sem presumir exclusão remota |
-| B07 / P2 — Média | Script agora disponível apenas por anexo; ainda fora do repositório e sem confirmação de versão publicada, planilha real, hospedagem do cliente, ambiente de teste ou recuperação de dados | Não permite reproduzir nem verificar o fluxo completo a partir deste clone | Parcialmente esclarecido: lógica do script analisada, implantação não verificada. Proposta: documentar/versionar o servidor em tarefa própria e identificar os serviços sem segredos |
+| B07 / P2 — Média | Script disponível apenas por anexo; fora do repositório e sem confirmação da versão publicada, planilha real, ambiente de teste ou recuperação de dados | Não permite reproduzir nem verificar o fluxo completo a partir deste clone | Parcialmente esclarecido: lógica do script analisada e cliente antigo acessível no GitHub Pages; implantação do servidor e processo de publicação não verificados. Proposta: documentar/versionar o servidor em tarefa própria e identificar os serviços sem segredos |
 | B08 / P1 — Alta | No script recebido, identidade é nível + sessão + primeiro nome normalizado; teacher não distingue alunos. Confirmado em memória: mudar teacher com outro PIN encontra o cadastro anterior e rejeita o acesso | Alunos com mesmo primeiro nome no mesmo nível/sessão colidem; com mesmo PIN podem compartilhar o estado | Confirmado na lógica recebida; não consultados cadastros reais. Proposta: definir identificador de aluno único com a organização e planejar migração compatível |
 
 Outras limitações: datas e listas estão fixas no código; a interpretação dos rótulos `0–3` e `2–3` não foi confirmada com a organização. Não tratá-los automaticamente como idades. Não há service worker nem garantia de funcionamento offline completo; há apenas persistência local. O mesmo navegador/origem/nível compartilha estado entre alunos.
@@ -172,7 +177,7 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Tentativa inicial de acesso ao Apps Script em 2026-12-02: navegação indisponível, metadados Drive sem resultado e URL do editor não suportada pelo conector. Limitação de leitura do código posteriormente resolvida pelo anexo do usuário; acesso ao editor, implantação publicada e planilha real continuam sem verificação. Não foram alteradas permissões.
 
 - Cobertura atual de navegador: diálogos, preenchimento, seleção, resumo, persistência real e reset local passaram na refatoração e nos ajustes responsivos. Agora há testes geométricos em emulação móvel real e em temas claro/escuro; capturas do tema claro foram inspecionadas. Continuam pendentes auditoria completa de teclado/contraste/leitor de tela, aparelhos físicos/Safari, confirmação do conteúdo da Clipboard, falhas de quota/armazenamento e integração online.
-- Não verificados no ambiente real: disponibilidade/conteúdo dos vídeos, carregamento de fontes, controles de acesso, fórmulas de pontos e persistência do Apps Script publicado. A lógica do script recebido foi verificada conforme a seção abaixo.
+- Não verificados no ambiente real: disponibilidade/conteúdo dos vídeos, controles de acesso, fórmulas de pontos e persistência do Apps Script publicado. Fontes Fredoka/Nunito carregadas nas capturas comparativas de 2026-12-02; isso não garante disponibilidade futura. A lógica do script recebido foi verificada conforme a seção abaixo.
 - O comando de servidor Python documentado no README não foi executado; Python 3 não foi confirmado neste ambiente. A refatoração usou servidor HTTP Node.js temporário apenas para testes, encerrado ao final.
 - Não há suíte de testes versionada nem CI identificada. Os roteiros de diagnóstico foram executados pela linha de comando em memória; não foram adicionados ao repositório.
 - `npm --version` encontrou bloqueio de execução de `npm.ps1` no PowerShell. npm não é necessário ao projeto; nenhuma política de execução foi alterada.
@@ -245,6 +250,16 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Título/descrição em inglês preparados com reprodução usando dados fictícios, impacto, proposta para avaliação e critérios de aceitação, incluindo preservação de dados existentes e revisão de casos ambíguos. Nenhuma issue publicada por ferramentas.
 - Branch/remoto/fetch conferidos, árvore inicialmente limpa e `0 0` em `ff9231d`. Sem novos testes funcionais: consulta e documentação apenas; fontes da aplicação preservadas, revisão de diff/formatação realizada na entrega. Sem commit/push.
 
+### Capturas comparativas para aprovação — 2026-12-02
+
+- Início: `desenvolvimento-henrique`, árvore limpa, remoto oficial, fetch concluído e comparação `0 0` em `4a3d015`. Nenhuma integração de branches realizada.
+- Referência antiga consultada diretamente no GitHub Pages: HTTP 200, título correspondente e HTML idêntico à `origin/main` em `08e04b6`. Não foi usado apenas um checkout antigo como se fosse produção.
+- Entrega privada local: `.local/prints-aprovacao-2026-12-02/`, com 28 PNGs, `ABRIR-COMPARATIVO.html` e `LEIA-ME.txt`; ZIP ao lado da pasta. Duas versões × dois dispositivos × sete telas: início, painel, calendário, recursos, atividade, página completa e tema escuro. Exemplo de nível: Wolf Cubs, atividade de 23 de dezembro, campos vazios e nenhum progresso.
+- Chrome em perfil temporário: desktop 1440 × 1000 e celular emulado 390 × 844. Fredoka/Nunito carregadas em todas as capturas finais; zero exceções JavaScript e zero POSTs. Apps Script bloqueado; nenhum cadastro ou dado real utilizado.
+- Escala móvel antiga preservada: layout de 980px reduzido para 390px; atual em largura real de 390px. PNGs sem retoques; capturas de página completa têm alturas diferentes. Rolagem das seções limitada pelo tamanho real de cada página.
+- Dimensões e integridade dos 28 PNGs e links locais conferidos. Galeria aberta por arquivo local no Chrome: 28 imagens carregadas, seletor mobile/desktop funcionando, sem exceções; amostra dos prints e da galeria inspecionada visualmente. ZIP e revisão final de diff/arquivos conferidos na entrega.
+- Navegadores e servidores próprios encerrados. Pasta/ZIP cobertos por `.local/` no `.gitignore`; não acompanham clone/commit/push. Código da aplicação preservado; somente este status alterado entre os arquivos versionados. Capturas não substituem validação em aparelho físico/Safari nem testes do serviço online.
+
 ## Próximas tarefas
 
 
@@ -256,7 +271,7 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 | P0 — Crítica | Nenhuma ocorrência crítica comprovada nesta análise | Reclassificar se houver evidência de exposição ou perda de dados real |
 | P1 — Alta | Definir e corrigir associação de respostas online ao nível/identidade (B01) e controle de alterações pendentes (B02) | Escolha da próxima tarefa; testes isolados e posterior validação de integração |
 | P1 — Alta | Revisar armazenamento/tentativas/recuperação de PIN (B03) e colisão de primeiro nome (B08) | Escolha da próxima tarefa, definição de identidade com a organização e ambiente de teste isolado |
-| P2 — Média | Confirmar hospedagem, URL oficial, responsáveis, processo de deploy e ambiente de teste; documentar contrato/regras online (B07) | Informações da organização |
+| P2 — Média | Confirmar responsáveis, processo de deploy e ambiente de teste; documentar contrato/regras online (B07). GitHub Pages acessível identificado nesta tarefa | Informações da organização |
 | P2 — Média | Avaliar falhas de armazenamento e reset conectado (B05–B06); validar em aparelho físico/Safari e ampliar acessibilidade | Tarefa correspondente e dados fictícios; B04 resolvido no ajuste responsivo |
 | P3 — Baixa | Avaliar verificações automatizadas proporcionais | Proposta futura; nenhuma dependência nova aprovada. Separação do arquivo único atendida nesta tarefa |
 
@@ -268,18 +283,18 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 - Para testar localmente, usar dados fictícios, perfil limpo e bloqueio das requisições ao Apps Script quando for necessário isolamento. Não reutilizar cadastros reais; abrir um nível com cadastro local já salvo pode reconectar automaticamente.
 - Progresso depende da origem e do perfil do navegador; clone, commit e push não transferem `localStorage`. Não colocar exports de alunos no Git. Não há procedimento de migração de dados validado.
 - Google Fonts, YouTube e Apps Script dependem de rede e de serviços externos. Apenas o cliente é reproduzível a partir deste clone. A cópia do Apps Script analisada foi recebida por anexo e não está versionada; requer planilha vinculada, serviços `SpreadsheetApp`, `LockService` e `ContentService`. Os comentários do arquivo descrevem publicação de web app executando como proprietário com acesso “Anyone”, mas a configuração efetivamente publicada não foi verificada e nenhum deploy está autorizado.
-- Sem configuração conhecida de hospedagem/deploy; confirmar antes de documentar ou executar publicação.
+- Referência publicada acessível no GitHub Pages, conforme a seção de arquitetura; configuração/processo de deploy ainda não confirmados. Não executar publicação sem autorização expressa.
 - `.gitignore` cobre ambientes locais, chaves/credenciais em padrões comuns, dados e backups em pastas locais e artefatos. Não elimina a necessidade de revisar cada arquivo antes de commit.
 - Não foram criados `.env.example` (sem suporte a variáveis) ou `CHANGELOG.md` (histórico operacional neste arquivo e no Git é suficiente nesta fase).
 
 ## Ponto de retomada
 
-- **Última tarefa:** orientar sobre identificação única e preparar título/descrição de issue em inglês sobre mistura de cadastros.
-- **Estado da entrega:** proposta e issue redigidas para o usuário avaliar/copiar; apenas este status atualizado. Nenhuma alteração de cadastro, migração ou publicação de issue realizada; sem commit/push.
+- **Última tarefa:** preparar pasta local com prints comparativos desktop/mobile da interface atual e da antiga publicada para aprovação.
+- **Estado da entrega:** 28 PNGs, galeria e instruções em `.local/prints-aprovacao-2026-12-02/`; ZIP em `.local/prints-aprovacao-2026-12-02.zip`. Código preservado; apenas este status atualizado no versionamento. Sem commit/push, merge ou deploy.
 - **Concluído:** análise da estrutura e dos cinco commits, fetch/comparação remota, inventário das tecnologias/funcionalidades, regras permanentes e fluxo entre computadores; verificações estáticas e simulações descritas acima.
 - **Ainda precisa ser feito:** validar em celular físico/Safari e ampliar auditoria de acessibilidade; confirmar implantação/planilha e ambiente de teste para o fluxo online. PIN, abas e fórmula estão esclarecidos para a cópia recebida. B04 resolvido; B01–B03, B05–B06 e B08 permanecem propostas sem implementação.
-- **Bloqueios:** nenhum para explicar a lógica recebida; falta de identificação da implantação, planilha e ambiente de teste limita validação real. O servidor segue fora do repositório.
-- **Próxima ação recomendada:** usuário abrir a issue com o texto preparado e obter orientação do responsável antes de implementar identidade/migração. Mensagem sugerida para este registro documental: `docs: registra proposta de identificacao unica de alunos`.
-- **Git no momento desta atualização:** HEAD `ff9231d`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); somente este status modificado, sem commit/push. Revalidar no início da próxima sessão.
-- **Continuidade em outro computador:** interruptor/logo atuais disponíveis no remoto em `ff9231d`; registro desta proposta permanece local até commit/push autorizados e concluídos. Manter HTML/CSS/JavaScript e `assets/`.
+- **Bloqueios:** nenhum para os prints. Falta de identificação da implantação do Apps Script, planilha e ambiente de teste limita validação online; o servidor segue fora do repositório.
+- **Próxima ação recomendada:** usuário enviar os prints/ZIP para aprovação visual e informar os ajustes desejados. Orientação sobre criar issue foi cancelada pelo usuário; nenhuma issue deve ser criada por iniciativa do agente. Identidade/migração continuam propostas sem implementação. Mensagem sugerida para o registro desta entrega: `docs: registra capturas comparativas para aprovacao`.
+- **Git no momento desta atualização:** HEAD `4a3d015`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); somente este status modificado, sem commit/push. Revalidar no início da próxima sessão.
+- **Continuidade em outro computador:** código/documentação anteriores disponíveis no remoto em `4a3d015`; registro desta entrega permanece local até commit/push autorizados. Prints/ZIP são privados locais e exigem transferência separada caso desejada; não serão enviados pelo Git. Manter HTML/CSS/JavaScript e `assets/`.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
