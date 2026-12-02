@@ -39,8 +39,8 @@ Fontes de referência: este arquivo para instruções e padrões permanentes; `P
 - Não alterar calendários, listas de atividades, limites de seleção, sessões ou pontuação como parte de uma tarefa de organização/documentação.
 - Prioridades registradas para problemas técnicos são recomendações de triagem, não autorização para implementar correções fora do escopo solicitado.
 - Manter a separação entre `index.html`, `styles.css` e `script.js`, com referências relativas. O script é carregado ao final do HTML, após os elementos usados pela aplicação. Os três arquivos devem ser mantidos juntos na execução e em eventual publicação autorizada; não há build ou módulos necessários.
-- Preservar também a pasta `assets/` nas cópias/publicações. Usar a logo original sem alterar cores ou proporção e manter texto alternativo acessível.
-- Aparência: Sistema é o padrão; Claro/Escuro são escolhas manuais persistidas separadamente na chave `vb-theme`. Voltar a Sistema remove essa chave. Não misturar a preferência visual com `vb2026-<nível>` nem apagá-la ao limpar progresso de aluno. Manter as três opções acessíveis por teclado.
+- Preservar também a pasta `assets/` nas cópias/publicações. Usar a logo original sem alterar cores ou proporção, manter texto alternativo acessível e fundo transparente para mostrar o mesmo background do cabeçalho, sem base branca.
+- Aparência: usar interruptor apenas com sol/lua, acionável por clique, arraste e teclado, sem menu ou opção “Sistema”. Na ausência de escolha manual, seguir o dispositivo; sem preferência detectável, usar claro. Manter a escolha manual separada em `vb-theme`, sem misturar com `vb2026-<nível>` nem removê-la ao limpar progresso. Respeitar preferência de movimento reduzido.
 
 ## Segurança e privacidade
 

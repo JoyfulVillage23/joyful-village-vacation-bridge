@@ -70,8 +70,9 @@ O comando Python é uma instrução de execução; sua execução nesta tarefa n
 - Apagamento do progresso local mediante segundo clique de confirmação. Não equivale a apagar dados no servidor.
 - Layout ajustado à largura do aparelho, com textos e campos maiores, botões com altura mínima de 48px e meses empilhados em telas menores. Diálogos aproveitam a largura do celular e mantêm o cabeçalho/fechar visíveis durante a rolagem. Os textos e as regras existentes foram preservados.
 - Recursos Digitais em duas colunas com cards quadrados até 600px, preservando títulos, tipos e links; em telas maiores, mantém-se a grade adaptativa.
-- Logo original transparente no cabeçalho, sobre uma base branca para preservar a leitura das cores nos dois temas.
-- Botão “Tema” com opções Sistema, Claro e Escuro. Sistema é o padrão e acompanha o dispositivo; escolhas manuais ficam salvas neste navegador em `vb-theme`. Voltar a Sistema remove a preferência manual. A escolha funciona entre níveis e abas da mesma origem e é independente do progresso dos alunos. Se o armazenamento estiver indisponível, a troca continua funcionando na página atual.
+- Logo original transparente no cabeçalho, sem base branca; o fundo visível é o próprio cabeçalho nos dois temas.
+- Interruptor de sol/lua, sem menu, alterna entre claro/escuro por clique, toque ou arraste horizontal. Sem escolha manual salva, acompanha o dispositivo; sem preferência detectável, usa claro. Enter/Espaço alternam e as setas esquerda/direita escolhem claro/escuro; a animação respeita movimento reduzido.
+- A escolha manual fica em `vb-theme`, é independente do progresso e se sincroniza entre abas da mesma origem. Se o armazenamento estiver indisponível, a troca funciona na página atual. Não há opção visual “Sistema”; o comportamento automático é usado quando não existe preferência manual válida.
 - Temas claro/escuro e layouts verificados em Chrome com larguras de 320 a 1280px. Validação em aparelhos físicos, Safari e auditoria completa de acessibilidade permanecem pendentes.
 
 Consulte o status para a classificação de verificação de cada funcionalidade e os riscos conhecidos. A existência desses fluxos no código não comprova funcionamento integral da integração online.
@@ -97,10 +98,10 @@ O fluxo completo entre computadores está no `AGENTS.md`. Atualize a documentaç
 Para registrar o controle de tema, a logo e a documentação correspondente, os comandos sugeridos, **somente após autorização**, são:
 
 ```sh
-git add index.html styles.css script.js assets/joyful-village-logo.png AGENTS.md PROJECT_STATUS.md README.md
+git add index.html styles.css script.js AGENTS.md PROJECT_STATUS.md README.md
 git diff --cached --check
 git diff --cached
-git commit -m "feat: adiciona seletor de tema e logo no cabecalho"
+git commit -m "feat: adiciona interruptor de tema e remove fundo da logo"
 git push origin desenvolvimento-henrique
 ```
 

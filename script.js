@@ -4,62 +4,84 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&am
 
 /* Appearance preference is independent of student progress. */
 var THEME_KEY="vb-theme";
-var themeControl=$("#themeControl"),themeToggle=$("#themeToggle"),themeMenu=$("#themeMenu");
-var themeOptions=Array.from(themeMenu.querySelectorAll("[data-theme-mode]"));
-var themeLabels={system:"Sistema",light:"Claro",dark:"Escuro"};
+var themeToggle=$("#themeToggle"),themeQuery=null,themeDrag=null,themeIgnoreClick=false;
+try{themeQuery=window.matchMedia("(prefers-color-scheme: dark)")}catch(e){}
 function readTheme(){
   var value=null;
   try{value=localStorage.getItem(THEME_KEY)}catch(e){}
-  return value==="light"||value==="dark"?value:"system";
+  return value==="light"||value==="dark"?value:null;
 }
-function applyTheme(mode){
-  if(mode==="system")document.documentElement.removeAttribute("data-theme");
-  else document.documentElement.setAttribute("data-theme",mode);
-  themeOptions.forEach(function(option){option.setAttribute("aria-checked",String(option.getAttribute("data-theme-mode")===mode))});
-  $("#themeIcon").innerHTML=themeOptions.filter(function(option){return option.getAttribute("data-theme-mode")===mode})[0].querySelector("svg").innerHTML;
-  themeToggle.setAttribute("aria-label","Tema: "+themeLabels[mode]+". Alterar tema");
+var themePreference=readTheme();
+function isDarkTheme(){return themePreference?themePreference==="dark":!!(themeQuery&&themeQuery.matches)}
+function applyTheme(){
+  var dark=isDarkTheme();
+  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+  themeToggle.setAttribute("aria-checked",String(dark));
+  themeToggle.setAttribute("title",dark?"Ativar modo claro":"Ativar modo escuro");
+  themeToggle.style.setProperty("--theme-position",dark?"1":"0");
 }
-function closeThemeMenu(restoreFocus){
-  themeMenu.hidden=true;
-  themeToggle.setAttribute("aria-expanded","false");
-  if(restoreFocus)themeToggle.focus();
+function chooseTheme(mode){
+  themePreference=mode;
+  applyTheme();
+  try{localStorage.setItem(THEME_KEY,mode)}catch(e){}
 }
-function openThemeMenu(index){
-  themeMenu.hidden=false;
-  themeToggle.setAttribute("aria-expanded","true");
-  var selected=themeMenu.querySelector('[aria-checked="true"]');
-  (typeof index==="number"?themeOptions[index]:selected).focus();
+function cancelThemeDrag(){
+  themeDrag=null;
+  themeToggle.classList.remove("is-dragging");
+  applyTheme();
 }
-applyTheme(readTheme());
-themeToggle.addEventListener("click",function(){
-  if(themeMenu.hidden)openThemeMenu();else closeThemeMenu(false);
+applyTheme();
+themeToggle.addEventListener("click",function(e){
+  if(themeIgnoreClick&&e.detail>0){themeIgnoreClick=false;return}
+  themeIgnoreClick=false;
+  chooseTheme(isDarkTheme()?"light":"dark");
 });
 themeToggle.addEventListener("keydown",function(e){
-  if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
     e.preventDefault();
-    openThemeMenu(e.key==="ArrowDown"?0:themeOptions.length-1);
-  }else if(e.key==="Escape")closeThemeMenu(true);
+    chooseTheme(e.key==="ArrowRight"?"dark":"light");
+  }
 });
-themeOptions.forEach(function(option){
-  option.addEventListener("click",function(){
-    var mode=option.getAttribute("data-theme-mode");
-    applyTheme(mode);
-    try{if(mode==="system")localStorage.removeItem(THEME_KEY);else localStorage.setItem(THEME_KEY,mode)}catch(e){}
-    closeThemeMenu(true);
-  });
+themeToggle.addEventListener("pointerdown",function(e){
+  if(!e.isPrimary||e.button!==0)return;
+  themeIgnoreClick=false;
+  themeDrag={id:e.pointerId,x:e.clientX,y:e.clientY,start:isDarkTheme()?1:0,position:isDarkTheme()?1:0,moved:false};
+  themeToggle.setPointerCapture(e.pointerId);
+  themeToggle.focus({preventScroll:true});
 });
-themeMenu.addEventListener("keydown",function(e){
-  var index=themeOptions.indexOf(document.activeElement);
-  if(e.key==="ArrowDown"||e.key==="ArrowUp"||e.key==="Home"||e.key==="End"){
-    e.preventDefault();
-    var next=e.key==="Home"?0:e.key==="End"?themeOptions.length-1:(index+(e.key==="ArrowDown"?1:-1)+themeOptions.length)%themeOptions.length;
-    themeOptions[next].focus();
-  }else if(e.key==="Escape"){
-    e.preventDefault();closeThemeMenu(true);
-  }else if(e.key==="Tab")closeThemeMenu(false);
+themeToggle.addEventListener("pointermove",function(e){
+  if(!themeDrag||themeDrag.id!==e.pointerId)return;
+  var dx=e.clientX-themeDrag.x,dy=e.clientY-themeDrag.y;
+  if(!themeDrag.moved&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){
+    themeDrag.moved=true;
+    themeToggle.classList.add("is-dragging");
+  }
+  if(themeDrag.moved){
+    themeDrag.position=Math.max(0,Math.min(1,themeDrag.start+dx/(themeToggle.offsetWidth/2)));
+    themeToggle.style.setProperty("--theme-position",String(themeDrag.position));
+  }
 });
-document.addEventListener("click",function(e){if(!themeControl.contains(e.target))closeThemeMenu(false)});
-window.addEventListener("storage",function(e){if(e.key===THEME_KEY||e.key===null)applyTheme(readTheme())});
+themeToggle.addEventListener("pointerup",function(e){
+  if(!themeDrag||themeDrag.id!==e.pointerId)return;
+  var drag=themeDrag;
+  themeDrag=null;
+  themeToggle.classList.remove("is-dragging");
+  if(drag.moved){
+    themeIgnoreClick=true;
+    chooseTheme(drag.position>=.5?"dark":"light");
+  }else applyTheme();
+  if(themeToggle.hasPointerCapture(e.pointerId))themeToggle.releasePointerCapture(e.pointerId);
+});
+themeToggle.addEventListener("pointercancel",cancelThemeDrag);
+themeToggle.addEventListener("lostpointercapture",function(){if(themeDrag)cancelThemeDrag()});
+if(themeQuery){
+  var followSystemTheme=function(){if(!themePreference)applyTheme()};
+  if(themeQuery.addEventListener)themeQuery.addEventListener("change",followSystemTheme);
+  else if(themeQuery.addListener)themeQuery.addListener(followSystemTheme);
+}
+window.addEventListener("storage",function(e){
+  if(e.key===THEME_KEY||e.key===null){themePreference=readTheme();cancelThemeDrag()}
+});
 /* End appearance preference. */
 
 var CAT={songs:"Songs",rel:"Relationships",mind:"Mindfulness",video:"Video",goals:"Goals"};

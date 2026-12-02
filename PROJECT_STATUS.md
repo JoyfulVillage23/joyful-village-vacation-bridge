@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-02 14:50:18 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-02 15:08:52 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD no início da tarefa atual | `9457b1b` — melhorias mobile e cards de recursos registrados e disponíveis no remoto |
-| Fase atual | Seletor de tema e logo original implementados e verificados localmente; sem commit/push da tarefa |
+| HEAD no início da tarefa atual | `cdaea1c` — menu de tema e logo original registrados e disponíveis no remoto |
+| Fase atual | Interruptor de tema simplificado e fundo transparente da logo verificados localmente; sem commit/push da tarefa |
 
 ## Resumo executivo
 
@@ -31,15 +31,18 @@ Na tarefa atual, foram ajustados somente apresentação e estrutura HTML: viewpo
 
 Em complemento solicitado pelo usuário, a seção Recursos Digitais usa duas colunas e cards quadrados até 600px. O ajuste acrescenta quatro regras ao bloco CSS móvel, com títulos e links preservados e sem cortes nos tamanhos testados. A grade acima de 600px permaneceu igual à versão anterior. Passaram 42 cenários focados em recursos; alterações mobile anteriores, ainda locais, foram preservadas.
 
-As melhorias mobile anteriores foram posteriormente registradas em `9457b1b`. Nesta tarefa foi adicionado o botão “Tema”, com Sistema (padrão), Claro e Escuro, persistência independente dos alunos e sincronização entre abas. O texto amarelo de marca foi substituído pelo PNG original transparente, copiado sem alteração de bytes para `assets/joyful-village-logo.png`, com texto alternativo e base branca para contraste. Passaram 30 cenários em cinco larguras e três níveis, além de teclado, persistência e falhas de armazenamento; sem erros JavaScript ou POSTs. Regras e lógica de progresso anteriores preservadas.
+As melhorias mobile anteriores foram posteriormente registradas em `9457b1b`. Na tarefa seguinte foi adicionado o menu de tema e a logo original com base branca, registrados em `cdaea1c`; passaram 30 cenários. O usuário posteriormente solicitou substituir esse menu por interruptor de sol/lua e remover a base branca.
+
+Nesta tarefa, o controle foi simplificado para um switch acessível com clique/toque, arraste horizontal e teclado. Sem preferência manual válida segue o dispositivo; sem preferência detectável usa claro. A chave `vb-theme` e o isolamento do progresso foram preservados. A base branca foi removida por CSS, sem editar o PNG. Passaram 36 cenários de layout/padrão do sistema, além de mouse, toque, cancelamento de arraste, teclado, persistência e movimento reduzido, sem exceções ou POSTs.
 
 ## Arquitetura e tecnologias
 
 - **Cliente:** `index.html` contém a estrutura da interface; `styles.css` reúne o antigo bloco de estilos; `script.js` contém dados, regras, integração e funções encapsuladas em uma IIFE. Roteamento pelo hash da URL, SVGs gerados pelo JavaScript e atributos de apresentação preexistentes preservados. CSS carregado por link relativo; script clássico carregado ao final do HTML, após o diálogo. Sem framework, módulos ou build.
 - **Apresentação responsiva:** documento HTML completo com `doctype`, `lang="pt-BR"`, UTF-8 e viewport `width=device-width, initial-scale=1, viewport-fit=cover`, sem bloquear zoom. Texto-base móvel 17px; campos e labels 16px; notas/datas 15px; botões principais com altura mínima de 48px; calendário com células de altura mínima de 68px. Meses empilhados até 860px; formulário em coluna até 600px; diálogo com cabeçalho fixado durante rolagem. Conteúdo e regras permanecem em seus arquivos originais.
 - **Recursos Digitais:** até 600px, grade de duas colunas com `minmax(0,1fr)` e cards com proporção `1 / 1`; textos podem quebrar linha e o link visual “Abrir” fica na base do card. Acima disso, grade adaptativa existente preservada. O card inteiro continua sendo o mesmo link.
-- **Aparência:** controle no cabeçalho com menu Sistema/Claro/Escuro, indicação de seleção e suporte a teclado. `vb-theme` guarda apenas `light` ou `dark`; Sistema remove a chave e o atributo `data-theme`, deixando a media query acompanhar o dispositivo. Preferência inválida ou leitura indisponível usa Sistema; escrita indisponível mantém a troca na página atual. Eventos `storage` sincronizam abas da mesma origem. Nenhum dado de aluno usa essa chave.
-- **Logo:** `assets/joyful-village-logo.png`, original PNG RGBA de 644 × 387 fornecido pelo usuário, sem edição. Hash de origem/destino igual e transparência conferida em canvas. Dimensões CSS proporcionais e base branca no cabeçalho preservam as cores em ambos os temas; `alt="Joyful Village"` mantém identificação acessível.
+- **Aparência:** botão `role="switch"` com sol/lua, `aria-checked` e indicador deslizante; sem menu nem opção visual Sistema. Clique/Enter/Espaço alternam; setas esquerda/direita escolhem claro/escuro. Pointer Events permitem arraste com mouse/toque e cancelamento sem troca acidental; o clique gerado após arraste é ignorado para evitar dupla alternância. Movimento reduzido desativa a animação.
+- **Preferência de tema:** `vb-theme` continua guardando apenas `light` ou `dark`. Sem chave válida, `matchMedia` acompanha o dispositivo; sem suporte/sinal escuro, usa claro. O modo efetivo é aplicado em `data-theme` e atualizado quando o sistema muda, enquanto não houver escolha manual. Eventos `storage` sincronizam abas. Falha de armazenamento permite troca na página atual; dados dos alunos não usam essa chave.
+- **Logo:** `assets/joyful-village-logo.png`, PNG RGBA original de 644 × 387, sem edição; proporção e `alt="Joyful Village"` preservados. `.brand` e seus ancestrais até o hero não têm fundo próprio, deixando a transparência mostrar o background do cabeçalho. A base branca anterior foi removida por solicitação expressa do usuário.
 - **Dados:** `LEVELS` contém listas e recursos; `DEC`, `JAN` e `DAYS` definem o calendário fixo. Wolf Cubs tem 49 atividades e 9 referências de recursos; Wolves, 46 e 4; Wolves 4 & Advanced, 47 e 3. São 12 URLs distintas no mapa de recursos.
 - **Estado local:** `S`, persistido em `localStorage` como `vb2026-<nível>`, reúne nome, teacher, dias, respostas, notas, assinaturas e, após conexão, dados de acesso e resumo de pontos. Isolamento por nível; não por aluno.
 - **Conclusão de dia:** pelo menos uma atividade selecionada. A assinatura não é exigida para essa contagem. A interface limita a seleção a duas atividades; escrever uma resposta pode selecionar a atividade automaticamente.
@@ -70,10 +73,10 @@ Estados permitidos: **Concluído**, **Em desenvolvimento**, **Pendente**, **Agua
 | Apagar progresso neste aparelho, sem conexão online | Concluído | Primeiro clique preserva dados e segundo limpa o progresso local, verificado no Chrome; cenário conectado permanece em B06 |
 | Responsividade e legibilidade, temas claro/escuro | Concluído | 36 cenários Chrome: larguras 320/360/390/430/768/1280, três níveis e dois temas; largura do viewport correta, sem rolagem horizontal na página/diálogo e textos/controles maiores. Capturas móveis claras inspecionadas |
 | Recursos Digitais compactos no celular | Concluído | 42 cenários: sete larguras, dois temas e três níveis; duas colunas quadradas até 600px, conteúdo sem cortes, textos/URLs/atributos de links preservados; grade maior sem alterações |
-| Escolha de tema e logo no cabeçalho | Concluído | Sistema padrão, Claro/Escuro persistidos, mudanças do dispositivo, recarga, sincronização entre abas, teclado e armazenamento indisponível verificados; PNG original/transparência/proporção conferidos em 30 cenários de layout |
+| Interruptor de tema e logo no cabeçalho | Concluído | 36 cenários de quatro larguras, três preferências iniciais do sistema e três níveis; clique, arraste de mouse/toque, cancelamento, teclado, movimento reduzido, persistência e abas verificados; fundo da logo transparente e arquivo original preservado |
 | Acessibilidade ampliada e compatibilidade entre navegadores | Necessita revisão | Escape fecha o diálogo e zoom não é bloqueado; auditoria de foco/contraste/leitor de tela, aparelhos físicos e Safari ainda pendentes |
 | Separação HTML/CSS/JavaScript | Concluído | Extração fiel, sintaxe, HTTP 200 e comparação de DOM/estilos/estado em 12 cenários Chrome; integração real não acessada |
-| Governança e documentação inicial | Concluído | Documentação e melhorias mobile disponíveis no remoto até `9457b1b`; atualização de tema/logo ainda local |
+| Governança e documentação inicial | Concluído | Documentação e menu/logo anteriores disponíveis no remoto até `cdaea1c`; simplificação atual ainda local |
 | Identificação da hospedagem/deploy e ambiente de teste | Aguardando definição | Requer informações da organização; nenhuma configuração local comprova o processo |
 
 ## Decisões tomadas
@@ -90,6 +93,7 @@ Estados permitidos: **Concluído**, **Em desenvolvimento**, **Pendente**, **Agua
 | 2026-12-02 | Melhorar responsividade e legibilidade sem mudar nenhuma informação existente | Pedido expresso do usuário; alterar apenas HTML de estrutura/metadados e CSS, mantendo JavaScript, textos, identidade visual e regras | Confirmada pelo usuário; dimensões e breakpoints como decisão de implementação |
 | 2026-12-02 | Recursos Digitais em cards quadrados e duas colunas nas telas menores | Reduzir a extensão da lista no celular, preservando informações e links | Confirmada pelo usuário; limite de 600px segue o breakpoint móvel existente |
 | 2026-12-02 | Adicionar controle de tema com padrão do sistema e substituir marca textual pela logo fornecida | Pedido expresso do usuário; três opções explícitas e acessíveis, chave visual independente do progresso, arquivo original sem edição | Confirmada pelo usuário; menu, chave `vb-theme` e base branca como decisões de implementação |
+| 2026-12-02 | Substituir menu por interruptor de sol/lua com clique/arraste; retirar opção visual Sistema e base branca da logo | Correção expressa de UI/UX pelo usuário; preferência automática do dispositivo e claro como fallback, preservando preferência manual e progresso | Confirmada pelo usuário; substitui a apresentação da decisão anterior |
 
 ## Histórico de desenvolvimento
 
@@ -116,6 +120,8 @@ Datas dos commits abaixo conferidas no Git; descrições derivadas da leitura do
 | 2026-12-02 | Cards de Recursos Digitais em duas colunas quadradas até 600px; somente CSS e documentação ajustados sobre as alterações mobile locais. 42 cenários focados aprovados; captura de 390px inspecionada | Sem commit da tarefa; base `5e265b9` |
 | 2026-12-02 | Registro das melhorias mobile e cards de recursos, observado no início da tarefa seguinte | `9457b1b` — `fix: melhora layout mobile e compacta recursos digitais` |
 | 2026-12-02 | Botão/menu de tema no cabeçalho, persistência independente e logo original em `assets/`; `index.html`, `styles.css`, `script.js`, AGENTS, README e este status atualizados. 30 cenários e testes de teclado/armazenamento aprovados | Sem commit da tarefa; base `9457b1b` |
+| 2026-12-02 | Registro do menu de tema e logo, observado no início da tarefa seguinte | `cdaea1c` — `feat: adiciona seletor de tema e logo no cabecalho` |
+| 2026-12-02 | Interruptor deslizante com sol/lua e gestos; detecção automática sem opção Sistema e fallback claro; base branca removida da logo. HTML/CSS/JS e documentação atualizados; 36 cenários e testes de gestos aprovados | Sem commit da tarefa; base `cdaea1c` |
 
 ## Bugs e problemas conhecidos
 
@@ -218,6 +224,15 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Trocar tema não alterou o estado dos alunos; apagar progresso não removeu a preferência visual. Seleção de atividade, assinatura e contagem de dias continuaram funcionando. O bloco preexistente da aplicação foi preservado; somente a lógica de aparência foi acrescentada ao JavaScript.
 - `node --check script.js`, documentação e `git diff --check` aprovados na entrega. Zero exceções JavaScript e zero POSTs, serviços externos bloqueados, perfil temporário com dados fictícios; sem acesso à planilha ou API real. Roteiro/relatório/capturas em `.tmp/` ignorado; navegador e servidor encerrados. Sem commit/push.
 
+### Interruptor simplificado e logo sem base — 2026-12-02
+
+- Início: `desenvolvimento-henrique`, árvore limpa, remoto oficial/fetch conferidos e comparação em `cdaea1c`: `0 0`.
+- Matriz aprovada: 320/390/768/1280 × sistema claro/escuro/sem preferência × três níveis = 36 cenários. Apenas dois ícones, sem menu; controle acessível e página sem overflow horizontal. Ausência de `matchMedia` testada separadamente, com fallback claro mesmo em sistema emulado escuro.
+- Clique e arraste reais de mouse/toque verificados: indicador acompanha posição intermediária, completa para ambos os lados, arraste curto volta ao lado original, cancelamento de toque restaura o estado e não há alternância dupla ao soltar. Toque simples, Enter/Espaço e setas também passaram; movimento reduzido remove a transição.
+- Preferência manual persiste após recarga e prevalece sobre o dispositivo; ausência de escolha acompanha mudanças do sistema. Sincronização entre abas, falha de armazenamento e independência do progresso verificadas. A lógica de atividades anterior foi preservada.
+- Logo original intacta; estilos da marca/imagem/contêiner transparentes, expondo o background do cabeçalho. Capturas móveis clara/escura inspecionadas. Sem edições no bitmap, dependências, chamadas ao Apps Script ou dados reais.
+- Zero exceções JavaScript e zero POSTs; servidor/navegador encerrados. Roteiro/relatório/capturas em `.tmp/` ignorado. Sintaxe, revisão documental e `git diff --check` na entrega; sem commit/push.
+
 ## Próximas tarefas
 
 
@@ -247,12 +262,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** adicionar controle de tema com padrão do dispositivo e substituir a marca textual pela logo original transparente.
-- **Estado da entrega:** interface/estilos e lógica de tema implementados, PNG original em `assets/`, AGENTS/README/status atualizados. 30 cenários de layout/tema e testes de teclado, persistência e falhas de armazenamento aprovados. Sem commit/push da tarefa.
+- **Última tarefa:** simplificar o controle para interruptor com sol/lua, clique e arraste, retirando opção Sistema e base branca da logo.
+- **Estado da entrega:** HTML/CSS/JS e documentação atualizados; 36 cenários mais testes reais de gestos, teclado e persistência aprovados. PNG e lógica de progresso preservados. Sem commit/push da tarefa.
 - **Concluído:** análise da estrutura e dos cinco commits, fetch/comparação remota, inventário das tecnologias/funcionalidades, regras permanentes e fluxo entre computadores; verificações estáticas e simulações descritas acima.
 - **Ainda precisa ser feito:** validar em celular físico/Safari e ampliar auditoria de acessibilidade; confirmar implantação/planilha e ambiente de teste para o fluxo online. PIN, abas e fórmula estão esclarecidos para a cópia recebida. B04 resolvido; B01–B03, B05–B06 e B08 permanecem propostas sem implementação.
 - **Bloqueios:** nenhum para explicar a lógica recebida; falta de identificação da implantação, planilha e ambiente de teste limita validação real. O servidor segue fora do repositório.
-- **Próxima ação recomendada:** usuário revisar tema/logo no próprio aparelho, registrando/enviando quando autorizar. Mensagem sugerida: `feat: adiciona seletor de tema e logo no cabecalho`. Preservar `assets/` na cópia/publicação; problemas de autenticação/sincronização anteriores continuam fora deste escopo.
-- **Git no momento desta atualização:** HEAD `9457b1b`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); seis arquivos modificados (`index.html`, `styles.css`, `script.js`, AGENTS, README e este status) e PNG novo em `assets/`, sem commit/push. `.tmp/` ignorado; revalidar no início da próxima sessão.
-- **Continuidade em outro computador:** melhorias mobile disponíveis no remoto em `9457b1b`; controle de tema/logo atuais permanecem locais até commit/push autorizados e concluídos. Manter HTML/CSS/JavaScript e `assets/`; a preferência `vb-theme` pertence ao navegador/origem e não acompanha o Git.
+- **Próxima ação recomendada:** usuário revisar clique/arraste e logo no próprio aparelho, registrando/enviando quando autorizar. Mensagem sugerida: `feat: adiciona interruptor de tema e remove fundo da logo`. Preservar `assets/` na cópia/publicação; problemas de autenticação/sincronização anteriores continuam fora deste escopo.
+- **Git no momento desta atualização:** HEAD `cdaea1c`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); seis arquivos modificados (HTML/CSS/JS, AGENTS, README e este status), sem commit/push; PNG sem alterações. `.tmp/` ignorado; revalidar no início da próxima sessão.
+- **Continuidade em outro computador:** menu/logo anteriores disponíveis no remoto em `cdaea1c`; simplificação atual permanece local até commit/push autorizados e concluídos. Manter HTML/CSS/JavaScript e `assets/`; a preferência `vb-theme` pertence ao navegador/origem e não acompanha o Git.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
