@@ -15,6 +15,7 @@ Leia integralmente [AGENTS.md](AGENTS.md) e [PROJECT_STATUS.md](PROJECT_STATUS.m
 | `index.html` | Estrutura da interface e carregamento dos arquivos CSS/JavaScript |
 | `styles.css` | Estilos, temas e layout responsivo |
 | `script.js` | Dados de atividades, regras, interface dinâmica, armazenamento e integração |
+| `assets/joyful-village-logo.png` | Logo original transparente usada no cabeçalho |
 | `AGENTS.md` | Instruções permanentes para agentes e desenvolvedores |
 | `PROJECT_STATUS.md` | Progresso, decisões, testes, pendências e retomada |
 | `README.md` | Configuração e execução local |
@@ -24,7 +25,7 @@ O cliente usa JavaScript sem framework, `localStorage`, `fetch`, Clipboard e SVG
 
 Não há `package.json`, instalação de dependências ou etapa de build. Não há leitura de variáveis de ambiente. A hospedagem oficial, a URL pública e o processo de deploy estão **pendentes de confirmação**; não presumir GitHub Pages ou outro provedor pelo nome do repositório.
 
-O HTML carrega `styles.css` por um link relativo e `script.js` ao final da página, após os elementos da interface. Mantenha os três arquivos na mesma pasta ao copiar o projeto ou preparar uma publicação autorizada.
+O HTML carrega `styles.css` por um link relativo e `script.js` ao final da página, após os elementos da interface. Mantenha os três arquivos na mesma pasta e preserve `assets/` ao copiar o projeto ou preparar uma publicação autorizada.
 
 ## Clonar e configurar
 
@@ -69,6 +70,8 @@ O comando Python é uma instrução de execução; sua execução nesta tarefa n
 - Apagamento do progresso local mediante segundo clique de confirmação. Não equivale a apagar dados no servidor.
 - Layout ajustado à largura do aparelho, com textos e campos maiores, botões com altura mínima de 48px e meses empilhados em telas menores. Diálogos aproveitam a largura do celular e mantêm o cabeçalho/fechar visíveis durante a rolagem. Os textos e as regras existentes foram preservados.
 - Recursos Digitais em duas colunas com cards quadrados até 600px, preservando títulos, tipos e links; em telas maiores, mantém-se a grade adaptativa.
+- Logo original transparente no cabeçalho, sobre uma base branca para preservar a leitura das cores nos dois temas.
+- Botão “Tema” com opções Sistema, Claro e Escuro. Sistema é o padrão e acompanha o dispositivo; escolhas manuais ficam salvas neste navegador em `vb-theme`. Voltar a Sistema remove a preferência manual. A escolha funciona entre níveis e abas da mesma origem e é independente do progresso dos alunos. Se o armazenamento estiver indisponível, a troca continua funcionando na página atual.
 - Temas claro/escuro e layouts verificados em Chrome com larguras de 320 a 1280px. Validação em aparelhos físicos, Safari e auditoria completa de acessibilidade permanecem pendentes.
 
 Consulte o status para a classificação de verificação de cada funcionalidade e os riscos conhecidos. A existência desses fluxos no código não comprova funcionamento integral da integração online.
@@ -91,13 +94,13 @@ Antes de encerrar uma tarefa, registrar resultados e limites no `PROJECT_STATUS.
 
 O fluxo completo entre computadores está no `AGENTS.md`. Atualize a documentação e revise todos os arquivos antes de preparar commits. Alterações ficam disponíveis em outro computador somente após commit e push autorizados e concluídos; progresso de alunos no navegador não é transportado pelo Git.
 
-Para registrar os ajustes de responsividade e a documentação correspondente, os comandos sugeridos, **somente após autorização**, são:
+Para registrar o controle de tema, a logo e a documentação correspondente, os comandos sugeridos, **somente após autorização**, são:
 
 ```sh
-git add index.html styles.css PROJECT_STATUS.md README.md
+git add index.html styles.css script.js assets/joyful-village-logo.png AGENTS.md PROJECT_STATUS.md README.md
 git diff --cached --check
 git diff --cached
-git commit -m "fix: melhora layout mobile e compacta recursos digitais"
+git commit -m "feat: adiciona seletor de tema e logo no cabecalho"
 git push origin desenvolvimento-henrique
 ```
 

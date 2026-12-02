@@ -2,6 +2,66 @@
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
+/* Appearance preference is independent of student progress. */
+var THEME_KEY="vb-theme";
+var themeControl=$("#themeControl"),themeToggle=$("#themeToggle"),themeMenu=$("#themeMenu");
+var themeOptions=Array.from(themeMenu.querySelectorAll("[data-theme-mode]"));
+var themeLabels={system:"Sistema",light:"Claro",dark:"Escuro"};
+function readTheme(){
+  var value=null;
+  try{value=localStorage.getItem(THEME_KEY)}catch(e){}
+  return value==="light"||value==="dark"?value:"system";
+}
+function applyTheme(mode){
+  if(mode==="system")document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme",mode);
+  themeOptions.forEach(function(option){option.setAttribute("aria-checked",String(option.getAttribute("data-theme-mode")===mode))});
+  $("#themeIcon").innerHTML=themeOptions.filter(function(option){return option.getAttribute("data-theme-mode")===mode})[0].querySelector("svg").innerHTML;
+  themeToggle.setAttribute("aria-label","Tema: "+themeLabels[mode]+". Alterar tema");
+}
+function closeThemeMenu(restoreFocus){
+  themeMenu.hidden=true;
+  themeToggle.setAttribute("aria-expanded","false");
+  if(restoreFocus)themeToggle.focus();
+}
+function openThemeMenu(index){
+  themeMenu.hidden=false;
+  themeToggle.setAttribute("aria-expanded","true");
+  var selected=themeMenu.querySelector('[aria-checked="true"]');
+  (typeof index==="number"?themeOptions[index]:selected).focus();
+}
+applyTheme(readTheme());
+themeToggle.addEventListener("click",function(){
+  if(themeMenu.hidden)openThemeMenu();else closeThemeMenu(false);
+});
+themeToggle.addEventListener("keydown",function(e){
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+    e.preventDefault();
+    openThemeMenu(e.key==="ArrowDown"?0:themeOptions.length-1);
+  }else if(e.key==="Escape")closeThemeMenu(true);
+});
+themeOptions.forEach(function(option){
+  option.addEventListener("click",function(){
+    var mode=option.getAttribute("data-theme-mode");
+    applyTheme(mode);
+    try{if(mode==="system")localStorage.removeItem(THEME_KEY);else localStorage.setItem(THEME_KEY,mode)}catch(e){}
+    closeThemeMenu(true);
+  });
+});
+themeMenu.addEventListener("keydown",function(e){
+  var index=themeOptions.indexOf(document.activeElement);
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"||e.key==="Home"||e.key==="End"){
+    e.preventDefault();
+    var next=e.key==="Home"?0:e.key==="End"?themeOptions.length-1:(index+(e.key==="ArrowDown"?1:-1)+themeOptions.length)%themeOptions.length;
+    themeOptions[next].focus();
+  }else if(e.key==="Escape"){
+    e.preventDefault();closeThemeMenu(true);
+  }else if(e.key==="Tab")closeThemeMenu(false);
+});
+document.addEventListener("click",function(e){if(!themeControl.contains(e.target))closeThemeMenu(false)});
+window.addEventListener("storage",function(e){if(e.key===THEME_KEY||e.key===null)applyTheme(readTheme())});
+/* End appearance preference. */
+
 var CAT={songs:"Songs",rel:"Relationships",mind:"Mindfulness",video:"Video",goals:"Goals"};
 var ORDER=["songs","rel","mind","video","goals"];
 var PATH={
