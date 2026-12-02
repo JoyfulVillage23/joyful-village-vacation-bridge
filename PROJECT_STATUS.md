@@ -7,18 +7,19 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-01 17:53:15 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-02 13:45:16 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
+| HEAD na consulta mais recente | `2a9faf5` — documentação de continuidade; cliente mantém o mesmo conteúdo da base analisada |
 | Fase atual | Aplicação existente; estabelecimento de documentação e continuidade, sem alterações funcionais |
 
 ## Resumo executivo
 
 O repositório continha somente `index.html` e cinco commits disponíveis, com mensagens genéricas “Add files via upload”. O cliente reúne interface, estilos, dados e integração externa em um único arquivo. Há três níveis, cinco categorias e 40 dias de atividades entre 23/12/2026 e 31/01/2027, com progresso local e código de sincronização online.
 
-Nesta tarefa foram preparados `AGENTS.md`, `PROJECT_STATUS.md`, `README.md` e `.gitignore`. Nenhum comportamento do cliente foi alterado. As verificações de lógica em Node.js usam armazenamento, elementos de interface e API simulados em memória; não equivalem a testes no navegador ou no servidor real.
+Na tarefa de 2026-12-01 foram preparados `AGENTS.md`, `PROJECT_STATUS.md`, `README.md` e `.gitignore`. Os arquivos foram posteriormente registrados no commit `2a9faf5`, disponível na branch local e na referência remota conferida em 2026-12-02. Nenhum comportamento do cliente foi alterado. As verificações de lógica em Node.js usam armazenamento, elementos de interface e API simulados em memória; não equivalem a testes no navegador ou no servidor real.
 
-Após `git fetch origin` bem-sucedido, `HEAD` e `origin/desenvolvimento-henrique` estavam na base indicada acima, com zero commits exclusivos de cada lado. `main` e `origin/main` também apontavam para essa base na consulta. Isso é um retrato desta sessão, não garantia sobre sessões futuras. Não foi criado commit nem executado push, merge ou deploy.
+Na consulta de 2026-12-02, após `git fetch origin` bem-sucedido, `HEAD` e `origin/desenvolvimento-henrique` estavam em `2a9faf5`, com zero commits exclusivos de cada lado e árvore inicialmente limpa. A tarefa atual esclarece armazenamento, medição de progresso e PIN por leitura do cliente; apenas este status foi atualizado. Nenhum commit, push, merge ou deploy foi executado pelo agente nesta consulta.
 
 ## Arquitetura e tecnologias
 
@@ -74,6 +75,8 @@ Datas dos commits abaixo conferidas no Git; descrições derivadas da leitura do
 | 2026-11-30 | Inclusão de sessão e teacher no fluxo online e no resumo | `aa18089` |
 | 2026-11-30 | Respostas escritas, extração/envio de respostas, seleção automática ao escrever e ajuste do nome do nível avançado | `08e04b6` |
 | 2026-12-01 | Análise inicial e criação de `AGENTS.md`, `PROJECT_STATUS.md`, `README.md` e `.gitignore`, por solicitação de governança e continuidade. Verificações de sintaxe, dados e lógica simulada executadas; dois riscos de sincronização reproduzidos em memória. `index.html` preservado | Sem commit desta tarefa; base `08e04b6` |
+| 2026-12-01 | Registro dos quatro arquivos de documentação e governança, observado no Git na sessão seguinte | `2a9faf5` — `docs: project continuity.` |
+| 2026-12-02 | Esclarecimento sobre progresso local/online e PIN por inspeção de `index.html`; atualização somente deste status. Destino da persistência e política de criação/validação do PIN no Apps Script continuam sem confirmação | Sem commit desta consulta; HEAD `2a9faf5` |
 
 ## Bugs e problemas conhecidos
 
@@ -93,7 +96,7 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 
 ## Testes e validações
 
-### Executados nesta tarefa
+### Executados na configuração documental — 2026-12-01
 
 - Inspeção de todos os arquivos versionados, dos cinco commits/diffs disponíveis, branches, remoto e estado inicial: somente `index.html`, árvore limpa e branch correta.
 - `git fetch origin`: concluído com sucesso após execução com permissão de escrita em `.git`; não modificou arquivos de trabalho. Comparação `HEAD...origin/desenvolvimento-henrique`: `0 0`.
@@ -105,6 +108,13 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Revisão dos quatro arquivos novos: UTF-8 sem caracteres de substituição, fim de linha final, ausência de espaços finais, blocos de código balanceados e links locais válidos. As 11 seções e os seis estados exigidos estão presentes neste status. Identificador do endpoint externo não foi copiado para os documentos.
 - O trecho Node.js documentado no README foi extraído e executado com sucesso; `git diff --check` passou. Regras do `.gitignore` conferidas com caminhos fictícios por `git check-ignore --no-index`: ambientes, credenciais, chaves, dados locais e artefatos excluídos; exemplos de ambiente, código e documentação permanecem versionáveis. Nenhum arquivo já rastreado foi identificado como ignorado.
 - `git diff --exit-code -- index.html` passou; o hash do arquivo de trabalho e o blob em `HEAD` são idênticos (`1436d10b26eb75bc5ff81adc7a23837bf76695e0`). Estado final: somente os quatro arquivos novos não rastreados; sem commit/push desta tarefa.
+
+### Conferência explicativa — 2026-12-02
+
+- Leitura integral das instruções e deste status, consulta de branch/remoto/Git e `git fetch origin`: branch `desenvolvimento-henrique`, inicialmente limpa e alinhada a `origin/desenvolvimento-henrique` em `2a9faf5` (`0 0`). Documentação da tarefa anterior já registrada e disponível na referência remota.
+- Inspeção de `load`, `rawSave`, `doneCount`, `push`, `enter`, `resume` e campos de PIN/sessão: persistência local antes do envio; sincronização condicionada a cadastro online; pontuação recebida do serviço; cliente exige apenas quatro dígitos e não define PIN padrão. Não foi consultado nenhum PIN real.
+- Confirmação de limite de evidência: o cliente envia dados ao Apps Script, mas não informa ID da planilha/abas nem comprova onde o servidor grava. A interface prevê tanto criação quanto retorno de cadastro, sem permitir confirmar a política de primeiro PIN, validação ou recuperação.
+- `git diff --check` e verificação de ausência de alterações em `index.html`: aprovados. Nenhum teste funcional novo, chamada ao Apps Script ou acesso a dados de alunos foi realizado; resposta fundamentada em inspeção de código.
 
 ### Pendentes e limites
 
@@ -142,12 +152,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** estabelecer documentação, governança e continuidade, sem modificar funcionalidades.
-- **Estado da entrega:** documentação e revisão concluídas; quatro arquivos novos de documentação/configuração local, ainda sem commit/push; nenhuma alteração funcional.
+- **Última tarefa:** esclarecer ao usuário onde o progresso é salvo, como é medido e como o cliente usa o PIN.
+- **Estado da entrega:** explicação baseada no cliente e atualização deste status; funcionalidades preservadas. Documentação inicial já registrada em `2a9faf5`; a atualização atual deste arquivo ainda está sem commit/push.
 - **Concluído:** análise da estrutura e dos cinco commits, fetch/comparação remota, inventário das tecnologias/funcionalidades, regras permanentes e fluxo entre computadores; verificações estáticas e simulações descritas acima.
-- **Ainda precisa ser feito:** usuário selecionar a próxima tarefa; confirmar hospedagem/deploy, contrato e ambiente de teste do Apps Script; validar fluxos em navegador. Correções B01–B06 permanecem propostas, sem implementação.
+- **Ainda precisa ser feito:** confirmar no código do Apps Script a planilha/abas usadas, as regras de pontos e se o primeiro PIN é escolhido livremente ou previamente cadastrado, além de sua validação/recuperação. Confirmar hospedagem/deploy e ambiente de teste; validar fluxos em navegador. Correções B01–B06 permanecem propostas, sem implementação.
 - **Bloqueios:** nenhum para documentar o cliente; ausência de servidor e de ambiente identificado limita a validação do fluxo online.
-- **Próxima ação recomendada:** revisar a documentação com o usuário e, se ele autorizar commit/push, seguir os comandos do README para publicar os quatro arquivos em `desenvolvimento-henrique`. Para trabalho funcional, priorizar a triagem B01–B03.
-- **Git no momento desta atualização:** base `08e04b6`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch; quatro arquivos novos ainda sem commit e sem push. Revalidar `git status` no início da próxima sessão; esta situação não permanece verdadeira automaticamente.
-- **Continuidade em outro computador:** os arquivos novos não estarão no GitHub até commit/push efetivamente autorizados e concluídos. Salvar o trabalho local não o sincroniza. Não afirmar entrega remota realizada nesta tarefa.
+- **Próxima ação recomendada:** obter o código do Apps Script sem segredos nem dados reais para confirmar as duas dúvidas do usuário no servidor. Para trabalho funcional posterior, priorizar a triagem B01–B03.
+- **Git no momento desta atualização:** HEAD `2a9faf5`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch; somente a atualização atual de `PROJECT_STATUS.md` fica sem commit/push. Revalidar `git status` no início da próxima sessão; esta situação não permanece verdadeira automaticamente.
+- **Continuidade em outro computador:** a documentação inicial está no commit remoto `2a9faf5`; a atualização desta consulta permanece local até commit/push autorizados e concluídos. Salvar o trabalho local não o sincroniza.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
