@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-02 13:57:27 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-02 14:19:40 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD na consulta mais recente | `e651cc4` — atualização documental sobre armazenamento/PIN; cliente mantém o mesmo conteúdo da base analisada |
-| Fase atual | Aplicação existente; estabelecimento de documentação e continuidade, sem alterações funcionais |
+| HEAD no início da tarefa atual | `91ef348` — documentação de cadastro e orientação de commits; base da separação dos arquivos |
+| Fase atual | Separação local do cliente em HTML, CSS e JavaScript concluída e verificada; regras e comportamento preservados |
 
 ## Resumo executivo
 
@@ -25,9 +25,11 @@ Em consulta posterior no mesmo dia, o usuário forneceu o link do editor de um p
 
 Em seguida, o usuário forneceu o conteúdo de `codigo.gs` por anexo. A análise confirmou, para esse código, gravação na planilha vinculada, abas por nível e `Answers`, escolha do PIN no primeiro cadastro e fórmula de pontos. Oito cenários de lógica passaram com planilhas simuladas em memória, sem chamadas externas. A versão efetivamente publicada no endpoint e a identidade da planilha real continuam sem confirmação. O script não foi copiado para o repositório; somente este status foi atualizado, preservando alterações documentais locais da tentativa anterior.
 
+Na tarefa atual, o usuário solicitou separar o arquivo único. O bloco CSS foi extraído para `styles.css` e o JavaScript para `script.js`, com conteúdo idêntico ao original; `index.html` passou a carregar ambos por caminhos relativos, mantendo o script ao final do documento. Os atributos de apresentação existentes e os estilos dinâmicos do JavaScript foram preservados. `AGENTS.md` e README refletem a estrutura nova. Doze cenários no Chrome compararam a versão anterior e a separada, nos três níveis e nas larguras 1280/390, com estilos calculados e estado iguais, sem exceções JavaScript nem POSTs. Sem commit, push, merge ou deploy desta tarefa.
+
 ## Arquitetura e tecnologias
 
-- **Cliente:** HTML, CSS e JavaScript sem framework, com funções encapsuladas em uma IIFE; roteamento pelo hash da URL. Estilos e SVGs estão inline.
+- **Cliente:** `index.html` contém a estrutura da interface; `styles.css` reúne o antigo bloco de estilos; `script.js` contém dados, regras, integração e funções encapsuladas em uma IIFE. Roteamento pelo hash da URL, SVGs gerados pelo JavaScript e atributos de apresentação preexistentes preservados. CSS carregado por link relativo; script clássico carregado ao final do HTML, após o diálogo. Sem framework, módulos ou build.
 - **Dados:** `LEVELS` contém listas e recursos; `DEC`, `JAN` e `DAYS` definem o calendário fixo. Wolf Cubs tem 49 atividades e 9 referências de recursos; Wolves, 46 e 4; Wolves 4 & Advanced, 47 e 3. São 12 URLs distintas no mapa de recursos.
 - **Estado local:** `S`, persistido em `localStorage` como `vb2026-<nível>`, reúne nome, teacher, dias, respostas, notas, assinaturas e, após conexão, dados de acesso e resumo de pontos. Isolamento por nível; não por aluno.
 - **Conclusão de dia:** pelo menos uma atividade selecionada. A assinatura não é exigida para essa contagem. A interface limita a seleção a duas atividades; escrever uma resposta pode selecionar a atividade automaticamente.
@@ -37,26 +39,27 @@ Em seguida, o usuário forneceu o conteúdo de `codigo.gs` por anexo. A análise
 - **Identidade e PIN no código recebido:** nível + sessão + nome normalizado sem distinção entre maiúsculas/minúsculas. Teacher não distingue o cadastro. Se a identidade ainda não existe, `enter` grava os quatro dígitos escolhidos pelo usuário; se existe, exige igualdade com o PIN salvo. PIN em texto legível; sem ação de recuperação/troca ou controle explícito de tentativas neste arquivo.
 - **Pontos:** o cliente exibe os valores retornados pelo serviço. O script recebido soma 1 por atividade (até duas/dia), 1 por dia com atividade e assinatura não vazia, 5 por bloco completo de cinco dias consecutivos com atividade e o bônus manual da teacher. A fórmula na coluna L é J + K. A sequência considera o calendário fixo, não comprova realização física das atividades ou sua data real. A regra foi testada em memória; integração publicada não verificada.
 - **Outros serviços:** Google Fonts (Fredoka/Nunito); links para vídeos e playlists no YouTube; Clipboard para cópia, com alternativa de seleção manual.
-- **Estrutura:** um arquivo de aplicação e quatro arquivos de documentação/configuração local, detalhados no README. Sem `package.json`, lockfile, build ou dependências instaláveis declaradas.
+- **Estrutura:** três arquivos de aplicação (`index.html`, `styles.css`, `script.js`) e quatro de documentação/configuração local, detalhados no README. Os três arquivos do cliente precisam acompanhar qualquer cópia ou publicação autorizada. Sem `package.json`, lockfile, build ou dependências instaláveis declaradas.
 - **Hospedagem e deploy:** pendentes de confirmação. Não há workflows, configuração de provedor, domínio ou script de deploy nos arquivos/histórico disponíveis. A integração Apps Script não identifica onde o cliente está hospedado.
 - **Execução local:** abrir `index.html` ou usar servidor estático conforme o README. Nenhuma variável de ambiente é consumida atualmente.
 
 ## Funcionalidades
 
-Estados permitidos: **Concluído**, **Em desenvolvimento**, **Pendente**, **Aguardando definição**, **Bloqueado** e **Necessita revisão**. “Necessita revisão” inclui código existente cuja validação funcional completa ainda não foi realizada. Não há trabalho funcional em desenvolvimento nesta tarefa.
+Estados permitidos: **Concluído**, **Em desenvolvimento**, **Pendente**, **Aguardando definição**, **Bloqueado** e **Necessita revisão**. “Necessita revisão” inclui código existente cuja validação funcional completa ainda não foi realizada. A separação foi concluída sem mudanças nas regras de negócio; limites de cada validação permanecem explícitos abaixo.
 
 | Funcionalidade / entrega | Estado | Evidência e limite |
 | --- | --- | --- |
 | Dados dos três níveis, cinco categorias e 40 dias | Concluído | Consistência, datas consecutivas e referências HTTPS verificadas em Node; disponibilidade dos vídeos não testada |
-| Navegação por nível e renderização de calendários | Necessita revisão | Código analisado; cliques, hashes e renderização ainda sem teste em navegador |
-| Seleção de até duas atividades, diálogo e seleção ao escrever | Necessita revisão | Manipuladores analisados; interações reais pendentes |
-| Respostas, emoções, notas e assinatura digitada | Necessita revisão | Extração de emoções/respostas verificada em simulação; preenchimento e persistência no navegador pendentes |
-| Contagem de dias e geração de resumo | Necessita revisão | Contagem e texto de resumo verificados com estado fictício em memória; atualização visual pendente |
-| Cópia do resumo e alternativa manual | Necessita revisão | Implementação presente; permissões/Clipboard não testados |
-| Salvamento e restauração locais por nível | Necessita revisão | Round trip e isolamento por nível verificados com armazenamento simulado; navegador real e falhas de quota pendentes |
+| Navegação por nível e renderização de calendários | Concluído | Três níveis, 40 dias e retorno à seleção verificados no Chrome; resultado igual à versão anterior |
+| Seleção de até duas atividades, diálogo e seleção ao escrever | Concluído | Cliques/inputs no DOM real: abrir/fechar diálogo, segunda seleção automática e bloqueio da terceira verificados |
+| Respostas, emoções, notas e assinatura digitada | Concluído | Preenchimento com dados fictícios, inclusão no resumo e restauração após recarga verificados no Chrome |
+| Contagem de dias e geração de resumo | Concluído | Atualização visual, texto e estado comparados com a versão anterior nos três níveis |
+| Cópia do resumo e alternativa manual | Necessita revisão | Clique e mensagem de resultado verificados no Chrome; conteúdo da área de transferência não lido para confirmar cópia efetiva |
+| Salvamento e restauração locais no fluxo normal | Concluído | Persistência real, recarga e isolamento entre níveis verificados com perfil temporário; falhas de quota e dados malformados permanecem em B05 |
 | Cadastro, reconexão, sincronização e pontos online | Necessita revisão | Cliente e script recebido analisados; cadastro/PIN, pontos e respostas testados em memória; sem validação da integração real; problemas B01–B03 e B08 |
-| Apagar progresso neste aparelho | Necessita revisão | Confirmação em dois cliques no código; não apaga servidor; interface e requisições em andamento requerem revisão |
-| Responsividade, tema escuro e acessibilidade | Necessita revisão | Media queries, estilos de foco, labels e diálogo presentes; validação visual/teclado pendente |
+| Apagar progresso neste aparelho, sem conexão online | Concluído | Primeiro clique preserva dados e segundo limpa o progresso local, verificado no Chrome; cenário conectado permanece em B06 |
+| Responsividade, tema escuro e acessibilidade | Necessita revisão | Estilos calculados nas larguras 1280/390 iguais à versão anterior; auditoria visual, tema escuro, teclado/leitor de tela e dispositivos reais pendentes |
+| Separação HTML/CSS/JavaScript | Concluído | Extração fiel, sintaxe, HTTP 200 e comparação de DOM/estilos/estado em 12 cenários Chrome; integração real não acessada |
 | Governança e documentação inicial | Concluído | Quatro arquivos registrados em `2a9faf5`, disponível na referência remota; atualizações deste status da análise atual ainda locais |
 | Identificação da hospedagem/deploy e ambiente de teste | Aguardando definição | Requer informações da organização; nenhuma configuração local comprova o processo |
 
@@ -70,6 +73,7 @@ Estados permitidos: **Concluído**, **Em desenvolvimento**, **Pendente**, **Agua
 | 2026-12-01 | Criar README e `.gitignore`; não criar `.env.example` ou `CHANGELOG.md` nesta etapa | Não há uso de variáveis de ambiente; histórico operacional neste status e Git é suficiente para o porte atual | Decisão operacional desta tarefa, seguindo os critérios solicitados; reavaliar se a arquitetura crescer |
 | 2026-12-01 | Testar lógica do cliente com serviços simulados, sem enviar cadastros/respostas ao endpoint real | Verificar achados sem afetar dados externos | Decisão operacional desta análise; não comprova integração real |
 | 2026-12-02 | Sempre fornecer mensagem de commit sugerida ao entregar alterações; não executar commit/push sem instrução explícita | Facilitar registro das mudanças pelo usuário; regra permanente adicionada ao `AGENTS.md` | Confirmada pelo usuário |
+| 2026-12-02 | Separar o cliente em `index.html`, `styles.css` e `script.js`, na mesma pasta e sem dependências novas | Organização solicitada pelo usuário; preservar conteúdo extraído, ordem de execução e regras existentes | Separação confirmada pelo usuário; nomes dos arquivos e extração fiel como decisão operacional |
 
 ## Histórico de desenvolvimento
 
@@ -89,6 +93,8 @@ Datas dos commits abaixo conferidas no Git; descrições derivadas da leitura do
 | 2026-12-02 | Tentativa de ler o projeto Apps Script indicado pelo usuário via editor e conector Drive; conteúdo de `codigo.gs` não obtido. Próximo passo: receber o conteúdo do arquivo sem segredos ou dados reais | Sem commit desta tentativa; HEAD `e651cc4` |
 | 2026-12-02 | Análise do conteúdo de `codigo.gs` recebido por anexo; confirmação das regras de armazenamento, PIN e pontos; oito cenários aprovados com planilhas simuladas; registro de colisão de identidade. Somente este status alterado; código do cliente/servidor preservado | Sem commit da análise; HEAD `e651cc4` |
 | 2026-12-02 | Preparação de mensagem para o usuário consultar o autor sobre homônimos (B08) e registro da regra permanente de sugerir mensagens de commit. `AGENTS.md` e este status atualizados; alterações locais anteriores preservadas; sem mudança funcional | Sem commit desta tarefa; HEAD `e651cc4` |
+| 2026-12-02 | Registro das análises e orientações documentais anteriores, observado no Git no início da refatoração | `91ef348` — `docs: documenta regras de cadastro e orientacoes de commit` |
+| 2026-12-02 | Separação de `index.html` em HTML, `styles.css` e `script.js`; atualização de `AGENTS.md`, README e deste status. Sintaxe, equivalência da extração e 12 cenários comparativos no Chrome aprovados | Sem commit da tarefa; base `91ef348` |
 
 ## Bugs e problemas conhecidos
 
@@ -133,9 +139,9 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 
 - Tentativa inicial de acesso ao Apps Script em 2026-12-02: navegação indisponível, metadados Drive sem resultado e URL do editor não suportada pelo conector. Limitação de leitura do código posteriormente resolvida pelo anexo do usuário; acesso ao editor, implantação publicada e planilha real continuam sem verificação. Não foram alteradas permissões.
 
-- Não executados: navegador, responsividade, teclado/leitor de tela, Clipboard, preenchimento de diálogos, confirmação de reset, armazenamento real, indisponibilidade/quota e integração online.
+- Cobertura atual de navegador: diálogos, preenchimento, seleção, resumo, persistência real e reset local passaram na refatoração abaixo. Continuam pendentes teclado/leitor de tela, dispositivos móveis reais, auditoria visual/tema escuro, confirmação do conteúdo da Clipboard, falhas de quota/armazenamento e integração online.
 - Não verificados no ambiente real: disponibilidade/conteúdo dos vídeos, carregamento de fontes, controles de acesso, fórmulas de pontos e persistência do Apps Script publicado. A lógica do script recebido foi verificada conforme a seção abaixo.
-- O comando de servidor Python documentado no README não foi executado; Python 3 não foi confirmado neste ambiente. Não houve servidor local iniciado nesta tarefa.
+- O comando de servidor Python documentado no README não foi executado; Python 3 não foi confirmado neste ambiente. A refatoração usou servidor HTTP Node.js temporário apenas para testes, encerrado ao final.
 - Não há suíte de testes versionada nem CI identificada. Os roteiros de diagnóstico foram executados pela linha de comando em memória; não foram adicionados ao repositório.
 - `npm --version` encontrou bloqueio de execução de `npm.ps1` no PowerShell. npm não é necessário ao projeto; nenhuma política de execução foi alterada.
 - Para reproduzir a verificação de sintaxe e planejar testes funcionais, seguir “Verificação e testes” no README.
@@ -152,6 +158,18 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Mensagem preparada para o usuário encaminhar ao autor do código, fundamentada na análise de B08; nenhuma mensagem enviada por ferramentas ou em nome do usuário.
 - Documentação revisada e `git diff --check` aprovado; `index.html` preservado. Nenhum teste funcional adicional necessário para esta alteração exclusivamente documental. Fetch concluído, sem divergência de commits; mudanças documentais anteriores mantidas.
 
+### Separação dos arquivos — 2026-12-02
+
+- Início: branch `desenvolvimento-henrique`, árvore limpa e `HEAD`/remoto em `91ef348` após fetch (`0 0`). As alterações documentais anteriores já estavam registradas; nenhum arquivo local precisou ser sobrescrito.
+- Extração: `styles.css` e `script.js` idênticos aos blocos originais; reconstrução do HTML anterior a partir dos três arquivos aprovada (normalização apenas de finais de linha ao comparar com Git). Nenhuma regra de negócio, dado, chave de armazenamento ou endpoint alterado. Atributos de estilo existentes preservados.
+- Sintaxe: `node --check script.js` aprovado. HTML aponta para arquivos existentes e mantém o script depois dos elementos da interface.
+- HTTP: página, CSS e JavaScript retornaram 200 com tipos de conteúdo adequados em servidor temporário ligado a `127.0.0.1`.
+- Chrome headless, perfil novo: 12 cenários (versão anterior e separada × três níveis × larguras 1280/390). DOM inicial, estilos calculados, estado persistido e resumos coincidiram. Passaram abrir/fechar dia, seleção manual, seleção ao responder, limite de duas atividades, notas, assinatura, contagem, recarga, isolamento por nível, mensagem de cópia/alternativa, reset em dois cliques e retorno à seleção de nível.
+- Zero exceções JavaScript e zero requisições POST nos cenários. Fontes externas e Apps Script bloqueados; nenhum dado real ou cadastro online usado. Isso não verifica o servidor publicado nem o carregamento das fontes remotas.
+- A primeira tentativa de iniciar o Chrome dentro do sandbox expirou; a execução com permissão de processo fora do sandbox concluiu os cenários. Nenhuma mudança funcional foi necessária para testar.
+- Servidor e navegador de teste encerrados. Roteiro e relatório locais em `.tmp/` ignorado; nenhuma dependência ou suíte de testes foi adicionada ao repositório.
+- Documentação atualizada para a nova estrutura e comando de sintaxe. Revisão documental e `git diff --check` realizados na entrega; sem commit/push desta tarefa.
+
 ## Próximas tarefas
 
 As correções abaixo são **propostas para priorização, ainda sem autorização de implementação**; não constituem novos requisitos de negócio.
@@ -163,12 +181,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 | P1 — Alta | Revisar armazenamento/tentativas/recuperação de PIN (B03) e colisão de primeiro nome (B08) | Escolha da próxima tarefa, definição de identidade com a organização e ambiente de teste isolado |
 | P2 — Média | Confirmar hospedagem, URL oficial, responsáveis, processo de deploy e ambiente de teste; documentar contrato/regras online (B07) | Informações da organização |
 | P2 — Média | Avaliar estrutura HTML, falhas de armazenamento e reset (B04–B06); executar testes no navegador | Autorização para a tarefa funcional correspondente e dados fictícios |
-| P3 — Baixa | Avaliar verificações automatizadas proporcionais e separação do arquivo único se a complexidade crescer | Proposta futura; nenhuma dependência nova aprovada |
+| P3 — Baixa | Avaliar verificações automatizadas proporcionais | Proposta futura; nenhuma dependência nova aprovada. Separação do arquivo único atendida nesta tarefa |
 
 ## Configuração de ambiente
 
 - Git e navegador moderno bastam para obter o código e abrir a aplicação. Servidor estático é opcional; Python 3 serve como exemplo no README. Node.js é opcional para análise de sintaxe e lógica.
-- Não executar `npm install`: não há manifesto de pacotes. Não há instalação de dependências do projeto.
+- Não executar `npm install`: não há manifesto de pacotes. Não há instalação de dependências do projeto. Manter `index.html`, `styles.css` e `script.js` juntos; usar `node --check script.js` para verificar sintaxe sem chamar a API.
 - Não há variáveis de ambiente obrigatórias, `.env.example`, configuração por ambiente ou backend local. O endpoint é constante no cliente; não incluir segredos em HTML/JavaScript.
 - Para testar localmente, usar dados fictícios, perfil limpo e bloqueio das requisições ao Apps Script quando for necessário isolamento. Não reutilizar cadastros reais; abrir um nível com cadastro local já salvo pode reconectar automaticamente.
 - Progresso depende da origem e do perfil do navegador; clone, commit e push não transferem `localStorage`. Não colocar exports de alunos no Git. Não há procedimento de migração de dados validado.
@@ -179,12 +197,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** preparar mensagem ao autor sobre homônimos e registrar a obrigação de sugerir mensagem de commit em toda entrega com alterações.
-- **Estado da entrega:** mensagem preparada para o usuário encaminhar; `AGENTS.md` e este status atualizados, preservando alterações documentais locais anteriores. Cliente e servidor sem alterações; documentação atual sem commit/push.
+- **Última tarefa:** separar o cliente em HTML, CSS e JavaScript, preservando comportamento.
+- **Estado da entrega:** `index.html` atualizado; `styles.css` e `script.js` criados; `AGENTS.md`, README e este status atualizados. Extração fiel e testes comparativos no Chrome aprovados; sem commit/push da tarefa.
 - **Concluído:** análise da estrutura e dos cinco commits, fetch/comparação remota, inventário das tecnologias/funcionalidades, regras permanentes e fluxo entre computadores; verificações estáticas e simulações descritas acima.
 - **Ainda precisa ser feito:** confirmar a correspondência entre script recebido, versão publicada e endpoint do cliente; identificar planilha real e ambiente de teste; confirmar hospedagem/deploy do cliente e validar o fluxo completo. PIN escolhido no primeiro cadastro, abas e fórmula estão esclarecidos para a cópia recebida. Correções B01–B06 e B08 permanecem propostas, sem implementação.
 - **Bloqueios:** nenhum para explicar a lógica recebida; falta de identificação da implantação, planilha e ambiente de teste limita validação real. O servidor segue fora do repositório.
-- **Próxima ação recomendada:** usuário consultar o autor sobre B08 e compartilhar a orientação antes de definir uma correção; conferir também implantação/planilha vinculada. Mensagem sugerida para registrar a documentação local acumulada: `docs: documenta regras de cadastro e orientacoes de commit`. Não executar commit/push sem autorização.
-- **Git no momento desta atualização:** HEAD `e651cc4`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); `AGENTS.md` e `PROJECT_STATUS.md` modificados, incluindo a documentação local anterior. Revalidar no início da próxima sessão.
-- **Continuidade em outro computador:** documentação e explicação anterior estão no commit remoto `e651cc4`; atualização da tentativa e desta análise permanece local até commit/push autorizados e concluídos. Salvar o trabalho local não o sincroniza.
+- **Próxima ação recomendada:** usuário revisar a separação e registrar/enviar somente quando autorizar. Mensagem sugerida: `refactor: separa HTML CSS e JavaScript`. Para futuras tarefas funcionais, obter a orientação do autor sobre B08 e identificar implantação/planilha de teste; os bugs existentes não foram corrigidos nesta organização.
+- **Git no momento desta atualização:** HEAD `91ef348`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); quatro arquivos modificados (`index.html`, `AGENTS.md`, README e este status) e dois novos (`styles.css`, `script.js`), sem commit/push. `.tmp/` de testes permanece ignorado. Revalidar no início da próxima sessão.
+- **Continuidade em outro computador:** documentação anterior disponível no remoto em `91ef348`; separação atual permanece local até commit/push autorizados e concluídos. Não copiar somente o HTML: CSS e JavaScript externos precisam acompanhá-lo.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.

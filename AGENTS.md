@@ -13,7 +13,9 @@ Estrutura atual:
 
 ```text
 /
-├── index.html          # Interface, estilos, dados, regras e integração do cliente
+├── index.html          # Estrutura da interface e referências aos arquivos do cliente
+├── styles.css          # Estilos, temas e regras de layout responsivo
+├── script.js           # Dados, regras, interface dinâmica, armazenamento e integração
 ├── AGENTS.md           # Instruções e padrões permanentes
 ├── PROJECT_STATUS.md   # Estado, decisões, pendências e ponto de retomada
 ├── README.md           # Configuração, execução e contribuição
@@ -34,6 +36,7 @@ Fontes de referência: este arquivo para instruções e padrões permanentes; `P
 - Preservar dados locais e compatibilidade de armazenamento ao alterar o cliente. As chaves atuais são `vb2026-<nível>`; o estado é separado por nível, não por aluno.
 - Não alterar calendários, listas de atividades, limites de seleção, sessões ou pontuação como parte de uma tarefa de organização/documentação.
 - Prioridades registradas para problemas técnicos são recomendações de triagem, não autorização para implementar correções fora do escopo solicitado.
+- Manter a separação entre `index.html`, `styles.css` e `script.js`, com referências relativas. O script é carregado ao final do HTML, após os elementos usados pela aplicação. Os três arquivos devem ser mantidos juntos na execução e em eventual publicação autorizada; não há build ou módulos necessários.
 
 ## Segurança e privacidade
 

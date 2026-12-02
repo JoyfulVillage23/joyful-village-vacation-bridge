@@ -12,7 +12,9 @@ Leia integralmente [AGENTS.md](AGENTS.md) e [PROJECT_STATUS.md](PROJECT_STATUS.m
 
 | Arquivo | Responsabilidade |
 | --- | --- |
-| `index.html` | HTML, CSS, JavaScript, dados de atividades e integração do cliente |
+| `index.html` | Estrutura da interface e carregamento dos arquivos CSS/JavaScript |
+| `styles.css` | Estilos, temas e layout responsivo |
+| `script.js` | Dados de atividades, regras, interface dinâmica, armazenamento e integração |
 | `AGENTS.md` | Instruções permanentes para agentes e desenvolvedores |
 | `PROJECT_STATUS.md` | Progresso, decisões, testes, pendências e retomada |
 | `README.md` | Configuração e execução local |
@@ -21,6 +23,8 @@ Leia integralmente [AGENTS.md](AGENTS.md) e [PROJECT_STATUS.md](PROJECT_STATUS.m
 O cliente usa JavaScript sem framework, `localStorage`, `fetch`, Clipboard e SVG inline. As fontes Fredoka e Nunito vêm do Google Fonts; músicas, vídeos e playlists abrem no YouTube. A sincronização e a pontuação dependem de um Google Apps Script cujo código não está versionado aqui.
 
 Não há `package.json`, instalação de dependências ou etapa de build. Não há leitura de variáveis de ambiente. A hospedagem oficial, a URL pública e o processo de deploy estão **pendentes de confirmação**; não presumir GitHub Pages ou outro provedor pelo nome do repositório.
+
+O HTML carrega `styles.css` por um link relativo e `script.js` ao final da página, após os elementos da interface. Mantenha os três arquivos na mesma pasta ao copiar o projeto ou preparar uma publicação autorizada.
 
 ## Clonar e configurar
 
@@ -72,7 +76,7 @@ Consulte o status para a classificação de verificação de cada funcionalidade
 Com Node.js instalado, execute esta verificação de sintaxe na raiz (não acessa a API):
 
 ```sh
-node -e "const fs = require('node:fs'); const vm = require('node:vm'); const html = fs.readFileSync('index.html', 'utf8'); const script = html.match(/<script>([\s\S]*?)<\/script>/)[1]; new vm.Script(script); console.log('JavaScript: sintaxe valida');"
+node --check script.js
 git diff --check
 git status --short --branch
 ```
@@ -85,13 +89,13 @@ Antes de encerrar uma tarefa, registrar resultados e limites no `PROJECT_STATUS.
 
 O fluxo completo entre computadores está no `AGENTS.md`. Atualize a documentação e revise todos os arquivos antes de preparar commits. Alterações ficam disponíveis em outro computador somente após commit e push autorizados e concluídos; progresso de alunos no navegador não é transportado pelo Git.
 
-Nesta configuração documental, os comandos sugeridos, **somente após autorização**, são:
+Para registrar a separação dos arquivos e a documentação correspondente, os comandos sugeridos, **somente após autorização**, são:
 
 ```sh
-git add AGENTS.md PROJECT_STATUS.md README.md .gitignore
+git add index.html styles.css script.js AGENTS.md PROJECT_STATUS.md README.md
 git diff --cached --check
 git diff --cached
-git commit -m "docs: estabelece governanca e continuidade do projeto"
+git commit -m "refactor: separa HTML CSS e JavaScript"
 git push origin desenvolvimento-henrique
 ```
 
