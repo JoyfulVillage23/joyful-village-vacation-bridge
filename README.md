@@ -67,7 +67,9 @@ O comando Python é uma instrução de execução; sua execução nesta tarefa n
 - Salvamento no navegador separado por nível, sob chaves `vb2026-<nível>`. Não há separação local por aluno.
 - Cadastro/conexão por primeiro nome, teacher, sessão e PIN de quatro dígitos; sincronização automática após conexão e exibição dos totais retornados pelo Apps Script.
 - Apagamento do progresso local mediante segundo clique de confirmação. Não equivale a apagar dados no servidor.
-- Layout adaptável, estilos de tema escuro e recursos de acessibilidade presentes no código, ainda sem validação completa em navegador.
+- Layout ajustado à largura do aparelho, com textos e campos maiores, botões com altura mínima de 48px e meses empilhados em telas menores. Diálogos aproveitam a largura do celular e mantêm o cabeçalho/fechar visíveis durante a rolagem. Os textos e as regras existentes foram preservados.
+- Recursos Digitais em duas colunas com cards quadrados até 600px, preservando títulos, tipos e links; em telas maiores, mantém-se a grade adaptativa.
+- Temas claro/escuro e layouts verificados em Chrome com larguras de 320 a 1280px. Validação em aparelhos físicos, Safari e auditoria completa de acessibilidade permanecem pendentes.
 
 Consulte o status para a classificação de verificação de cada funcionalidade e os riscos conhecidos. A existência desses fluxos no código não comprova funcionamento integral da integração online.
 
@@ -89,13 +91,13 @@ Antes de encerrar uma tarefa, registrar resultados e limites no `PROJECT_STATUS.
 
 O fluxo completo entre computadores está no `AGENTS.md`. Atualize a documentação e revise todos os arquivos antes de preparar commits. Alterações ficam disponíveis em outro computador somente após commit e push autorizados e concluídos; progresso de alunos no navegador não é transportado pelo Git.
 
-Para registrar a separação dos arquivos e a documentação correspondente, os comandos sugeridos, **somente após autorização**, são:
+Para registrar os ajustes de responsividade e a documentação correspondente, os comandos sugeridos, **somente após autorização**, são:
 
 ```sh
-git add index.html styles.css script.js AGENTS.md PROJECT_STATUS.md README.md
+git add index.html styles.css PROJECT_STATUS.md README.md
 git diff --cached --check
 git diff --cached
-git commit -m "refactor: separa HTML CSS e JavaScript"
+git commit -m "fix: melhora layout mobile e compacta recursos digitais"
 git push origin desenvolvimento-henrique
 ```
 

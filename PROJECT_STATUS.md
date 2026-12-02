@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-02 14:19:40 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-02 14:34:24 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD no início da tarefa atual | `91ef348` — documentação de cadastro e orientação de commits; base da separação dos arquivos |
-| Fase atual | Separação local do cliente em HTML, CSS e JavaScript concluída e verificada; regras e comportamento preservados |
+| HEAD no início da tarefa atual | `5e265b9` — separação HTML/CSS/JavaScript já registrada e disponível no remoto |
+| Fase atual | Melhorias mobile e cards quadrados de Recursos Digitais concluídos localmente; informações e JavaScript preservados |
 
 ## Resumo executivo
 
@@ -25,11 +25,17 @@ Em consulta posterior no mesmo dia, o usuário forneceu o link do editor de um p
 
 Em seguida, o usuário forneceu o conteúdo de `codigo.gs` por anexo. A análise confirmou, para esse código, gravação na planilha vinculada, abas por nível e `Answers`, escolha do PIN no primeiro cadastro e fórmula de pontos. Oito cenários de lógica passaram com planilhas simuladas em memória, sem chamadas externas. A versão efetivamente publicada no endpoint e a identidade da planilha real continuam sem confirmação. O script não foi copiado para o repositório; somente este status foi atualizado, preservando alterações documentais locais da tentativa anterior.
 
-Na tarefa atual, o usuário solicitou separar o arquivo único. O bloco CSS foi extraído para `styles.css` e o JavaScript para `script.js`, com conteúdo idêntico ao original; `index.html` passou a carregar ambos por caminhos relativos, mantendo o script ao final do documento. Os atributos de apresentação existentes e os estilos dinâmicos do JavaScript foram preservados. `AGENTS.md` e README refletem a estrutura nova. Doze cenários no Chrome compararam a versão anterior e a separada, nos três níveis e nas larguras 1280/390, com estilos calculados e estado iguais, sem exceções JavaScript nem POSTs. Sem commit, push, merge ou deploy desta tarefa.
+Na tarefa anterior, o usuário solicitou separar o arquivo único. O bloco CSS foi extraído para `styles.css` e o JavaScript para `script.js`, com conteúdo idêntico ao original; `index.html` passou a carregar ambos por caminhos relativos, mantendo o script ao final do documento. Os atributos de apresentação existentes e os estilos dinâmicos do JavaScript foram preservados. `AGENTS.md` e README refletem a estrutura nova. Doze cenários no Chrome compararam a versão anterior e a separada, nos três níveis e nas larguras 1280/390. A separação foi posteriormente registrada em `5e265b9`, observado nesta sessão no local e na referência remota após fetch.
+
+Na tarefa atual, foram ajustados somente apresentação e estrutura HTML: viewport correto, documento completo com charset/idioma, leitura maior, controles maiores, calendários empilhados em telas menores e diálogo adaptado ao celular. A reprodução anterior em dispositivo emulado de 390px usava viewport de 980px e escala de aproximadamente 0,398, reduzindo a página inteira. Agora a largura coincide com o aparelho. Passaram 36 cenários no Chrome: seis larguras × dois temas × três níveis. Todos os textos renderizados comparados e o arquivo `script.js` permaneceram iguais à base; nenhum POST ou erro JavaScript. Sem commit, push, merge ou deploy desta tarefa.
+
+Em complemento solicitado pelo usuário, a seção Recursos Digitais usa duas colunas e cards quadrados até 600px. O ajuste acrescenta quatro regras ao bloco CSS móvel, com títulos e links preservados e sem cortes nos tamanhos testados. A grade acima de 600px permaneceu igual à versão anterior. Passaram 42 cenários focados em recursos; alterações mobile anteriores, ainda locais, foram preservadas.
 
 ## Arquitetura e tecnologias
 
 - **Cliente:** `index.html` contém a estrutura da interface; `styles.css` reúne o antigo bloco de estilos; `script.js` contém dados, regras, integração e funções encapsuladas em uma IIFE. Roteamento pelo hash da URL, SVGs gerados pelo JavaScript e atributos de apresentação preexistentes preservados. CSS carregado por link relativo; script clássico carregado ao final do HTML, após o diálogo. Sem framework, módulos ou build.
+- **Apresentação responsiva:** documento HTML completo com `doctype`, `lang="pt-BR"`, UTF-8 e viewport `width=device-width, initial-scale=1, viewport-fit=cover`, sem bloquear zoom. Texto-base móvel 17px; campos e labels 16px; notas/datas 15px; botões principais com altura mínima de 48px; calendário com células de altura mínima de 68px. Meses empilhados até 860px; formulário em coluna até 600px; diálogo com cabeçalho fixado durante rolagem. Conteúdo e regras permanecem em seus arquivos originais.
+- **Recursos Digitais:** até 600px, grade de duas colunas com `minmax(0,1fr)` e cards com proporção `1 / 1`; textos podem quebrar linha e o link visual “Abrir” fica na base do card. Acima disso, grade adaptativa existente preservada. O card inteiro continua sendo o mesmo link.
 - **Dados:** `LEVELS` contém listas e recursos; `DEC`, `JAN` e `DAYS` definem o calendário fixo. Wolf Cubs tem 49 atividades e 9 referências de recursos; Wolves, 46 e 4; Wolves 4 & Advanced, 47 e 3. São 12 URLs distintas no mapa de recursos.
 - **Estado local:** `S`, persistido em `localStorage` como `vb2026-<nível>`, reúne nome, teacher, dias, respostas, notas, assinaturas e, após conexão, dados de acesso e resumo de pontos. Isolamento por nível; não por aluno.
 - **Conclusão de dia:** pelo menos uma atividade selecionada. A assinatura não é exigida para essa contagem. A interface limita a seleção a duas atividades; escrever uma resposta pode selecionar a atividade automaticamente.
@@ -58,9 +64,11 @@ Estados permitidos: **Concluído**, **Em desenvolvimento**, **Pendente**, **Agua
 | Salvamento e restauração locais no fluxo normal | Concluído | Persistência real, recarga e isolamento entre níveis verificados com perfil temporário; falhas de quota e dados malformados permanecem em B05 |
 | Cadastro, reconexão, sincronização e pontos online | Necessita revisão | Cliente e script recebido analisados; cadastro/PIN, pontos e respostas testados em memória; sem validação da integração real; problemas B01–B03 e B08 |
 | Apagar progresso neste aparelho, sem conexão online | Concluído | Primeiro clique preserva dados e segundo limpa o progresso local, verificado no Chrome; cenário conectado permanece em B06 |
-| Responsividade, tema escuro e acessibilidade | Necessita revisão | Estilos calculados nas larguras 1280/390 iguais à versão anterior; auditoria visual, tema escuro, teclado/leitor de tela e dispositivos reais pendentes |
+| Responsividade e legibilidade, temas claro/escuro | Concluído | 36 cenários Chrome: larguras 320/360/390/430/768/1280, três níveis e dois temas; largura do viewport correta, sem rolagem horizontal na página/diálogo e textos/controles maiores. Capturas móveis claras inspecionadas |
+| Recursos Digitais compactos no celular | Concluído | 42 cenários: sete larguras, dois temas e três níveis; duas colunas quadradas até 600px, conteúdo sem cortes, textos/URLs/atributos de links preservados; grade maior sem alterações |
+| Acessibilidade ampliada e compatibilidade entre navegadores | Necessita revisão | Escape fecha o diálogo e zoom não é bloqueado; auditoria de foco/contraste/leitor de tela, aparelhos físicos e Safari ainda pendentes |
 | Separação HTML/CSS/JavaScript | Concluído | Extração fiel, sintaxe, HTTP 200 e comparação de DOM/estilos/estado em 12 cenários Chrome; integração real não acessada |
-| Governança e documentação inicial | Concluído | Quatro arquivos registrados em `2a9faf5`, disponível na referência remota; atualizações deste status da análise atual ainda locais |
+| Governança e documentação inicial | Concluído | Documentação e separação disponíveis no remoto até `5e265b9`; atualização de responsividade deste status ainda local |
 | Identificação da hospedagem/deploy e ambiente de teste | Aguardando definição | Requer informações da organização; nenhuma configuração local comprova o processo |
 
 ## Decisões tomadas
@@ -74,6 +82,8 @@ Estados permitidos: **Concluído**, **Em desenvolvimento**, **Pendente**, **Agua
 | 2026-12-01 | Testar lógica do cliente com serviços simulados, sem enviar cadastros/respostas ao endpoint real | Verificar achados sem afetar dados externos | Decisão operacional desta análise; não comprova integração real |
 | 2026-12-02 | Sempre fornecer mensagem de commit sugerida ao entregar alterações; não executar commit/push sem instrução explícita | Facilitar registro das mudanças pelo usuário; regra permanente adicionada ao `AGENTS.md` | Confirmada pelo usuário |
 | 2026-12-02 | Separar o cliente em `index.html`, `styles.css` e `script.js`, na mesma pasta e sem dependências novas | Organização solicitada pelo usuário; preservar conteúdo extraído, ordem de execução e regras existentes | Separação confirmada pelo usuário; nomes dos arquivos e extração fiel como decisão operacional |
+| 2026-12-02 | Melhorar responsividade e legibilidade sem mudar nenhuma informação existente | Pedido expresso do usuário; alterar apenas HTML de estrutura/metadados e CSS, mantendo JavaScript, textos, identidade visual e regras | Confirmada pelo usuário; dimensões e breakpoints como decisão de implementação |
+| 2026-12-02 | Recursos Digitais em cards quadrados e duas colunas nas telas menores | Reduzir a extensão da lista no celular, preservando informações e links | Confirmada pelo usuário; limite de 600px segue o breakpoint móvel existente |
 
 ## Histórico de desenvolvimento
 
@@ -95,6 +105,9 @@ Datas dos commits abaixo conferidas no Git; descrições derivadas da leitura do
 | 2026-12-02 | Preparação de mensagem para o usuário consultar o autor sobre homônimos (B08) e registro da regra permanente de sugerir mensagens de commit. `AGENTS.md` e este status atualizados; alterações locais anteriores preservadas; sem mudança funcional | Sem commit desta tarefa; HEAD `e651cc4` |
 | 2026-12-02 | Registro das análises e orientações documentais anteriores, observado no Git no início da refatoração | `91ef348` — `docs: documenta regras de cadastro e orientacoes de commit` |
 | 2026-12-02 | Separação de `index.html` em HTML, `styles.css` e `script.js`; atualização de `AGENTS.md`, README e deste status. Sintaxe, equivalência da extração e 12 cenários comparativos no Chrome aprovados | Sem commit da tarefa; base `91ef348` |
+| 2026-12-02 | Registro da separação dos arquivos, observado no Git ao iniciar a tarefa seguinte | `5e265b9` — `refactor: separa HTML CSS e JavaScript` |
+| 2026-12-02 | Ajustes de viewport/estrutura HTML e CSS para leitura e toque no celular; todos os textos e JavaScript preservados. `index.html`, `styles.css`, README e este status atualizados. 36 cenários Chrome aprovados, sem POSTs ou exceções | Sem commit da tarefa; base `5e265b9` |
+| 2026-12-02 | Cards de Recursos Digitais em duas colunas quadradas até 600px; somente CSS e documentação ajustados sobre as alterações mobile locais. 42 cenários focados aprovados; captura de 390px inspecionada | Sem commit da tarefa; base `5e265b9` |
 
 ## Bugs e problemas conhecidos
 
@@ -105,7 +118,7 @@ As prioridades são uma avaliação técnica inicial, sujeita à triagem do usu�
 | B01 / P1 — Alta | `push()` aplica a resposta usando `S` e `level` globais, sem conferir o nível de origem. Reproduzido com API simulada: iniciar save em Wolf Cubs, mudar estado para Advanced e resolver resposta; o resumo de pontos é persistido na chave Advanced | Resposta de uma operação anterior pode alterar resumo/estado do nível atual. `enter()` também usa estado global e precisa de revisão | Confirmado em simulação para `push()`; ocorrência real não medida. Proposta: associar operação à identidade/nível e ignorar/cancelar respostas obsoletas |
 | B02 / P1 — Alta | `save()` persiste e agenda envio sem marcar `S.dirty`; a marca só fica verdadeira no erro de `push()`. Ausência da marca reproduzida antes do envio; `resume()` prefere dias remotos quando a marca é falsa | Ao recarregar/sair antes do envio ou durante uma reconexão, alterações ainda não sincronizadas podem ser sobrescritas. Perda real não reproduzida | Janela de risco confirmada no código e na simulação. Proposta: marcar alterações pendentes imediatamente e confirmar a versão efetivamente salva |
 | B03 / P1 — Alta | PIN em texto legível no navegador e na coluna E do script recebido; comparação direta, sem limite explícito de tentativas ou recuperação/troca de PIN no arquivo | Quem tem acesso ao perfil do navegador ou à planilha pode ler o PIN. Código não demonstra proteção contra tentativas repetidas; controles externos e versão publicada não confirmados | Confirmado no cliente e script recebido; sem auditoria do serviço real. Proposta: avaliar sessão/autenticação, minimização de dados e controles do servidor com a organização |
-| B04 / P2 — Média | Ausência de `<!doctype html>`, `meta charset`, viewport padrão e atributo de idioma no documento atual; remoção de parte dessa estrutura aparece em `8b0fdfe` | Risco de modo de renderização legado, codificação dependente de contexto, layout móvel e acessibilidade inadequados | Confirmado por inspeção; efeitos visuais não medidos. Proposta: restaurar estrutura HTML e testar sem alterar o design |
+| B04 / P2 — Média | Documento antes sem doctype, charset, viewport padrão ou idioma; em tela móvel de 390px, Chrome reproduziu largura de 980px e escala de 0,398 | Informações e controles reduzidos a aproximadamente 40% do tamanho; layout móvel não era aplicado como esperado | Resolvido nesta tarefa: estrutura HTML, idioma, charset e viewport restaurados; `CSS1Compat`, largura real e ausência de overflow verificados em 36 cenários. Regras/conteúdo preservados |
 | B05 / P2 — Média | `rawSave()` ignora exceções do armazenamento; `load()` só faz validação parcial da estrutura | Falhas de quota/permissão podem ficar silenciosas; dados malformados podem afetar a aplicação | Confirmado por inspeção; cenários de navegador pendentes. Proposta: validar estado e comunicar falhas mantendo compatibilidade |
 | B06 / P2 — Média | Reset remove cadastro do estado, mas chama apenas `refresh()`; pontos e campos online podem permanecer visualmente antigos; não há cancelamento explícito de operação pendente | Interface pode indicar dados anteriores após apagar progresso local; reconexão pode recuperar dados existentes no servidor | Suspeita fundamentada na leitura; teste de interação pendente. Proposta: definir comportamento e sincronizar interface/operações sem presumir exclusão remota |
 | B07 / P2 — Média | Script agora disponível apenas por anexo; ainda fora do repositório e sem confirmação de versão publicada, planilha real, hospedagem do cliente, ambiente de teste ou recuperação de dados | Não permite reproduzir nem verificar o fluxo completo a partir deste clone | Parcialmente esclarecido: lógica do script analisada, implantação não verificada. Proposta: documentar/versionar o servidor em tarefa própria e identificar os serviços sem segredos |
@@ -139,7 +152,7 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 
 - Tentativa inicial de acesso ao Apps Script em 2026-12-02: navegação indisponível, metadados Drive sem resultado e URL do editor não suportada pelo conector. Limitação de leitura do código posteriormente resolvida pelo anexo do usuário; acesso ao editor, implantação publicada e planilha real continuam sem verificação. Não foram alteradas permissões.
 
-- Cobertura atual de navegador: diálogos, preenchimento, seleção, resumo, persistência real e reset local passaram na refatoração abaixo. Continuam pendentes teclado/leitor de tela, dispositivos móveis reais, auditoria visual/tema escuro, confirmação do conteúdo da Clipboard, falhas de quota/armazenamento e integração online.
+- Cobertura atual de navegador: diálogos, preenchimento, seleção, resumo, persistência real e reset local passaram na refatoração e nos ajustes responsivos. Agora há testes geométricos em emulação móvel real e em temas claro/escuro; capturas do tema claro foram inspecionadas. Continuam pendentes auditoria completa de teclado/contraste/leitor de tela, aparelhos físicos/Safari, confirmação do conteúdo da Clipboard, falhas de quota/armazenamento e integração online.
 - Não verificados no ambiente real: disponibilidade/conteúdo dos vídeos, carregamento de fontes, controles de acesso, fórmulas de pontos e persistência do Apps Script publicado. A lógica do script recebido foi verificada conforme a seção abaixo.
 - O comando de servidor Python documentado no README não foi executado; Python 3 não foi confirmado neste ambiente. A refatoração usou servidor HTTP Node.js temporário apenas para testes, encerrado ao final.
 - Não há suíte de testes versionada nem CI identificada. Os roteiros de diagnóstico foram executados pela linha de comando em memória; não foram adicionados ao repositório.
@@ -170,7 +183,26 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Servidor e navegador de teste encerrados. Roteiro e relatório locais em `.tmp/` ignorado; nenhuma dependência ou suíte de testes foi adicionada ao repositório.
 - Documentação atualizada para a nova estrutura e comando de sintaxe. Revisão documental e `git diff --check` realizados na entrega; sem commit/push desta tarefa.
 
+### Responsividade e leitura no celular — 2026-12-02
+
+- Início: branch `desenvolvimento-henrique`, árvore limpa, fetch concluído e comparação com `origin/desenvolvimento-henrique` em `5e265b9`: `0 0`.
+- Reprodução anterior, Chrome em dispositivo móvel emulado com largura 390: `innerWidth=980`, escala visual aproximada `0,398`, modo `BackCompat`, campos/labels 13,6px e datas 11,52px antes da redução visual.
+- Depois: `CSS1Compat`, viewport correspondente à largura de cada aparelho, texto-base móvel 17px, campos/labels 16px, notas/datas 15px e controles maiores. Página, landing e diálogo sem overflow horizontal nos cenários verificados.
+- Matriz aprovada: três níveis × seis larguras (320, 360, 390, 430, 768 e 1280) × temas claro/escuro = 36 cenários completos, mais leitura da versão anterior para comparação. O roteiro isola cada cenário em documento novo para não comparar mensagens temporárias de testes anteriores.
+- Todos os nós de texto comparados com a base foram preservados; `script.js` permanece idêntico. Funcionalidades verificadas: abrir diálogo, selecionar/responder, limitar a duas atividades, notas, assinatura, resumo, fechar por Escape, recarregar, isolar níveis, mensagem de cópia/alternativa, confirmar reset e voltar à seleção de nível. Cabeçalho do diálogo permaneceu visível na rolagem.
+- Servidor HTTP local retornou 200 para HTML/CSS/JS. Zero exceções JavaScript e zero POSTs; Apps Script e fontes remotas bloqueados, perfil temporário com dados fictícios. Sem validação do backend ou da planilha real.
+- Capturas antes/depois do topo e calendário, além da captura do diálogo móvel no tema claro, inspecionadas. Relatório/capturas/roteiro em `.tmp/` ignorado; servidor e navegador de teste encerrados. Nenhuma dependência adicionada.
+- `node --check script.js`, revisão documental e `git diff --check` aprovados na entrega. Sem commit/push desta tarefa; validação em celular físico e Safari permanece pendente.
+
+### Validação dos cards de recursos — 2026-12-02
+
+- Fetch concluído, branch `desenvolvimento-henrique` sem divergência de commits (`0 0`); os quatro arquivos locais modificados da tarefa anterior foram preservados.
+- Chrome com perfil temporário e serviços externos bloqueados: 42 cenários (320/360/390/430/600/768/1280 × claro/escuro × três níveis). Conteúdo e atributos de links comparados ao CSS anterior; cards quadrados em duas colunas até 600px, textos sem cortes e página sem overflow horizontal. Acima de 600px, dimensões/estilos da grade iguais aos anteriores.
+- Exemplo em 390px/Wolf Cubs: nove cards de 173 × 173px; altura da grade passou de aproximadamente 1037px para 913px. Captura móvel inspecionada; zero exceções JavaScript e zero POSTs. HTML/JavaScript não foram alterados neste complemento.
+- Servidor e navegador encerrados; roteiro, comparação CSS e relatório em `.tmp/` ignorado. Revisão documental e `git diff --check` na entrega; sem commit/push.
+
 ## Próximas tarefas
+
 
 As correções abaixo são **propostas para priorização, ainda sem autorização de implementação**; não constituem novos requisitos de negócio.
 
@@ -180,7 +212,7 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 | P1 — Alta | Definir e corrigir associação de respostas online ao nível/identidade (B01) e controle de alterações pendentes (B02) | Escolha da próxima tarefa; testes isolados e posterior validação de integração |
 | P1 — Alta | Revisar armazenamento/tentativas/recuperação de PIN (B03) e colisão de primeiro nome (B08) | Escolha da próxima tarefa, definição de identidade com a organização e ambiente de teste isolado |
 | P2 — Média | Confirmar hospedagem, URL oficial, responsáveis, processo de deploy e ambiente de teste; documentar contrato/regras online (B07) | Informações da organização |
-| P2 — Média | Avaliar estrutura HTML, falhas de armazenamento e reset (B04–B06); executar testes no navegador | Autorização para a tarefa funcional correspondente e dados fictícios |
+| P2 — Média | Avaliar falhas de armazenamento e reset conectado (B05–B06); validar em aparelho físico/Safari e ampliar acessibilidade | Tarefa correspondente e dados fictícios; B04 resolvido no ajuste responsivo |
 | P3 — Baixa | Avaliar verificações automatizadas proporcionais | Proposta futura; nenhuma dependência nova aprovada. Separação do arquivo único atendida nesta tarefa |
 
 ## Configuração de ambiente
@@ -197,12 +229,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** separar o cliente em HTML, CSS e JavaScript, preservando comportamento.
-- **Estado da entrega:** `index.html` atualizado; `styles.css` e `script.js` criados; `AGENTS.md`, README e este status atualizados. Extração fiel e testes comparativos no Chrome aprovados; sem commit/push da tarefa.
+- **Última tarefa:** organizar Recursos Digitais em duas colunas com cards quadrados nas telas menores.
+- **Estado da entrega:** quatro regras móveis acrescentadas ao CSS e documentação atualizada; ajustes de viewport/legibilidade anteriores preservados. Textos/links mantidos, 42 cenários específicos aprovados. O conjunto mobile continua local, sem commit/push.
 - **Concluído:** análise da estrutura e dos cinco commits, fetch/comparação remota, inventário das tecnologias/funcionalidades, regras permanentes e fluxo entre computadores; verificações estáticas e simulações descritas acima.
-- **Ainda precisa ser feito:** confirmar a correspondência entre script recebido, versão publicada e endpoint do cliente; identificar planilha real e ambiente de teste; confirmar hospedagem/deploy do cliente e validar o fluxo completo. PIN escolhido no primeiro cadastro, abas e fórmula estão esclarecidos para a cópia recebida. Correções B01–B06 e B08 permanecem propostas, sem implementação.
+- **Ainda precisa ser feito:** validar em celular físico/Safari e ampliar auditoria de acessibilidade; confirmar implantação/planilha e ambiente de teste para o fluxo online. PIN, abas e fórmula estão esclarecidos para a cópia recebida. B04 resolvido; B01–B03, B05–B06 e B08 permanecem propostas sem implementação.
 - **Bloqueios:** nenhum para explicar a lógica recebida; falta de identificação da implantação, planilha e ambiente de teste limita validação real. O servidor segue fora do repositório.
-- **Próxima ação recomendada:** usuário revisar a separação e registrar/enviar somente quando autorizar. Mensagem sugerida: `refactor: separa HTML CSS e JavaScript`. Para futuras tarefas funcionais, obter a orientação do autor sobre B08 e identificar implantação/planilha de teste; os bugs existentes não foram corrigidos nesta organização.
-- **Git no momento desta atualização:** HEAD `91ef348`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); quatro arquivos modificados (`index.html`, `AGENTS.md`, README e este status) e dois novos (`styles.css`, `script.js`), sem commit/push. `.tmp/` de testes permanece ignorado. Revalidar no início da próxima sessão.
-- **Continuidade em outro computador:** documentação anterior disponível no remoto em `91ef348`; separação atual permanece local até commit/push autorizados e concluídos. Não copiar somente o HTML: CSS e JavaScript externos precisam acompanhá-lo.
+- **Próxima ação recomendada:** usuário revisar a grade de recursos e a leitura no próprio celular, registrando/enviando quando autorizar. Mensagem sugerida para o conjunto mobile pendente: `fix: melhora layout mobile e compacta recursos digitais`. Para tarefas funcionais futuras, obter orientação do autor sobre B08 e identificar implantação/planilha de teste.
+- **Git no momento desta atualização:** HEAD `5e265b9`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); quatro arquivos modificados (`index.html`, `styles.css`, README e este status), sem commit/push. `.tmp/` de testes ignorado; revalidar no início da próxima sessão.
+- **Continuidade em outro computador:** separação dos arquivos disponível no remoto em `5e265b9`; melhorias responsivas atuais permanecem locais até commit/push autorizados e concluídos. HTML, CSS e JavaScript externos precisam acompanhar qualquer cópia.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
