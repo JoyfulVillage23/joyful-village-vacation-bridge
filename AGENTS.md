@@ -83,6 +83,7 @@ Fontes de referência: este arquivo para instruções e padrões permanentes; `P
 4. Atualizar este `AGENTS.md` somente se mudarem regras, arquitetura, padrões ou processos permanentes. Atualizar o README quando mudarem instruções de configuração ou execução.
 5. Corrigir informações desatualizadas, marcar pendências resolvidas e registrar novas pendências. Não remover decisões anteriores sem justificativa. Evitar informações duplicadas ou contraditórias; manter documentação objetiva e proporcional ao projeto.
 6. Apresentar resumo de alterações, testes e riscos/limitações, informando explicitamente o que permanece sem commit ou sem push. Não afirmar que o GitHub foi atualizado sem verificar um push efetivamente concluído.
+7. Sempre que alterar arquivos, incluir na entrega uma mensagem de commit sugerida, clara e coerente com as alterações realizadas. Isso não autoriza criar commits ou realizar push automaticamente; a execução continua dependendo de instrução explícita do usuário.
 
 A atualização documental é parte obrigatória da conclusão de cada tarefa.
 

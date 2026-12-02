@@ -7,10 +7,10 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-02 13:45:16 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-02 13:57:27 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD na consulta mais recente | `2a9faf5` — documentação de continuidade; cliente mantém o mesmo conteúdo da base analisada |
+| HEAD na consulta mais recente | `e651cc4` — atualização documental sobre armazenamento/PIN; cliente mantém o mesmo conteúdo da base analisada |
 | Fase atual | Aplicação existente; estabelecimento de documentação e continuidade, sem alterações funcionais |
 
 ## Resumo executivo
@@ -21,6 +21,10 @@ Na tarefa de 2026-12-01 foram preparados `AGENTS.md`, `PROJECT_STATUS.md`, `READ
 
 Na consulta de 2026-12-02, após `git fetch origin` bem-sucedido, `HEAD` e `origin/desenvolvimento-henrique` estavam em `2a9faf5`, com zero commits exclusivos de cada lado e árvore inicialmente limpa. A tarefa atual esclarece armazenamento, medição de progresso e PIN por leitura do cliente; apenas este status foi atualizado. Nenhum commit, push, merge ou deploy foi executado pelo agente nesta consulta.
 
+Em consulta posterior no mesmo dia, o usuário forneceu o link do editor de um projeto Apps Script e informou ter localizado `codigo.gs`. O conteúdo não ficou acessível: navegação indisponível e conector Drive sem suporte à URL do editor, com consulta por identificador também sem resultado. Não foi possível confirmar o código, sua vinculação ao endpoint do cliente ou a planilha. Após fetch, a branch estava limpa e alinhada ao remoto em `e651cc4`, que já registra a explicação anterior; somente este status foi atualizado nesta tentativa.
+
+Em seguida, o usuário forneceu o conteúdo de `codigo.gs` por anexo. A análise confirmou, para esse código, gravação na planilha vinculada, abas por nível e `Answers`, escolha do PIN no primeiro cadastro e fórmula de pontos. Oito cenários de lógica passaram com planilhas simuladas em memória, sem chamadas externas. A versão efetivamente publicada no endpoint e a identidade da planilha real continuam sem confirmação. O script não foi copiado para o repositório; somente este status foi atualizado, preservando alterações documentais locais da tentativa anterior.
+
 ## Arquitetura e tecnologias
 
 - **Cliente:** HTML, CSS e JavaScript sem framework, com funções encapsuladas em uma IIFE; roteamento pelo hash da URL. Estilos e SVGs estão inline.
@@ -28,7 +32,10 @@ Na consulta de 2026-12-02, após `git fetch origin` bem-sucedido, `HEAD` e `orig
 - **Estado local:** `S`, persistido em `localStorage` como `vb2026-<nível>`, reúne nome, teacher, dias, respostas, notas, assinaturas e, após conexão, dados de acesso e resumo de pontos. Isolamento por nível; não por aluno.
 - **Conclusão de dia:** pelo menos uma atividade selecionada. A assinatura não é exigida para essa contagem. A interface limita a seleção a duas atividades; escrever uma resposta pode selecionar a atividade automaticamente.
 - **Integração:** `fetch` com POST de JSON para um endpoint Google Apps Script já configurado no cliente. Ações `enter` e `save`; respostas esperadas incluem `ok`, `state.days` e `summary`. Cadastro exige primeiro nome, teacher, sessão e PIN de quatro dígitos. O salvamento automático usa atraso de 1,5 segundo.
-- **Pontos:** o cliente exibe `total`, `activities`, `signed`, `streakBonus` e `bonus` retornados pelo serviço. Fórmulas, validação e persistência do servidor não podem ser confirmadas com estes arquivos.
+- **Servidor fornecido por anexo:** código Google Apps Script, ainda fora do repositório. `doPost` recebe JSON e usa `LockService` para serializar operações. `SpreadsheetApp.getActiveSpreadsheet()` aponta para a planilha vinculada; nenhum ID de planilha é informado no código. O conteúdo recebido não comprova a versão publicada no endpoint do cliente.
+- **Persistência do servidor no código recebido:** abas `Wolf Cubs`, `Wolves` e `Wolves 4 & Advanced`, criadas quando necessárias. Cada cadastro ocupa uma linha, com identificação, PIN na coluna E, indicadores, bônus do professor na K, total na L e estado completo em JSON na O, oculta pela interface da planilha. `Answers` guarda respostas escritas, substituindo as linhas daquele cadastro a cada salvamento; não é histórico de versões. A constante `SHEET_NAME = 'Progress'` não é utilizada.
+- **Identidade e PIN no código recebido:** nível + sessão + nome normalizado sem distinção entre maiúsculas/minúsculas. Teacher não distingue o cadastro. Se a identidade ainda não existe, `enter` grava os quatro dígitos escolhidos pelo usuário; se existe, exige igualdade com o PIN salvo. PIN em texto legível; sem ação de recuperação/troca ou controle explícito de tentativas neste arquivo.
+- **Pontos:** o cliente exibe os valores retornados pelo serviço. O script recebido soma 1 por atividade (até duas/dia), 1 por dia com atividade e assinatura não vazia, 5 por bloco completo de cinco dias consecutivos com atividade e o bônus manual da teacher. A fórmula na coluna L é J + K. A sequência considera o calendário fixo, não comprova realização física das atividades ou sua data real. A regra foi testada em memória; integração publicada não verificada.
 - **Outros serviços:** Google Fonts (Fredoka/Nunito); links para vídeos e playlists no YouTube; Clipboard para cópia, com alternativa de seleção manual.
 - **Estrutura:** um arquivo de aplicação e quatro arquivos de documentação/configuração local, detalhados no README. Sem `package.json`, lockfile, build ou dependências instaláveis declaradas.
 - **Hospedagem e deploy:** pendentes de confirmação. Não há workflows, configuração de provedor, domínio ou script de deploy nos arquivos/histórico disponíveis. A integração Apps Script não identifica onde o cliente está hospedado.
@@ -47,10 +54,10 @@ Estados permitidos: **Concluído**, **Em desenvolvimento**, **Pendente**, **Agua
 | Contagem de dias e geração de resumo | Necessita revisão | Contagem e texto de resumo verificados com estado fictício em memória; atualização visual pendente |
 | Cópia do resumo e alternativa manual | Necessita revisão | Implementação presente; permissões/Clipboard não testados |
 | Salvamento e restauração locais por nível | Necessita revisão | Round trip e isolamento por nível verificados com armazenamento simulado; navegador real e falhas de quota pendentes |
-| Cadastro, reconexão, sincronização e pontos online | Necessita revisão | Cliente analisado; servidor indisponível no repositório, sem teste real; problemas B01–B03 |
+| Cadastro, reconexão, sincronização e pontos online | Necessita revisão | Cliente e script recebido analisados; cadastro/PIN, pontos e respostas testados em memória; sem validação da integração real; problemas B01–B03 e B08 |
 | Apagar progresso neste aparelho | Necessita revisão | Confirmação em dois cliques no código; não apaga servidor; interface e requisições em andamento requerem revisão |
 | Responsividade, tema escuro e acessibilidade | Necessita revisão | Media queries, estilos de foco, labels e diálogo presentes; validação visual/teclado pendente |
-| Governança e documentação desta tarefa | Concluído | Quatro arquivos preparados; revisão final registrada em “Testes e validações”; publicação não realizada |
+| Governança e documentação inicial | Concluído | Quatro arquivos registrados em `2a9faf5`, disponível na referência remota; atualizações deste status da análise atual ainda locais |
 | Identificação da hospedagem/deploy e ambiente de teste | Aguardando definição | Requer informações da organização; nenhuma configuração local comprova o processo |
 
 ## Decisões tomadas
@@ -62,6 +69,7 @@ Estados permitidos: **Concluído**, **Em desenvolvimento**, **Pendente**, **Agua
 | 2026-12-01 | Escopo exclusivamente documental; bugs identificados ficam registrados | Evitar mudanças funcionais não solicitadas | Confirmada pelo usuário |
 | 2026-12-01 | Criar README e `.gitignore`; não criar `.env.example` ou `CHANGELOG.md` nesta etapa | Não há uso de variáveis de ambiente; histórico operacional neste status e Git é suficiente para o porte atual | Decisão operacional desta tarefa, seguindo os critérios solicitados; reavaliar se a arquitetura crescer |
 | 2026-12-01 | Testar lógica do cliente com serviços simulados, sem enviar cadastros/respostas ao endpoint real | Verificar achados sem afetar dados externos | Decisão operacional desta análise; não comprova integração real |
+| 2026-12-02 | Sempre fornecer mensagem de commit sugerida ao entregar alterações; não executar commit/push sem instrução explícita | Facilitar registro das mudanças pelo usuário; regra permanente adicionada ao `AGENTS.md` | Confirmada pelo usuário |
 
 ## Histórico de desenvolvimento
 
@@ -77,20 +85,25 @@ Datas dos commits abaixo conferidas no Git; descrições derivadas da leitura do
 | 2026-12-01 | Análise inicial e criação de `AGENTS.md`, `PROJECT_STATUS.md`, `README.md` e `.gitignore`, por solicitação de governança e continuidade. Verificações de sintaxe, dados e lógica simulada executadas; dois riscos de sincronização reproduzidos em memória. `index.html` preservado | Sem commit desta tarefa; base `08e04b6` |
 | 2026-12-01 | Registro dos quatro arquivos de documentação e governança, observado no Git na sessão seguinte | `2a9faf5` — `docs: project continuity.` |
 | 2026-12-02 | Esclarecimento sobre progresso local/online e PIN por inspeção de `index.html`; atualização somente deste status. Destino da persistência e política de criação/validação do PIN no Apps Script continuam sem confirmação | Sem commit desta consulta; HEAD `2a9faf5` |
+| 2026-12-02 | Registro da explicação anterior no Git, observado na consulta seguinte | `e651cc4` — `project status updated: understanding.` |
+| 2026-12-02 | Tentativa de ler o projeto Apps Script indicado pelo usuário via editor e conector Drive; conteúdo de `codigo.gs` não obtido. Próximo passo: receber o conteúdo do arquivo sem segredos ou dados reais | Sem commit desta tentativa; HEAD `e651cc4` |
+| 2026-12-02 | Análise do conteúdo de `codigo.gs` recebido por anexo; confirmação das regras de armazenamento, PIN e pontos; oito cenários aprovados com planilhas simuladas; registro de colisão de identidade. Somente este status alterado; código do cliente/servidor preservado | Sem commit da análise; HEAD `e651cc4` |
+| 2026-12-02 | Preparação de mensagem para o usuário consultar o autor sobre homônimos (B08) e registro da regra permanente de sugerir mensagens de commit. `AGENTS.md` e este status atualizados; alterações locais anteriores preservadas; sem mudança funcional | Sem commit desta tarefa; HEAD `e651cc4` |
 
 ## Bugs e problemas conhecidos
 
-As prioridades são uma avaliação técnica inicial, sujeita à triagem do usuário. As soluções são propostas **ainda não aprovadas para implementação**. Nenhuma vulnerabilidade no servidor foi comprovada; não houve consulta a dados reais.
+As prioridades são uma avaliação técnica inicial, sujeita à triagem do usuário. As soluções são propostas **ainda não aprovadas para implementação**. As limitações do script anexado foram analisadas e testadas apenas em memória; não houve consulta a dados reais nem comprovação de exposição no serviço publicado.
 
 | ID / prioridade | Descrição e evidência | Impacto | Status / possível solução |
 | --- | --- | --- | --- |
 | B01 / P1 — Alta | `push()` aplica a resposta usando `S` e `level` globais, sem conferir o nível de origem. Reproduzido com API simulada: iniciar save em Wolf Cubs, mudar estado para Advanced e resolver resposta; o resumo de pontos é persistido na chave Advanced | Resposta de uma operação anterior pode alterar resumo/estado do nível atual. `enter()` também usa estado global e precisa de revisão | Confirmado em simulação para `push()`; ocorrência real não medida. Proposta: associar operação à identidade/nível e ignorar/cancelar respostas obsoletas |
 | B02 / P1 — Alta | `save()` persiste e agenda envio sem marcar `S.dirty`; a marca só fica verdadeira no erro de `push()`. Ausência da marca reproduzida antes do envio; `resume()` prefere dias remotos quando a marca é falsa | Ao recarregar/sair antes do envio ou durante uma reconexão, alterações ainda não sincronizadas podem ser sobrescritas. Perda real não reproduzida | Janela de risco confirmada no código e na simulação. Proposta: marcar alterações pendentes imediatamente e confirmar a versão efetivamente salva |
-| B03 / P1 — Alta | PIN de quatro dígitos, nomes, respostas e assinaturas fazem parte do estado local; PIN é persistido e reenviado pelo cliente. Servidor não está disponível para inspeção | Quem tem acesso ao perfil do navegador pode ler esses dados. Robustez da autenticação e controles contra tentativas no servidor não confirmados | Armazenamento em claro confirmado no código; revisão de segurança pendente. Proposta: avaliar sessão/autenticação, minimização de dados e controles do servidor com a organização |
+| B03 / P1 — Alta | PIN em texto legível no navegador e na coluna E do script recebido; comparação direta, sem limite explícito de tentativas ou recuperação/troca de PIN no arquivo | Quem tem acesso ao perfil do navegador ou à planilha pode ler o PIN. Código não demonstra proteção contra tentativas repetidas; controles externos e versão publicada não confirmados | Confirmado no cliente e script recebido; sem auditoria do serviço real. Proposta: avaliar sessão/autenticação, minimização de dados e controles do servidor com a organização |
 | B04 / P2 — Média | Ausência de `<!doctype html>`, `meta charset`, viewport padrão e atributo de idioma no documento atual; remoção de parte dessa estrutura aparece em `8b0fdfe` | Risco de modo de renderização legado, codificação dependente de contexto, layout móvel e acessibilidade inadequados | Confirmado por inspeção; efeitos visuais não medidos. Proposta: restaurar estrutura HTML e testar sem alterar o design |
 | B05 / P2 — Média | `rawSave()` ignora exceções do armazenamento; `load()` só faz validação parcial da estrutura | Falhas de quota/permissão podem ficar silenciosas; dados malformados podem afetar a aplicação | Confirmado por inspeção; cenários de navegador pendentes. Proposta: validar estado e comunicar falhas mantendo compatibilidade |
 | B06 / P2 — Média | Reset remove cadastro do estado, mas chama apenas `refresh()`; pontos e campos online podem permanecer visualmente antigos; não há cancelamento explícito de operação pendente | Interface pode indicar dados anteriores após apagar progresso local; reconexão pode recuperar dados existentes no servidor | Suspeita fundamentada na leitura; teste de interação pendente. Proposta: definir comportamento e sincronizar interface/operações sem presumir exclusão remota |
-| B07 / P2 — Média | Sem código/configuração do Apps Script, hospedagem, deploy, ambiente de teste ou documentação de recuperação de dados | Não permite reproduzir nem verificar o fluxo completo a partir deste clone | Lacuna de continuidade confirmada; pedir identificação dos serviços e processos, sem valores secretos |
+| B07 / P2 — Média | Script agora disponível apenas por anexo; ainda fora do repositório e sem confirmação de versão publicada, planilha real, hospedagem do cliente, ambiente de teste ou recuperação de dados | Não permite reproduzir nem verificar o fluxo completo a partir deste clone | Parcialmente esclarecido: lógica do script analisada, implantação não verificada. Proposta: documentar/versionar o servidor em tarefa própria e identificar os serviços sem segredos |
+| B08 / P1 — Alta | No script recebido, identidade é nível + sessão + primeiro nome normalizado; teacher não distingue alunos. Confirmado em memória: mudar teacher com outro PIN encontra o cadastro anterior e rejeita o acesso | Alunos com mesmo primeiro nome no mesmo nível/sessão colidem; com mesmo PIN podem compartilhar o estado | Confirmado na lógica recebida; não consultados cadastros reais. Proposta: definir identificador de aluno único com a organização e planejar migração compatível |
 
 Outras limitações: datas e listas estão fixas no código; a interpretação dos rótulos `0–3` e `2–3` não foi confirmada com a organização. Não tratá-los automaticamente como idades. Não há service worker nem garantia de funcionamento offline completo; há apenas persistência local. O mesmo navegador/origem/nível compartilha estado entre alunos.
 
@@ -118,12 +131,26 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 
 ### Pendentes e limites
 
+- Tentativa inicial de acesso ao Apps Script em 2026-12-02: navegação indisponível, metadados Drive sem resultado e URL do editor não suportada pelo conector. Limitação de leitura do código posteriormente resolvida pelo anexo do usuário; acesso ao editor, implantação publicada e planilha real continuam sem verificação. Não foram alteradas permissões.
+
 - Não executados: navegador, responsividade, teclado/leitor de tela, Clipboard, preenchimento de diálogos, confirmação de reset, armazenamento real, indisponibilidade/quota e integração online.
-- Não verificados: disponibilidade/conteúdo dos vídeos, carregamento de fontes, controles de acesso, fórmulas de pontos e persistência no Apps Script.
+- Não verificados no ambiente real: disponibilidade/conteúdo dos vídeos, carregamento de fontes, controles de acesso, fórmulas de pontos e persistência do Apps Script publicado. A lógica do script recebido foi verificada conforme a seção abaixo.
 - O comando de servidor Python documentado no README não foi executado; Python 3 não foi confirmado neste ambiente. Não houve servidor local iniciado nesta tarefa.
 - Não há suíte de testes versionada nem CI identificada. Os roteiros de diagnóstico foram executados pela linha de comando em memória; não foram adicionados ao repositório.
 - `npm --version` encontrou bloqueio de execução de `npm.ps1` no PowerShell. npm não é necessário ao projeto; nenhuma política de execução foi alterada.
 - Para reproduzir a verificação de sintaxe e planejar testes funcionais, seguir “Verificação e testes” no README.
+
+### Análise do script recebido — 2026-12-02
+
+- Leitura integral do anexo, comparação do contrato `enter`/`save` com o cliente e compilação via `vm.Script`: sintaxe válida. Não foi adicionado código servidor nem dependência ao projeto.
+- Oito cenários aprovados com planilhas simuladas em memória: criação com PIN escolhido; retorno com PIN correto e nome normalizado; rejeição de PIN incorreto; teacher diferente sem identidade distinta; cadastros independentes ao mudar sessão ou nível; cálculo de pontos e persistência em colunas/JSON; interrupção da sequência por dia sem atividade; substituição das respostas anteriores em `Answers`.
+- Exemplo fictício validado: cinco dias consecutivos com duas atividades e assinatura em cada dia = 10 pontos por atividades + 5 por assinaturas + 5 por sequência = 20 automáticos; com bônus manual 3, total 23. Fórmula gravada para total e estado JSON conferidos na planilha simulada.
+- Fetch remoto concluído; branch `desenvolvimento-henrique` com `0 0` na comparação remota. Alterações locais anteriores neste status foram preservadas. Sem teste em navegador, Apps Script real ou dados de alunos; nenhum commit, push, merge ou deploy executado nesta análise.
+
+### Orientação de commits e mensagem ao autor — 2026-12-02
+
+- Mensagem preparada para o usuário encaminhar ao autor do código, fundamentada na análise de B08; nenhuma mensagem enviada por ferramentas ou em nome do usuário.
+- Documentação revisada e `git diff --check` aprovado; `index.html` preservado. Nenhum teste funcional adicional necessário para esta alteração exclusivamente documental. Fetch concluído, sem divergência de commits; mudanças documentais anteriores mantidas.
 
 ## Próximas tarefas
 
@@ -133,7 +160,7 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 | --- | --- | --- |
 | P0 — Crítica | Nenhuma ocorrência crítica comprovada nesta análise | Reclassificar se houver evidência de exposição ou perda de dados real |
 | P1 — Alta | Definir e corrigir associação de respostas online ao nível/identidade (B01) e controle de alterações pendentes (B02) | Escolha da próxima tarefa; testes isolados e posterior validação de integração |
-| P1 — Alta | Revisar armazenamento do PIN e controles do Apps Script (B03) | Identificação do servidor e ambiente de teste pela organização, sem envio de segredos ao Git |
+| P1 — Alta | Revisar armazenamento/tentativas/recuperação de PIN (B03) e colisão de primeiro nome (B08) | Escolha da próxima tarefa, definição de identidade com a organização e ambiente de teste isolado |
 | P2 — Média | Confirmar hospedagem, URL oficial, responsáveis, processo de deploy e ambiente de teste; documentar contrato/regras online (B07) | Informações da organização |
 | P2 — Média | Avaliar estrutura HTML, falhas de armazenamento e reset (B04–B06); executar testes no navegador | Autorização para a tarefa funcional correspondente e dados fictícios |
 | P3 — Baixa | Avaliar verificações automatizadas proporcionais e separação do arquivo único se a complexidade crescer | Proposta futura; nenhuma dependência nova aprovada |
@@ -145,19 +172,19 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 - Não há variáveis de ambiente obrigatórias, `.env.example`, configuração por ambiente ou backend local. O endpoint é constante no cliente; não incluir segredos em HTML/JavaScript.
 - Para testar localmente, usar dados fictícios, perfil limpo e bloqueio das requisições ao Apps Script quando for necessário isolamento. Não reutilizar cadastros reais; abrir um nível com cadastro local já salvo pode reconectar automaticamente.
 - Progresso depende da origem e do perfil do navegador; clone, commit e push não transferem `localStorage`. Não colocar exports de alunos no Git. Não há procedimento de migração de dados validado.
-- Google Fonts, YouTube e Apps Script dependem de rede e de serviços externos. Apenas o cliente é reproduzível a partir deste clone.
+- Google Fonts, YouTube e Apps Script dependem de rede e de serviços externos. Apenas o cliente é reproduzível a partir deste clone. A cópia do Apps Script analisada foi recebida por anexo e não está versionada; requer planilha vinculada, serviços `SpreadsheetApp`, `LockService` e `ContentService`. Os comentários do arquivo descrevem publicação de web app executando como proprietário com acesso “Anyone”, mas a configuração efetivamente publicada não foi verificada e nenhum deploy está autorizado.
 - Sem configuração conhecida de hospedagem/deploy; confirmar antes de documentar ou executar publicação.
 - `.gitignore` cobre ambientes locais, chaves/credenciais em padrões comuns, dados e backups em pastas locais e artefatos. Não elimina a necessidade de revisar cada arquivo antes de commit.
 - Não foram criados `.env.example` (sem suporte a variáveis) ou `CHANGELOG.md` (histórico operacional neste arquivo e no Git é suficiente nesta fase).
 
 ## Ponto de retomada
 
-- **Última tarefa:** esclarecer ao usuário onde o progresso é salvo, como é medido e como o cliente usa o PIN.
-- **Estado da entrega:** explicação baseada no cliente e atualização deste status; funcionalidades preservadas. Documentação inicial já registrada em `2a9faf5`; a atualização atual deste arquivo ainda está sem commit/push.
+- **Última tarefa:** preparar mensagem ao autor sobre homônimos e registrar a obrigação de sugerir mensagem de commit em toda entrega com alterações.
+- **Estado da entrega:** mensagem preparada para o usuário encaminhar; `AGENTS.md` e este status atualizados, preservando alterações documentais locais anteriores. Cliente e servidor sem alterações; documentação atual sem commit/push.
 - **Concluído:** análise da estrutura e dos cinco commits, fetch/comparação remota, inventário das tecnologias/funcionalidades, regras permanentes e fluxo entre computadores; verificações estáticas e simulações descritas acima.
-- **Ainda precisa ser feito:** confirmar no código do Apps Script a planilha/abas usadas, as regras de pontos e se o primeiro PIN é escolhido livremente ou previamente cadastrado, além de sua validação/recuperação. Confirmar hospedagem/deploy e ambiente de teste; validar fluxos em navegador. Correções B01–B06 permanecem propostas, sem implementação.
-- **Bloqueios:** nenhum para documentar o cliente; ausência de servidor e de ambiente identificado limita a validação do fluxo online.
-- **Próxima ação recomendada:** obter o código do Apps Script sem segredos nem dados reais para confirmar as duas dúvidas do usuário no servidor. Para trabalho funcional posterior, priorizar a triagem B01–B03.
-- **Git no momento desta atualização:** HEAD `2a9faf5`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch; somente a atualização atual de `PROJECT_STATUS.md` fica sem commit/push. Revalidar `git status` no início da próxima sessão; esta situação não permanece verdadeira automaticamente.
-- **Continuidade em outro computador:** a documentação inicial está no commit remoto `2a9faf5`; a atualização desta consulta permanece local até commit/push autorizados e concluídos. Salvar o trabalho local não o sincroniza.
+- **Ainda precisa ser feito:** confirmar a correspondência entre script recebido, versão publicada e endpoint do cliente; identificar planilha real e ambiente de teste; confirmar hospedagem/deploy do cliente e validar o fluxo completo. PIN escolhido no primeiro cadastro, abas e fórmula estão esclarecidos para a cópia recebida. Correções B01–B06 e B08 permanecem propostas, sem implementação.
+- **Bloqueios:** nenhum para explicar a lógica recebida; falta de identificação da implantação, planilha e ambiente de teste limita validação real. O servidor segue fora do repositório.
+- **Próxima ação recomendada:** usuário consultar o autor sobre B08 e compartilhar a orientação antes de definir uma correção; conferir também implantação/planilha vinculada. Mensagem sugerida para registrar a documentação local acumulada: `docs: documenta regras de cadastro e orientacoes de commit`. Não executar commit/push sem autorização.
+- **Git no momento desta atualização:** HEAD `e651cc4`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); `AGENTS.md` e `PROJECT_STATUS.md` modificados, incluindo a documentação local anterior. Revalidar no início da próxima sessão.
+- **Continuidade em outro computador:** documentação e explicação anterior estão no commit remoto `e651cc4`; atualização da tentativa e desta análise permanece local até commit/push autorizados e concluídos. Salvar o trabalho local não o sincroniza.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
