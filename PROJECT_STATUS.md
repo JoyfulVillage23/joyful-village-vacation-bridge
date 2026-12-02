@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-02 15:08:52 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-02 15:34:06 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD no início da tarefa atual | `cdaea1c` — menu de tema e logo original registrados e disponíveis no remoto |
-| Fase atual | Interruptor de tema simplificado e fundo transparente da logo verificados localmente; sem commit/push da tarefa |
+| HEAD no início da tarefa atual | `ff9231d` — interruptor de tema e logo sem base registrados e disponíveis no remoto |
+| Fase atual | Avaliação da identidade de alunos e preparação de issue em inglês; nenhuma mudança funcional de cadastro aprovada/implementada |
 
 ## Resumo executivo
 
@@ -34,6 +34,8 @@ Em complemento solicitado pelo usuário, a seção Recursos Digitais usa duas co
 As melhorias mobile anteriores foram posteriormente registradas em `9457b1b`. Na tarefa seguinte foi adicionado o menu de tema e a logo original com base branca, registrados em `cdaea1c`; passaram 30 cenários. O usuário posteriormente solicitou substituir esse menu por interruptor de sol/lua e remover a base branca.
 
 Nesta tarefa, o controle foi simplificado para um switch acessível com clique/toque, arraste horizontal e teclado. Sem preferência manual válida segue o dispositivo; sem preferência detectável usa claro. A chave `vb-theme` e o isolamento do progresso foram preservados. A base branca foi removida por CSS, sem editar o PNG. Passaram 36 cenários de layout/padrão do sistema, além de mouse, toque, cancelamento de arraste, teclado, persistência e movimento reduzido, sem exceções ou POSTs.
+
+O interruptor e a remoção da base da logo foram posteriormente registrados em `ff9231d`. Na consulta atual, o usuário pediu uma abordagem para evitar mistura por nomes iguais e um título/descrição de issue em inglês. Proposta preparada: identificador interno único e estável por aluno, nome apenas para exibição, identificador de entrada único separado do PIN e isolamento por aluno também no navegador e na aba Answers. Migração deve preservar dados e encaminhar registros ambíguos à revisão manual. É proposta para avaliação, sem implementação nem publicação automática de issue; apenas este status foi atualizado.
 
 ## Arquitetura e tecnologias
 
@@ -94,6 +96,7 @@ Estados permitidos: **Concluído**, **Em desenvolvimento**, **Pendente**, **Agua
 | 2026-12-02 | Recursos Digitais em cards quadrados e duas colunas nas telas menores | Reduzir a extensão da lista no celular, preservando informações e links | Confirmada pelo usuário; limite de 600px segue o breakpoint móvel existente |
 | 2026-12-02 | Adicionar controle de tema com padrão do sistema e substituir marca textual pela logo fornecida | Pedido expresso do usuário; três opções explícitas e acessíveis, chave visual independente do progresso, arquivo original sem edição | Confirmada pelo usuário; menu, chave `vb-theme` e base branca como decisões de implementação |
 | 2026-12-02 | Substituir menu por interruptor de sol/lua com clique/arraste; retirar opção visual Sistema e base branca da logo | Correção expressa de UI/UX pelo usuário; preferência automática do dispositivo e claro como fallback, preservando preferência manual e progresso | Confirmada pelo usuário; substitui a apresentação da decisão anterior |
+| 2026-12-02 | Avaliar `studentId` único/imutável, identificação de entrada única e nome separado; isolar progresso/Answers/armazenamento por aluno | Tratar B08 e impedir mistura no mesmo navegador; nome completo ou teacher como chave não garantem unicidade/estabilidade | Proposta ainda não aprovada para implementação; issue em inglês preparada a pedido do usuário |
 
 ## Histórico de desenvolvimento
 
@@ -122,6 +125,8 @@ Datas dos commits abaixo conferidas no Git; descrições derivadas da leitura do
 | 2026-12-02 | Botão/menu de tema no cabeçalho, persistência independente e logo original em `assets/`; `index.html`, `styles.css`, `script.js`, AGENTS, README e este status atualizados. 30 cenários e testes de teclado/armazenamento aprovados | Sem commit da tarefa; base `9457b1b` |
 | 2026-12-02 | Registro do menu de tema e logo, observado no início da tarefa seguinte | `cdaea1c` — `feat: adiciona seletor de tema e logo no cabecalho` |
 | 2026-12-02 | Interruptor deslizante com sol/lua e gestos; detecção automática sem opção Sistema e fallback claro; base branca removida da logo. HTML/CSS/JS e documentação atualizados; 36 cenários e testes de gestos aprovados | Sem commit da tarefa; base `cdaea1c` |
+| 2026-12-02 | Registro do interruptor e ajuste de fundo, observado na consulta seguinte | `ff9231d` — `feat: adiciona interruptor de tema e remove fundo da logo` |
+| 2026-12-02 | Análise de identidade/nome, proposta de isolamento por aluno e preparação de issue em inglês; somente este status atualizado, sem alterações funcionais ou publicação de issue | Sem commit da consulta; base `ff9231d` |
 
 ## Bugs e problemas conhecidos
 
@@ -233,6 +238,13 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Logo original intacta; estilos da marca/imagem/contêiner transparentes, expondo o background do cabeçalho. Capturas móveis clara/escura inspecionadas. Sem edições no bitmap, dependências, chamadas ao Apps Script ou dados reais.
 - Zero exceções JavaScript e zero POSTs; servidor/navegador encerrados. Roteiro/relatório/capturas em `.tmp/` ignorado. Sintaxe, revisão documental e `git diff --check` na entrega; sem commit/push.
 
+### Proposta de identidade e issue — 2026-12-02
+
+- Código do cliente e trecho de identificação do Apps Script recebido reconferidos: servidor busca nome normalizado + nível + sessão; teacher não distingue o cadastro. Cliente salva por nível e mescla estado ao conectar, exigindo avaliação conjunta do isolamento local.
+- Referência consultada: [OWASP Authentication Cheat Sheet — User IDs](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#user-ids), que distingue a identidade única do usuário. Código/username de entrada e fluxo de migração são propostas específicas para este projeto, não requisitos já aprovados. ID não substitui autenticação/autorização.
+- Título/descrição em inglês preparados com reprodução usando dados fictícios, impacto, proposta para avaliação e critérios de aceitação, incluindo preservação de dados existentes e revisão de casos ambíguos. Nenhuma issue publicada por ferramentas.
+- Branch/remoto/fetch conferidos, árvore inicialmente limpa e `0 0` em `ff9231d`. Sem novos testes funcionais: consulta e documentação apenas; fontes da aplicação preservadas, revisão de diff/formatação realizada na entrega. Sem commit/push.
+
 ## Próximas tarefas
 
 
@@ -262,12 +274,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** simplificar o controle para interruptor com sol/lua, clique e arraste, retirando opção Sistema e base branca da logo.
-- **Estado da entrega:** HTML/CSS/JS e documentação atualizados; 36 cenários mais testes reais de gestos, teclado e persistência aprovados. PNG e lógica de progresso preservados. Sem commit/push da tarefa.
+- **Última tarefa:** orientar sobre identificação única e preparar título/descrição de issue em inglês sobre mistura de cadastros.
+- **Estado da entrega:** proposta e issue redigidas para o usuário avaliar/copiar; apenas este status atualizado. Nenhuma alteração de cadastro, migração ou publicação de issue realizada; sem commit/push.
 - **Concluído:** análise da estrutura e dos cinco commits, fetch/comparação remota, inventário das tecnologias/funcionalidades, regras permanentes e fluxo entre computadores; verificações estáticas e simulações descritas acima.
 - **Ainda precisa ser feito:** validar em celular físico/Safari e ampliar auditoria de acessibilidade; confirmar implantação/planilha e ambiente de teste para o fluxo online. PIN, abas e fórmula estão esclarecidos para a cópia recebida. B04 resolvido; B01–B03, B05–B06 e B08 permanecem propostas sem implementação.
 - **Bloqueios:** nenhum para explicar a lógica recebida; falta de identificação da implantação, planilha e ambiente de teste limita validação real. O servidor segue fora do repositório.
-- **Próxima ação recomendada:** usuário revisar clique/arraste e logo no próprio aparelho, registrando/enviando quando autorizar. Mensagem sugerida: `feat: adiciona interruptor de tema e remove fundo da logo`. Preservar `assets/` na cópia/publicação; problemas de autenticação/sincronização anteriores continuam fora deste escopo.
-- **Git no momento desta atualização:** HEAD `cdaea1c`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); seis arquivos modificados (HTML/CSS/JS, AGENTS, README e este status), sem commit/push; PNG sem alterações. `.tmp/` ignorado; revalidar no início da próxima sessão.
-- **Continuidade em outro computador:** menu/logo anteriores disponíveis no remoto em `cdaea1c`; simplificação atual permanece local até commit/push autorizados e concluídos. Manter HTML/CSS/JavaScript e `assets/`; a preferência `vb-theme` pertence ao navegador/origem e não acompanha o Git.
+- **Próxima ação recomendada:** usuário abrir a issue com o texto preparado e obter orientação do responsável antes de implementar identidade/migração. Mensagem sugerida para este registro documental: `docs: registra proposta de identificacao unica de alunos`.
+- **Git no momento desta atualização:** HEAD `ff9231d`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); somente este status modificado, sem commit/push. Revalidar no início da próxima sessão.
+- **Continuidade em outro computador:** interruptor/logo atuais disponíveis no remoto em `ff9231d`; registro desta proposta permanece local até commit/push autorizados e concluídos. Manter HTML/CSS/JavaScript e `assets/`.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
