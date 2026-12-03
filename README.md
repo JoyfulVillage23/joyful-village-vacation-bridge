@@ -21,11 +21,17 @@ Leia integralmente [AGENTS.md](AGENTS.md) e [PROJECT_STATUS.md](PROJECT_STATUS.m
 | `README.md` | Configuração e execução local |
 | `.gitignore` | Exclusões de arquivos locais e sensíveis |
 
-O cliente usa JavaScript sem framework, `localStorage`, `fetch`, Clipboard e SVG inline. As fontes Fredoka e Nunito vêm do Google Fonts; músicas, vídeos e playlists abrem no YouTube. A sincronização e a pontuação dependem de um Google Apps Script cujo código não está versionado aqui.
+O cliente usa JavaScript sem framework, `localStorage`, `fetch`, Clipboard e SVG inline. A fonte DM Sans vem do Google Fonts; músicas, vídeos e playlists abrem no YouTube. A sincronização e a pontuação dependem de um Google Apps Script cujo código não está versionado aqui.
 
-Não há `package.json`, instalação de dependências ou etapa de build. Não há leitura de variáveis de ambiente. A hospedagem oficial, a URL pública e o processo de deploy estão **pendentes de confirmação**; não presumir GitHub Pages ou outro provedor pelo nome do repositório.
+Não há `package.json`, instalação de dependências ou etapa de build. Não há leitura de variáveis de ambiente. O [GitHub Pages do repositório](https://joyfulvillage23.github.io/joyful-village-vacation-bridge/) foi consultado em 02/12/2026 e correspondeu à versão antiga da `main`; configuração, responsáveis pelo deploy e ambiente de teste continuam pendentes de confirmação.
 
 O HTML carrega `styles.css` por um link relativo e `script.js` ao final da página, após os elementos da interface. Mantenha os três arquivos na mesma pasta e preserve `assets/` ao copiar o projeto ou preparar uma publicação autorizada.
+
+## Identidade visual
+
+A apresentação segue o [Brand Kit do Ecossistema Joyful Village](https://docs.google.com/document/d/1qfOejghAovgmW0VAnWj9AlHZBt6zUWSTf6NGMNVcDoI/edit), consultado em 02/12/2026: DM Sans 400/500/600/700, fundo creme, ações roxas, amarelo nos acentos, cards de 28px e botões de 14px de raio. Cores, raios e sombras estão centralizados em `styles.css`; a disposição dos componentes atende ao conteúdo do Vacation Bridge. O guia e sua captura ilustrativa são referências, não um template obrigatório ou manual institucional definitivo.
+
+O tema escuro segue a seção Dark Mode do guia: fundo `#17121F`, cards `#231A30`, superfícies elevadas e cabeçalho `#30233D`, ação `#C39BE8`, hover `#D2B1EF` e foco amarelo `#FCBB0B`. A faixa da marca acompanha o tema. A pedido expresso do usuário, a logo fica diretamente sobre o cabeçalho, sem base clara, filtros ou edição do PNG. Categorias mantêm a relação com a legenda; os estados concluídos têm ajustes de contraste para os números.
 
 ## Clonar e configurar
 
@@ -69,11 +75,11 @@ O comando Python é uma instrução de execução; sua execução nesta tarefa n
 - Cadastro/conexão por primeiro nome, teacher, sessão e PIN de quatro dígitos; sincronização automática após conexão e exibição dos totais retornados pelo Apps Script.
 - Apagamento do progresso local mediante segundo clique de confirmação. Não equivale a apagar dados no servidor.
 - Layout ajustado à largura do aparelho, com textos e campos maiores, botões com altura mínima de 48px e meses empilhados em telas menores. Diálogos aproveitam a largura do celular e mantêm o cabeçalho/fechar visíveis durante a rolagem. Os textos e as regras existentes foram preservados.
-- Recursos Digitais em duas colunas com cards quadrados até 600px, preservando títulos, tipos e links; em telas maiores, mantém-se a grade adaptativa.
-- Logo original transparente no cabeçalho, sem base branca; o fundo visível é o próprio cabeçalho nos dois temas.
+- Recursos Digitais em duas colunas com cards quadrados até 600px e três colunas acima disso, preservando títulos, tipos e links.
+- Logo original transparente sobre o cabeçalho creme no claro e escuro no dark, sem base própria atrás da imagem.
 - Interruptor de sol/lua, sem menu, alterna entre claro/escuro por clique, toque ou arraste horizontal. Sem escolha manual salva, acompanha o dispositivo; sem preferência detectável, usa claro. Enter/Espaço alternam e as setas esquerda/direita escolhem claro/escuro; a animação respeita movimento reduzido.
 - A escolha manual fica em `vb-theme`, é independente do progresso e se sincroniza entre abas da mesma origem. Se o armazenamento estiver indisponível, a troca funciona na página atual. Não há opção visual “Sistema”; o comportamento automático é usado quando não existe preferência manual válida.
-- Temas claro/escuro e layouts verificados em Chrome com larguras de 320 a 1280px. Validação em aparelhos físicos, Safari e auditoria completa de acessibilidade permanecem pendentes.
+- Temas claro/escuro e layouts verificados em Chrome com larguras de 320 a 1920px. Validação em aparelhos físicos, Safari e auditoria completa de acessibilidade permanecem pendentes.
 
 Consulte o status para a classificação de verificação de cada funcionalidade e os riscos conhecidos. A existência desses fluxos no código não comprova funcionamento integral da integração online.
 
@@ -95,13 +101,13 @@ Antes de encerrar uma tarefa, registrar resultados e limites no `PROJECT_STATUS.
 
 O fluxo completo entre computadores está no `AGENTS.md`. Atualize a documentação e revise todos os arquivos antes de preparar commits. Alterações ficam disponíveis em outro computador somente após commit e push autorizados e concluídos; progresso de alunos no navegador não é transportado pelo Git.
 
-Para registrar o controle de tema, a logo e a documentação correspondente, os comandos sugeridos, **somente após autorização**, são:
+Para registrar a repaginação e a documentação correspondente, os comandos sugeridos, **somente após autorização**, são:
 
 ```sh
-git add index.html styles.css script.js AGENTS.md PROJECT_STATUS.md README.md
+git add index.html styles.css AGENTS.md PROJECT_STATUS.md README.md
 git diff --cached --check
 git diff --cached
-git commit -m "feat: adiciona interruptor de tema e remove fundo da logo"
+git commit -m "style: alinha interface e temas ao brand kit da Joyful Village"
 git push origin desenvolvimento-henrique
 ```
 

@@ -7,14 +7,14 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="hero">
-  <div class="wrap">
-    <div class="hero-top">
+  <div class="masthead">
+    <div class="wrap hero-top">
       <p class="brand"><img src="assets/joyful-village-logo.png" alt="Joyful Village" width="644" height="387"></p>
       <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="Modo escuro" title="Ativar modo escuro">
         <span class="theme-thumb" aria-hidden="true"></span>
@@ -22,8 +22,12 @@
         <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/></svg>
       </button>
     </div>
-    <h1>Vacation Bridge</h1>
-    <p class="sub" id="sub"></p>
+  </div>
+  <div class="wrap hero-content">
+    <div class="hero-heading">
+      <h1>Vacation Bridge</h1>
+      <p class="sub" id="sub"></p>
+    </div>
     <nav class="tabs" id="tabs" aria-label="Níveis" hidden></nav>
   </div>
 </header>
@@ -35,18 +39,18 @@
     <div class="levels" id="levels"></div>
   </section>
 
-  <div id="app" hidden style="display:flex;flex-direction:column;gap:2rem">
+  <div id="app" hidden>
     <section class="top">
-      <div class="card">
+      <div class="card registration">
         <div class="fields">
           <label class="f">First name<input type="text" id="fName" autocomplete="off" maxlength="40"></label>
           <label class="f">Teacher<input type="text" id="fTeacher" autocomplete="off"></label>
         </div>
         <div id="online" hidden>
-          <div class="fields" style="margin-top:12px">
+          <div class="fields online-fields">
             <label class="f">Session<select id="fSess"><option value="">Escolha…</option><option value="MWM">MWM · Mon/Wed Morning</option><option value="MWA">MWA · Mon/Wed Afternoon</option><option value="TTHM">TTHM · Tue/Thu Morning</option><option value="TTHA">TTHA · Tue/Thu Afternoon</option></select></label>
             <label class="f">PIN (4 números)<input type="text" id="fPin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
-            <div style="display:flex;grid-column:1/-1"><button type="button" class="btn" id="goBtn">Salvar online</button></div>
+            <div class="online-action"><button type="button" class="btn" id="goBtn">Salvar online</button></div>
           </div>
           <p class="note" id="onMsg"></p>
         </div>
@@ -56,11 +60,11 @@
         <div class="num"><span id="sNum">0</span> <small>de <span id="sTot">40</span> dias</small></div>
         <div class="bar" role="progressbar" aria-label="Dias concluídos" aria-valuemin="0" aria-valuemax="40" id="sBar"><i id="sFill" style="width:0"></i></div>
         <div class="pts"><span>Pontos</span> <b id="pts">—</b></div>
-        <p class="note" id="ptsNote" style="margin:0"></p>
+        <p class="note" id="ptsNote"></p>
       </div>
     </section>
 
-    <details class="card" open>
+    <details class="card instructions" open>
       <summary>Vacation Bridge Instructions</summary>
       <ol class="steps">
         <li>Veja o ícone do dia no calendário;</li>
@@ -72,9 +76,9 @@
       </ol>
     </details>
 
-    <section>
+    <section class="calendar-section">
       <h2>Calendar</h2>
-      <div class="legend" id="legend" style="margin-top:.7rem"></div>
+      <div class="legend" id="legend"></div>
       <div class="months">
         <div class="month"><h3>December 2026</h3><div class="grid" id="gDec"></div><p class="note">25 Christmas · 31 New Year’s Eve</p></div>
         <div class="month"><h3>January 2027</h3><div class="grid" id="gJan"></div></div>
@@ -83,7 +87,7 @@
 
     <section class="materials">
       <div class="card">
-        <h3 style="font-size:1.15rem">Lista de materiais</h3>
+        <h3>Lista de materiais</h3>
         <ul>
           <li>Calendário da Vacation Bridge;</li>
           <li>Um caderno para anotar;</li>
@@ -110,14 +114,14 @@
       <div class="res" id="res"></div>
     </section>
 
-    <section class="card">
-      <h2 style="font-size:1.25rem">Resumo para o Village</h2>
-      <p class="lead" style="margin-bottom:.6rem">Os dias concluídos aparecem aqui. Copie e envie para a teacher, ou mostre esta tela na aula.</p>
+    <section class="card village-summary">
+      <h2>Resumo para o Village</h2>
+      <p class="lead">Os dias concluídos aparecem aqui. Copie e envie para a teacher, ou mostre esta tela na aula.</p>
       <textarea id="sumtxt" readonly aria-label="Resumo dos dias concluídos"></textarea>
       <div class="row">
         <button class="btn" id="copyBtn" type="button">Copiar resumo</button>
         <span class="flash" id="flash" role="status"></span>
-        <button class="btn warn" id="resetBtn" type="button" style="margin-left:auto">Apagar progresso</button>
+        <button class="btn warn" id="resetBtn" type="button">Apagar progresso</button>
       </div>
     </section>
   </div>
