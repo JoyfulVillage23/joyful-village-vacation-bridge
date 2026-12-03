@@ -101,14 +101,55 @@ Antes de encerrar uma tarefa, registrar resultados e limites no `PROJECT_STATUS.
 
 O fluxo completo entre computadores está no `AGENTS.md`. Atualize a documentação e revise todos os arquivos antes de preparar commits. Alterações ficam disponíveis em outro computador somente após commit e push autorizados e concluídos; progresso de alunos no navegador não é transportado pelo Git.
 
-Para registrar a repaginação e a documentação correspondente, os comandos sugeridos, **somente após autorização**, são:
+Na primeira vez em outro computador, use os comandos da seção “Clonar e configurar”, com Git instalado e uma conta que tenha acesso ao repositório. Abra a pasta clonada no editor/Codex. O caminho local pode ser diferente entre as máquinas.
+
+Em um clone existente, confira primeiro:
 
 ```sh
-git add index.html styles.css AGENTS.md PROJECT_STATUS.md README.md
-git diff --cached --check
-git diff --cached
-git commit -m "style: alinha interface e temas ao brand kit da Joyful Village"
-git push origin desenvolvimento-henrique
+git status --short --branch
+git branch --show-current
 ```
 
-Antes do envio, refaça as verificações de branch, estado e sincronização. Não execute push se surgir divergência não resolvida. Não há instrução de deploy enquanto hospedagem e processo oficial não forem confirmados.
+Se houver arquivos modificados/não rastreados, preserve-os e avalie antes de trocar de branch ou integrar atualizações. Com a árvore limpa, selecione a branch autorizada e consulte o remoto:
+
+```sh
+git switch desenvolvimento-henrique
+git remote -v
+git fetch origin
+git rev-list --left-right --count HEAD...origin/desenvolvimento-henrique
+```
+
+Confirme `origin` como repositório oficial. O primeiro número indica commits exclusivos locais; o segundo, exclusivos remotos. Com `0 0`, o clone já está atualizado. Com `0 N` (somente avanço remoto), apresente o diagnóstico e atualize a branch de desenvolvimento por fast-forward:
+
+```sh
+git merge --ff-only origin/desenvolvimento-henrique
+git status --short --branch
+git log -1 --oneline
+```
+
+Esse comando atualiza somente a branch de desenvolvimento selecionada. Se houver commits locais exclusivos ou divergência, pare a integração e defina o procedimento com o usuário; não use reset, descarte ou force push. Evite editar a mesma branch nas duas máquinas sem terminar a sincronização.
+
+Antes de sair de uma máquina, salve os arquivos, atualize `PROJECT_STATUS.md`, revise o diff e faça commit/push somente após autorização expressa. O destino do push é exclusivamente `origin desenvolvimento-henrique`; confirme o resultado e o alinhamento remoto antes de retomar na outra máquina. Nada disso autoriza merge na `main` ou deploy.
+
+`AGENTS.md` leva as regras do projeto; `PROJECT_STATUS.md` leva decisões, resultados e ponto de retomada; o README leva execução e sincronização. A descoberta de instruções pelo Codex é descrita na [documentação oficial de AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md). Sessões devem recuperar o contexto desses arquivos. Acesso às contas, ferramentas e permissões deve ser conferido no novo ambiente.
+
+Prompt para iniciar o Codex na outra máquina:
+
+```text
+Estou retomando o Joyful Village Vacation Bridge neste computador.
+Leia integralmente AGENTS.md, PROJECT_STATUS.md e README.md.
+Confira o remoto oficial, a branch desenvolvimento-henrique, o estado local
+e a sincronização após git fetch origin. Preserve qualquer trabalho local.
+Apresente o diagnóstico antes de integrar atualizações.
+Pode atualizar esta branch por fast-forward se a árvore estiver limpa e
+não houver commits locais exclusivos. Em divergência ou conflito, pare
+e explique a situação sem descartar arquivos.
+Siga as regras, a identidade visual e o ponto de retomada documentados.
+Não implemente pendências sem eu solicitar. Preserve funcionalidades.
+Teste localmente as alterações, atualize PROJECT_STATUS.md e sugira
+uma mensagem de commit ao concluir cada tarefa.
+Não faça commit, push, merge na main ou deploy sem minha autorização expressa.
+Informe o commit atual e o estado do projeto; depois aguarde a próxima tarefa.
+```
+
+As pastas `.local/` e `.tmp/` são ignoradas: prints, ZIPs e roteiros locais de teste precisam de transferência separada se forem necessários. Anexos desta conversa e o `codigo.gs` externo não são incluídos pelo clone. O `localStorage` do aluno também não acompanha o código; não transferir dados pessoais pelo Git. A recuperação online depende da integração externa e requer validação própria.

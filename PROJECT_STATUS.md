@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-02 23:17:36 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-02 23:48:54 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD no início da tarefa atual | `9a8010c` — esclarecimento sobre identidade registrado no remoto |
-| Fase atual | Novas capturas da interface atual em desktop/mobile, claro/escuro; aplicação preservada |
+| HEAD no início da tarefa atual | `2a6637a` — registro das novas capturas disponível no remoto |
+| Fase atual | Orientação e documentação para alternar computadores e retomar o Codex com o contexto do repositório |
 
 ## Resumo executivo
 
@@ -85,7 +85,7 @@ Estados permitidos: **Concluído**, **Em desenvolvimento**, **Pendente**, **Agua
 | Interruptor de tema e logo no cabeçalho | Concluído | 36 cenários de quatro larguras, três preferências iniciais do sistema e três níveis; clique, arraste de mouse/toque, cancelamento, teclado, movimento reduzido, persistência e abas verificados; fundo da logo transparente e arquivo original preservado |
 | Acessibilidade ampliada e compatibilidade entre navegadores | Necessita revisão | Escape fecha o diálogo e zoom não é bloqueado; auditoria de foco/contraste/leitor de tela, aparelhos físicos e Safari ainda pendentes |
 | Separação HTML/CSS/JavaScript | Concluído | Extração fiel, sintaxe, HTTP 200 e comparação de DOM/estilos/estado em 12 cenários Chrome; integração real não acessada |
-| Governança e documentação inicial | Concluído | Documentação anterior registrada no remoto até `b49d842`; padrões e status da repaginação atual ainda locais |
+| Governança e documentação inicial | Concluído | Repaginação/padrões e registros anteriores disponíveis no remoto em `2a6637a`; instruções detalhadas de alternância adicionadas localmente no README nesta tarefa |
 | Capturas comparativas para aprovação | Concluído | 28 PNGs, galeria local e ZIP; desktop 1440 × 1000 e mobile emulado 390 × 844; antes publicado e depois local; pasta ignorada pelo Git |
 | Repaginação conforme brand kit | Concluído | HTML/CSS e documentação atualizados; textos comparados com a base, JavaScript e logo intactos; 66 cenários de fluxo/layout e oito focados finais, além de teclado/arraste/movimento reduzido. Sem validação em aparelhos físicos ou integração real |
 | Paleta dark e cabeçalho sem base clara da logo | Concluído | 32 cenários de cabeçalho e oito focados de contraste/modal; tokens dark conferidos com o guia, foco/hover/preferência testados e comparação visual do claro sem diferenças no conteúdo |
@@ -148,6 +148,8 @@ Datas dos commits abaixo conferidas no Git; descrições derivadas da leitura do
 | 2026-12-02 | Reconfirmação de que corrigir identidade exige ajustes no Apps Script, cliente e isolamento local; somente este status atualizado | Inspeção do cliente e anexo do servidor; sem implementação, base `79661e2` |
 | 2026-12-02 | Registro da consulta sobre identidade observado ao iniciar as novas capturas | `9a8010c` — `docs: esclarece dependencia do Apps Script na identificacao de alunos` |
 | 2026-12-02 | 24 novas capturas da interface atual, galeria e ZIP locais; seis telas em desktop/mobile e claro/escuro, com cabeçalho dark e logo sem base clara. Aplicação preservada | Somente status alterado no versionamento; sem commit/push, base `9a8010c` |
+| 2026-12-02 | Registro das novas capturas observado ao iniciar a orientação entre computadores | `2a6637a` — `docs: registra novas capturas da interface atual` |
+| 2026-12-02 | README ampliado com sincronização segura entre máquinas e prompt de retomada do Codex; status atualizado, sem mudanças funcionais | Branch/fetch conferidos, `0 0` em `2a6637a`; sem commit/push da tarefa |
 
 ## Bugs e problemas conhecidos
 
@@ -312,6 +314,13 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Galeria aberta por arquivo local: 24 imagens carregadas, seleção mobile/desktop funcionando e links válidos; galeria e amostra do dark inspecionadas visualmente. ZIP com 26 arquivos conferidos por hash contra os originais. Pasta/ZIP ignorados pelo Git. Navegador e servidor próprios encerrados.
 - Apenas documentação alterada no versionamento; revisão de diff/formatação e ausência de mudanças funcionais conferidas na entrega. Capturas são emulações, não validação de aparelhos físicos/Safari ou integração online. Sem commit, push, merge ou deploy.
 
+### Alternância entre computadores e retomada no Codex — 2026-12-02
+
+- Branch autorizada, árvore inicialmente limpa, remoto oficial e fetch concluído; `HEAD`/remoto em `2a6637a`, comparação `0 0`. Código e documentação anteriores já disponíveis no remoto; prints e ZIPs continuam locais/ignorados.
+- README ampliado com clonagem inicial por referência à seção existente, consulta de estado/remoto, fast-forward somente com árvore limpa e sem commits locais exclusivos, parada em divergência e rotina de commit/push autorizado antes de trocar de máquina. Nenhum desses comandos de integração/escrita no Git foi executado nesta tarefa.
+- Prompt de retomada preparado: ler AGENTS/status/README, diagnosticar branch e sincronização, preservar arquivos, seguir regras/identidade visual, testar mudanças e manter documentação. Pendências não viram tarefas automaticamente. Documento oficial de AGENTS.md consultado; contextos de ferramentas/contas devem ser conferidos no novo ambiente.
+- Apenas README e este status alterados. Revisão de comandos, links locais, UTF-8, diff e `git diff --check` na entrega; sem testes funcionais novos, clone em outra máquina, commit/push, merge ou deploy. Anexos, `codigo.gs`, `.local/`, `.tmp/` e progresso de alunos não acompanham o clone.
+
 ## Próximas tarefas
 
 
@@ -341,12 +350,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** gerar novas capturas da interface atual.
-- **Estado da entrega:** 24 PNGs, galeria e instruções em `.local/capturas-interface-atual-2026-12-02/`; ZIP em `.local/capturas-interface-atual-2026-12-02.zip`. Cabeçalho dark e logo sem base clara incluídos; aplicação preservada. Apenas este status atualizado, sem commit/push, merge ou deploy.
+- **Última tarefa:** orientar a alternância entre computadores e preparar prompt de continuidade para o Codex.
+- **Estado da entrega:** README ampliado e status atualizado; aplicação preservada. Código/documentação anteriores disponíveis no remoto em `2a6637a`; alterações documentais desta tarefa ainda locais. Sem commit/push, merge ou deploy. As 24 capturas e ZIP permanecem em `.local/capturas-interface-atual-2026-12-02/` e ao lado dessa pasta.
 - **Concluído:** governança, análises e testes anteriores; leitura do brand kit e repaginação visual com validação local, conforme os resultados e limites registrados acima.
 - **Ainda precisa ser feito:** validar em celular físico/Safari e ampliar auditoria de acessibilidade; confirmar implantação/planilha e ambiente de teste para o fluxo online. PIN, abas e fórmula estão esclarecidos para a cópia recebida. B04 resolvido; B01–B03, B05–B06 e B08 permanecem propostas sem implementação.
 - **Bloqueios:** nenhum para o redesign. Falta de identificação da implantação do Apps Script, planilha e ambiente de teste limita validação online; o servidor segue fora do repositório.
-- **Próxima ação recomendada:** usuário revisar/enviar as novas capturas. Identidade/migração continuam propostas sem implementação. Commit sugerido para este registro: `docs: registra novas capturas da interface atual`.
-- **Git no momento desta atualização:** HEAD `9a8010c`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); somente este status modificado, sem commit/push. Revalidar no início da próxima sessão.
-- **Continuidade em outro computador:** código/documentação anteriores disponíveis no remoto em `9a8010c`; registro desta entrega permanece local até commit/push autorizados. Prints/ZIP são privados locais e exigem transferência separada caso desejada; não serão enviados pelo Git. Manter HTML/CSS/JavaScript e `assets/`.
+- **Próxima ação recomendada:** usuário clonar/atualizar a branch na outra máquina e usar o prompt de retomada do README. Identidade/migração continuam propostas sem implementação. Commit sugerido para as instruções desta tarefa: `docs: detalha sincronizacao entre computadores e retomada no Codex`.
+- **Git no momento desta atualização:** HEAD `2a6637a`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); README e este status modificados, sem commit/push. Revalidar no início da próxima sessão.
+- **Continuidade em outro computador:** código/documentação anteriores disponíveis no remoto em `2a6637a`; instruções ampliadas desta tarefa permanecem locais até commit/push autorizados. O prompt pode ser copiado da resposta/README. Prints/ZIP exigem transferência separada; não serão enviados pelo Git. Manter HTML/CSS/JavaScript e `assets/`.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
