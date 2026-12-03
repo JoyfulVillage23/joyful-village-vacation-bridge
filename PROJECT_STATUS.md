@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-02 22:57:01 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-02 23:05:35 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD no início da tarefa atual | `b49d842` — registro das capturas comparativas disponível no remoto |
-| Fase atual | Paleta dark atualizada e cabeçalho escuro com logo sem base; repaginação anterior preservada |
+| HEAD no início da tarefa atual | `79661e2` — repaginação e temas disponíveis no remoto |
+| Fase atual | Esclarecimento sobre mudanças necessárias no Apps Script para resolver colisão de nomes; sem implementação |
 
 ## Resumo executivo
 
@@ -144,6 +144,8 @@ Datas dos commits abaixo conferidas no Git; descrições derivadas da leitura do
 | 2026-12-02 | Registro documental das capturas, observado no Git no início da repaginação | `b49d842` — `docs: registra capturas comparativas para aprovacao` |
 | 2026-12-02 | Repaginação com DM Sans, tokens do brand kit, componentes e layout responsivo; HTML/CSS, AGENTS, README e status atualizados. JavaScript e PNG intactos; 66 cenários gerais e oito focados finais aprovados | Sem commit/push da tarefa; base `b49d842` |
 | 2026-12-02 | Nova paleta dark aplicada ao CSS, cabeçalho escuro, foco/hover ajustados e logo sem base clara conforme correção do usuário; documentação atualizada e trabalho anterior preservado | 32 cenários de cabeçalho e oito focados aprovados; sem commit/push, base `b49d842` |
+| 2026-12-02 | Repaginação e temas registrados, observado no início da consulta sobre identificação | `79661e2` — `style: alinha interface e temas ao brand kit da Joyful Village` |
+| 2026-12-02 | Reconfirmação de que corrigir identidade exige ajustes no Apps Script, cliente e isolamento local; somente este status atualizado | Inspeção do cliente e anexo do servidor; sem implementação, base `79661e2` |
 
 ## Bugs e problemas conhecidos
 
@@ -294,6 +296,12 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Oito cenários focados de contraste textual e modal nos dois temas (incluindo paisagem), Enter/setas, arraste real de mouse, persistência e movimento reduzido aprovados. Não representa auditoria completa de acessibilidade nem avaliação de cada cor do bitmap da logo. Zero exceções JavaScript e zero POSTs; Apps Script bloqueado e perfil limpo.
 - Quatro prints finais em `.local/dark-kit-2026-12-02/`: 390/1440, claro/escuro; capturas escuras inspecionadas e confirmadas sem a base clara. Artefatos ignorados pelo Git, servidores e navegadores próprios encerrados. HTML, JavaScript e PNG preservados nesta continuação; sintaxe/diff/documentação conferidos na entrega. Sem commit, push, merge ou deploy.
 
+### Dependência do Apps Script para corrigir nomes — 2026-12-02
+
+- Reinspecionados o cliente e o `codigo.gs` recebido por anexo: servidor encontra cadastro por nível + sessão + nome normalizado; PIN é validado depois de encontrar a linha. A aba Answers usa a mesma composição como chave. Portanto, PIN diferente não cria identidade independente para homônimos.
+- Solução por identificador único exige mudar busca/gravação/Answers no Apps Script e o contrato do cliente, além de isolar armazenamento local por aluno. Trocar apenas rótulo/campo do site não resolve a identificação no servidor. Nome completo pode reduzir coincidências, mas não garante unicidade. Registros existentes exigem migração planejada para preservar progresso.
+- Consulta apenas; nenhuma mudança funcional, na planilha ou na implantação. Sem testes novos de execução; evidência por inspeção, mantendo o limite de que o anexo não comprova a versão efetivamente publicada. Branch/remoto/fetch conferidos, árvore inicialmente limpa e `0 0` em `79661e2`; revisão de diff/formatação na entrega. Somente este status modificado; sem commit/push.
+
 ## Próximas tarefas
 
 
@@ -323,12 +331,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** adequar o tema escuro à nova paleta do guia e corrigir cabeçalho/logo conforme revisão do usuário.
-- **Estado da entrega:** CSS e documentação atualizados sobre a repaginação local anterior. Cabeçalho escuro e logo sem base clara; HTML/JavaScript/PNG preservados nesta continuação. Quatro prints atuais em `.local/dark-kit-2026-12-02/`; capturas anteriores mantidas como histórico. Sem commit/push, merge ou deploy.
+- **Última tarefa:** esclarecer se corrigir a mistura por nomes exige alterar o Apps Script.
+- **Estado da entrega:** confirmado pelo código recebido que a correção definitiva da identidade envolve Apps Script e cliente/armazenamento local; nenhuma implementação autorizada por esta consulta. Repaginação anterior registrada em `79661e2`. Apenas este status atualizado, sem commit/push, merge ou deploy.
 - **Concluído:** governança, análises e testes anteriores; leitura do brand kit e repaginação visual com validação local, conforme os resultados e limites registrados acima.
 - **Ainda precisa ser feito:** validar em celular físico/Safari e ampliar auditoria de acessibilidade; confirmar implantação/planilha e ambiente de teste para o fluxo online. PIN, abas e fórmula estão esclarecidos para a cópia recebida. B04 resolvido; B01–B03, B05–B06 e B08 permanecem propostas sem implementação.
 - **Bloqueios:** nenhum para o redesign. Falta de identificação da implantação do Apps Script, planilha e ambiente de teste limita validação online; o servidor segue fora do repositório.
-- **Próxima ação recomendada:** usuário revisar o cabeçalho escuro sem a base da logo. Orientação sobre criar issue foi cancelada; identidade/migração continuam propostas sem implementação. Commit sugerido para a repaginação acumulada: `style: alinha interface e temas ao brand kit da Joyful Village`.
-- **Git no momento desta atualização:** HEAD `b49d842`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); `index.html`, `styles.css`, `AGENTS.md`, `README.md` e este status modificados, sem commit/push. Revalidar no início da próxima sessão.
-- **Continuidade em outro computador:** código/documentação anteriores disponíveis no remoto em `b49d842`; redesign atual permanece neste computador até commit/push autorizados. Prints são privados locais e exigem transferência separada caso desejada; não serão enviados pelo Git. Manter HTML/CSS/JavaScript e `assets/`.
+- **Próxima ação recomendada:** definir identificação e migração com o responsável pelo servidor antes de implementar. Orientação sobre criar issue foi cancelada; identidade/migração continuam propostas sem implementação. Commit sugerido para esta consulta: `docs: esclarece dependencia do Apps Script na identificacao de alunos`.
+- **Git no momento desta atualização:** HEAD `79661e2`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); somente este status modificado, sem commit/push. Revalidar no início da próxima sessão.
+- **Continuidade em outro computador:** repaginação/documentação anteriores disponíveis no remoto em `79661e2`; registro desta consulta permanece local até commit/push autorizados. Prints são privados locais e exigem transferência separada caso desejada; não serão enviados pelo Git. Manter HTML/CSS/JavaScript e `assets/`.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
