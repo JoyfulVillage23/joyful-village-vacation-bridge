@@ -183,7 +183,7 @@ function push(){
   if(!API||!o)return;
   if(busy){again=true;return}
   busy=true;
-  post({action:"save",level:level,name:o.name,pin:o.pin,session:o.session,teacher:S.teacher,state:{days:S.days},answers:answersList()})
+  post({action:"save",level:level,name:o.name,pin:o.pin,session:o.session,teacher:o.teacher,state:{days:S.days},answers:answersList()})
    .then(function(j){S.dirty=false;applySummary(j.summary);rawSave();setMsg("Salvo online ✓ ("+o.name+")")})
    .catch(function(e){S.dirty=true;rawSave();setMsg("Não deu para salvar online agora. Seu progresso continua salvo neste aparelho. ("+e.message+")",true)})
    .then(function(){busy=false;if(again){again=false;push()}});
@@ -196,13 +196,13 @@ function mergeDays(base,top){
 }
 function enter(){
   var name=$("#fName").value.trim(),pin=$("#fPin").value.trim(),sess=$("#fSess").value,teacher=$("#fTeacher").value.trim();
-  if(!name){setMsg("Digite o primeiro nome.",true);return}
+  if(!name){setMsg("Digite o primeiro nome e a inicial do sobrenome.",true);return}
   if(!teacher){setMsg("Digite o nome da teacher.",true);return}
   if(!sess){setMsg("Escolha a sessão.",true);return}
   if(!/^\d{4}$/.test(pin)){setMsg("O PIN precisa ter 4 números.",true);return}
   setMsg("Conectando…");
   post({action:"enter",level:level,name:name,pin:pin,session:sess,teacher:teacher}).then(function(j){
-    S.name=name;S.teacher=teacher;S.session=sess;S.online={name:name,pin:pin,session:sess};
+    S.name=name;S.teacher=teacher;S.session=sess;S.online={name:name,pin:pin,session:sess,teacher:teacher};
     S.days=mergeDays(S.days,j.state&&j.state.days);
     applySummary(j.summary);rawSave();refresh();
     setMsg((j.created?"Cadastro criado! ":"Bem-vindo de volta! ")+"Salvo online ✓");
@@ -211,7 +211,7 @@ function enter(){
 }
 function resume(){
   var o=S.online,lv=level;
-  post({action:"enter",level:lv,name:o.name,pin:o.pin,session:o.session,teacher:S.teacher}).then(function(j){
+  post({action:"enter",level:lv,name:o.name,pin:o.pin,session:o.session,teacher:o.teacher}).then(function(j){
     if(lv!==level||!S.online)return;
     var sv=j.state&&j.state.days;
     S.days=S.dirty?mergeDays(sv,S.days):mergeDays(S.days,sv);
@@ -406,10 +406,10 @@ function route(){
   $("#sub").textContent=LEVELS[level].name+" · "+LEVELS[level].age+" · December 23 – January 31";
   renderTabs();renderLegend();renderRes();
   $("#fName").value=S.name;$("#fTeacher").value=S.teacher;
-  if(S.online&&!S.online.session)S.online=null;
+  if(S.online&&(!S.online.session||!S.online.teacher))S.online=null;
   $("#online").hidden=!API;$("#fPin").value=S.online?S.online.pin:"";$("#fSess").value=S.online?S.online.session:(S.session||"");
   refresh();renderPts();
-  if(API&&S.online){setMsg("Conectado como "+S.online.name+".");resume()}else if(API){setMsg("Use só o primeiro nome. O PIN protege o progresso: anote e use o mesmo sempre.")}
+  if(API&&S.online){setMsg("Conectado como "+S.online.name+".");resume()}else if(API){setMsg("Use o primeiro nome + inicial do sobrenome (ex.: Ana L). O PIN protege o progresso: anote e use o mesmo sempre.")}
   if($("#dlg").open)$("#dlg").close();
 }
 $("#fName").addEventListener("input",function(){S.name=this.value;save();$("#sumtxt").value=summary()});

@@ -72,7 +72,7 @@ O comando Python é uma instrução de execução; sua execução nesta tarefa n
 - Respostas escritas e emoções em atividades aplicáveis, notas e assinatura digitada do responsável.
 - Contagem de dias com alguma atividade selecionada, barra de progresso e resumo copiável. O rótulo “Day Streak!” representa essa contagem; o bônus de sequência exibido em pontos vem do servidor.
 - Salvamento no navegador separado por nível, sob chaves `vb2026-<nível>`. Não há separação local por aluno.
-- Cadastro/conexão por primeiro nome, teacher, sessão e PIN de quatro dígitos; sincronização automática após conexão e exibição dos totais retornados pelo Apps Script.
+- Cadastro/conexão por primeiro nome + inicial do sobrenome, teacher, sessão e PIN de quatro dígitos; sincronização automática após conexão e exibição dos totais retornados pelo Apps Script.
 - Apagamento do progresso local mediante segundo clique de confirmação. Não equivale a apagar dados no servidor.
 - Layout ajustado à largura do aparelho, com textos e campos maiores, botões com altura mínima de 48px e meses empilhados em telas menores. Diálogos aproveitam a largura do celular e mantêm o cabeçalho/fechar visíveis durante a rolagem. Os textos e as regras existentes foram preservados.
 - Recursos Digitais em duas colunas com cards quadrados até 600px e três colunas acima disso, preservando títulos, tipos e links.
@@ -82,6 +82,16 @@ O comando Python é uma instrução de execução; sua execução nesta tarefa n
 - Temas claro/escuro e layouts verificados em Chrome com larguras de 320 a 1920px. Validação em aparelhos físicos, Safari e auditoria completa de acessibilidade permanecem pendentes.
 
 Consulte o status para a classificação de verificação de cada funcionalidade e os riscos conhecidos. A existência desses fluxos no código não comprova funcionamento integral da integração online.
+
+O `Code.gs` recebido em 03/12/2026 identifica o cadastro por nível + sessão + teacher + nome, ignorando acentos, maiúsculas/minúsculas e espaços excedentes em teacher/nome. O cliente guarda a teacher usada na conexão para salvar e reconectar com a mesma identidade. Conexões antigas sem essa informação pedem entrada novamente, preservando dias e respostas locais. O campo orienta a inicial do sobrenome, mas não exige um formato específico. Homônimos com a mesma combinação ainda podem colidir; o ID único foi adiado pelo usuário. O armazenamento local continua separado apenas por nível.
+
+Esse Apps Script está fora do Git e não foi publicado nesta tarefa. A autora coordenará sua atualização com a do cliente; a versão recebida não comprova o código em produção. Mudanças de identificação/pontos e eventual migração exigem alinhamento prévio e backup da planilha.
+
+## Domínio e hospedagem
+
+O projeto estático pode continuar no GitHub Pages com o domínio `vacationbridge.joyful.com.br`, configurando o subdomínio nas opções de Pages e no provedor DNS, ou ter seus arquivos hospedados na Hostinger. Domínio/DNS e hospedagem são escolhas separadas; nenhuma configuração foi alterada. Referências: [domínio personalizado no GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) e [upload de arquivos na Hostinger](https://www.hostinger.com/support/1583289-how-to-manually-transfer-a-website-to-hostinger/).
+
+O progresso usa `localStorage`, separado por origem (protocolo + domínio + porta) e perfil do navegador. Mudar de `github.io` para o domínio Joyful cria outra área de armazenamento, independentemente da hospedagem escolhida; trocar apenas o provedor mantendo a mesma origem HTTPS não muda essa área. Não há migração automática de dados locais. A recuperação online depende de progresso já sincronizado, mesma identidade completa e PIN, além da versão correta do Apps Script. Alterar nome/teacher/sessão pode encontrar outro cadastro ou criar um novo. Definir o endereço final antes da divulgação continua recomendado. Referência: [localStorage e origem — MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage).
 
 ## Verificação e testes
 
