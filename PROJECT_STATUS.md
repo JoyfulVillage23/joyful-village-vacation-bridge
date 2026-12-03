@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-02 23:05:35 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-02 23:17:36 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD no início da tarefa atual | `79661e2` — repaginação e temas disponíveis no remoto |
-| Fase atual | Esclarecimento sobre mudanças necessárias no Apps Script para resolver colisão de nomes; sem implementação |
+| HEAD no início da tarefa atual | `9a8010c` — esclarecimento sobre identidade registrado no remoto |
+| Fase atual | Novas capturas da interface atual em desktop/mobile, claro/escuro; aplicação preservada |
 
 ## Resumo executivo
 
@@ -146,6 +146,8 @@ Datas dos commits abaixo conferidas no Git; descrições derivadas da leitura do
 | 2026-12-02 | Nova paleta dark aplicada ao CSS, cabeçalho escuro, foco/hover ajustados e logo sem base clara conforme correção do usuário; documentação atualizada e trabalho anterior preservado | 32 cenários de cabeçalho e oito focados aprovados; sem commit/push, base `b49d842` |
 | 2026-12-02 | Repaginação e temas registrados, observado no início da consulta sobre identificação | `79661e2` — `style: alinha interface e temas ao brand kit da Joyful Village` |
 | 2026-12-02 | Reconfirmação de que corrigir identidade exige ajustes no Apps Script, cliente e isolamento local; somente este status atualizado | Inspeção do cliente e anexo do servidor; sem implementação, base `79661e2` |
+| 2026-12-02 | Registro da consulta sobre identidade observado ao iniciar as novas capturas | `9a8010c` — `docs: esclarece dependencia do Apps Script na identificacao de alunos` |
+| 2026-12-02 | 24 novas capturas da interface atual, galeria e ZIP locais; seis telas em desktop/mobile e claro/escuro, com cabeçalho dark e logo sem base clara. Aplicação preservada | Somente status alterado no versionamento; sem commit/push, base `9a8010c` |
 
 ## Bugs e problemas conhecidos
 
@@ -302,6 +304,14 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Solução por identificador único exige mudar busca/gravação/Answers no Apps Script e o contrato do cliente, além de isolar armazenamento local por aluno. Trocar apenas rótulo/campo do site não resolve a identificação no servidor. Nome completo pode reduzir coincidências, mas não garante unicidade. Registros existentes exigem migração planejada para preservar progresso.
 - Consulta apenas; nenhuma mudança funcional, na planilha ou na implantação. Sem testes novos de execução; evidência por inspeção, mantendo o limite de que o anexo não comprova a versão efetivamente publicada. Branch/remoto/fetch conferidos, árvore inicialmente limpa e `0 0` em `79661e2`; revisão de diff/formatação na entrega. Somente este status modificado; sem commit/push.
 
+### Novas capturas da interface atual — 2026-12-02
+
+- Branch autorizada, árvore inicialmente limpa, remoto oficial e fetch concluído; `HEAD`/remoto em `9a8010c`, comparação `0 0`. Código e capturas anteriores preservados.
+- Entrega em `.local/capturas-interface-atual-2026-12-02/`: 24 PNGs, `ABRIR-GALERIA.html` e `LEIA-ME.txt`; ZIP ao lado da pasta. Desktop 1440 × 1000 e mobile emulado 390 × 844, cada um com claro/escuro e seis telas: início, painel, calendário, recursos, atividade e página completa. Exemplo Wolf Cubs, atividade de 23 de dezembro; campos vazios e nenhum progresso.
+- Chrome em perfil temporário, fontes DM Sans carregadas. Tema/cor do cabeçalho, transparência da logo e ausência de pseudo-elemento de proteção conferidos em todas as capturas; PNGs íntegros e dimensões verificadas. Zero exceções JavaScript e zero POSTs; Apps Script bloqueado e sem dados reais.
+- Galeria aberta por arquivo local: 24 imagens carregadas, seleção mobile/desktop funcionando e links válidos; galeria e amostra do dark inspecionadas visualmente. ZIP com 26 arquivos conferidos por hash contra os originais. Pasta/ZIP ignorados pelo Git. Navegador e servidor próprios encerrados.
+- Apenas documentação alterada no versionamento; revisão de diff/formatação e ausência de mudanças funcionais conferidas na entrega. Capturas são emulações, não validação de aparelhos físicos/Safari ou integração online. Sem commit, push, merge ou deploy.
+
 ## Próximas tarefas
 
 
@@ -331,12 +341,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** esclarecer se corrigir a mistura por nomes exige alterar o Apps Script.
-- **Estado da entrega:** confirmado pelo código recebido que a correção definitiva da identidade envolve Apps Script e cliente/armazenamento local; nenhuma implementação autorizada por esta consulta. Repaginação anterior registrada em `79661e2`. Apenas este status atualizado, sem commit/push, merge ou deploy.
+- **Última tarefa:** gerar novas capturas da interface atual.
+- **Estado da entrega:** 24 PNGs, galeria e instruções em `.local/capturas-interface-atual-2026-12-02/`; ZIP em `.local/capturas-interface-atual-2026-12-02.zip`. Cabeçalho dark e logo sem base clara incluídos; aplicação preservada. Apenas este status atualizado, sem commit/push, merge ou deploy.
 - **Concluído:** governança, análises e testes anteriores; leitura do brand kit e repaginação visual com validação local, conforme os resultados e limites registrados acima.
 - **Ainda precisa ser feito:** validar em celular físico/Safari e ampliar auditoria de acessibilidade; confirmar implantação/planilha e ambiente de teste para o fluxo online. PIN, abas e fórmula estão esclarecidos para a cópia recebida. B04 resolvido; B01–B03, B05–B06 e B08 permanecem propostas sem implementação.
 - **Bloqueios:** nenhum para o redesign. Falta de identificação da implantação do Apps Script, planilha e ambiente de teste limita validação online; o servidor segue fora do repositório.
-- **Próxima ação recomendada:** definir identificação e migração com o responsável pelo servidor antes de implementar. Orientação sobre criar issue foi cancelada; identidade/migração continuam propostas sem implementação. Commit sugerido para esta consulta: `docs: esclarece dependencia do Apps Script na identificacao de alunos`.
-- **Git no momento desta atualização:** HEAD `79661e2`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); somente este status modificado, sem commit/push. Revalidar no início da próxima sessão.
-- **Continuidade em outro computador:** repaginação/documentação anteriores disponíveis no remoto em `79661e2`; registro desta consulta permanece local até commit/push autorizados. Prints são privados locais e exigem transferência separada caso desejada; não serão enviados pelo Git. Manter HTML/CSS/JavaScript e `assets/`.
+- **Próxima ação recomendada:** usuário revisar/enviar as novas capturas. Identidade/migração continuam propostas sem implementação. Commit sugerido para este registro: `docs: registra novas capturas da interface atual`.
+- **Git no momento desta atualização:** HEAD `9a8010c`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); somente este status modificado, sem commit/push. Revalidar no início da próxima sessão.
+- **Continuidade em outro computador:** código/documentação anteriores disponíveis no remoto em `9a8010c`; registro desta entrega permanece local até commit/push autorizados. Prints/ZIP são privados locais e exigem transferência separada caso desejada; não serão enviados pelo Git. Manter HTML/CSS/JavaScript e `assets/`.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
