@@ -7,15 +7,15 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-03 00:34:05 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-03 00:47:54 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD no início da tarefa atual | `b127021` — instruções de continuidade disponíveis no remoto |
-| Fase atual | Diagnóstico de erro remote-https ao clonar no Windows 11 da outra máquina; causa ainda não confirmada |
+| HEAD no início da tarefa atual | `5c5157c55d531077a5988010b20e2444c2f04f19` — diagnóstico anterior disponível no remoto |
+| Fase atual | Retomada neste computador conferida; branch sincronizada após fetch, aguardando a próxima tarefa |
 
 ## Resumo executivo
 
-O repositório continha somente `index.html` e cinco commits disponíveis, com mensagens genéricas “Add files via upload”. O cliente reúne interface, estilos, dados e integração externa em um único arquivo. Há três níveis, cinco categorias e 40 dias de atividades entre 23/12/2026 e 31/01/2027, com progresso local e código de sincronização online.
+Na análise inicial, o repositório continha somente `index.html` e cinco commits disponíveis, com mensagens genéricas “Add files via upload”. O cliente reunia interface, estilos, dados e integração externa em um único arquivo; a separação posterior está registrada abaixo. Há três níveis, cinco categorias e 40 dias de atividades entre 23/12/2026 e 31/01/2027, com progresso local e código de sincronização online.
 
 Na tarefa de 2026-12-01 foram preparados `AGENTS.md`, `PROJECT_STATUS.md`, `README.md` e `.gitignore`. Os arquivos foram posteriormente registrados no commit `2a9faf5`, disponível na branch local e na referência remota conferida em 2026-12-02. Nenhum comportamento do cliente foi alterado. As verificações de lógica em Node.js usam armazenamento, elementos de interface e API simulados em memória; não equivalem a testes no navegador ou no servidor real.
 
@@ -42,6 +42,8 @@ A proposta anterior foi registrada em `4a3d015`. Para a solicitação de prints,
 O registro das capturas foi posteriormente commitado em `b49d842`. Nesta tarefa, o usuário autorizou uma repaginação ampla conforme o Brand Kit do Ecossistema, sem adicionar ou alterar funcionalidades. O documento foi lido pelo conector Google Drive/Docs. Aplicados DM Sans, tokens da paleta clara, fundo creme, ações roxas, acentos amarelos, raios e sombras; reorganizados cabeçalho e apresentação dos cards, calendários, recursos e diálogo. Tema escuro adaptado localmente, pois o guia especifica a paleta clara. JavaScript e PNG original permanecem binariamente idênticos à base; conteúdo comparado nos três níveis. Passaram 66 cenários de layout/fluxo e oito verificações focadas finais de contraste/modal, além de teclado, arraste e movimento reduzido. Alterações somente locais, sem commit/push/deploy.
 
 Em seguida, o usuário solicitou cabeçalho escuro e releitura integral do brand kit atualizado. O documento foi relido por completo e agora inclui paleta/tokens Dark Mode. Aplicados fundo `#17121F`, cards `#231A30`, cabeçalho/superfície elevada `#30233D`, ação `#C39BE8`, hover `#D2B1EF` e foco amarelo. Uma área creme temporária na logo foi retirada por correção expressa do usuário; o PNG permanece original e transparente diretamente sobre o cabeçalho. Passaram 32 cenários do cabeçalho e oito focados de contraste/modal. Conteúdo visual claro comparado sem diferenças, excluindo a scrollbar nativa. Alterações locais anteriores preservadas; sem commit/push/deploy.
+
+Na retomada de 2026-12-03 neste computador, os três documentos foram lidos integralmente. O clone está na subpasta `joyful-village-vacation-bridge/` da pasta aberta. Branch autorizada, remoto oficial e árvore inicialmente limpa confirmados; após fetch, `HEAD` e `origin/desenvolvimento-henrique` coincidem em `5c5157c` (`0 0`). Não havia atualizações a integrar nem trabalho local modificado/não rastreado. O acesso HTTPS funcionou com Git `2.56.1.windows.2`; a causa do erro anterior e o procedimento de reparo não foram confirmados. Somente este status foi atualizado; aplicação e pendências preservadas, aguardando a próxima tarefa.
 
 ## Arquitetura e tecnologias
 
@@ -85,7 +87,7 @@ Estados permitidos: **Concluído**, **Em desenvolvimento**, **Pendente**, **Agua
 | Interruptor de tema e logo no cabeçalho | Concluído | 36 cenários de quatro larguras, três preferências iniciais do sistema e três níveis; clique, arraste de mouse/toque, cancelamento, teclado, movimento reduzido, persistência e abas verificados; fundo da logo transparente e arquivo original preservado |
 | Acessibilidade ampliada e compatibilidade entre navegadores | Necessita revisão | Escape fecha o diálogo e zoom não é bloqueado; auditoria de foco/contraste/leitor de tela, aparelhos físicos e Safari ainda pendentes |
 | Separação HTML/CSS/JavaScript | Concluído | Extração fiel, sintaxe, HTTP 200 e comparação de DOM/estilos/estado em 12 cenários Chrome; integração real não acessada |
-| Governança e documentação inicial | Concluído | Repaginação/padrões e registros anteriores disponíveis no remoto em `2a6637a`; instruções detalhadas de alternância adicionadas localmente no README nesta tarefa |
+| Governança e documentação inicial | Concluído | Regras, repaginação e instruções de alternância disponíveis no remoto conferido em `5c5157c`; retomada deste computador registrada localmente neste status |
 | Capturas comparativas para aprovação | Concluído | 28 PNGs, galeria local e ZIP; desktop 1440 × 1000 e mobile emulado 390 × 844; antes publicado e depois local; pasta ignorada pelo Git |
 | Repaginação conforme brand kit | Concluído | HTML/CSS e documentação atualizados; textos comparados com a base, JavaScript e logo intactos; 66 cenários de fluxo/layout e oito focados finais, além de teclado/arraste/movimento reduzido. Sem validação em aparelhos físicos ou integração real |
 | Paleta dark e cabeçalho sem base clara da logo | Concluído | 32 cenários de cabeçalho e oito focados de contraste/modal; tokens dark conferidos com o guia, foco/hover/preferência testados e comparação visual do claro sem diferenças no conteúdo |
@@ -152,6 +154,8 @@ Datas dos commits abaixo conferidas no Git; descrições derivadas da leitura do
 | 2026-12-02 | README ampliado com sincronização segura entre máquinas e prompt de retomada do Codex; status atualizado, sem mudanças funcionais | Branch/fetch conferidos, `0 0` em `2a6637a`; sem commit/push da tarefa |
 | 2026-12-03 | Instruções de continuidade anteriores registradas, observado no início da consulta sobre clone | `b127021` — `docs: detalha sincronizacao entre computadores e retomada no Codex` |
 | 2026-12-03 | Orientação de diagnóstico para erro remote-https no Windows 11 da outra máquina; somente status atualizado | Sem acesso à instalação afetada; aguardando versão/caminhos do Git, base `b127021` |
+| 2026-12-03 | Registro do diagnóstico anterior observado no clone deste computador | `5c5157c` — `docs: registra diagnostico do erro remote-https no Windows` |
+| 2026-12-03 | Retomada: leitura integral de AGENTS/status/README, conferência de clone, branch, remoto e fetch; nenhum avanço necessário. Somente este status atualizado | Árvore inicialmente limpa, `HEAD`/remoto em `5c5157c`, comparação `0 0`; sem commit/push, integração ou deploy |
 
 ## Bugs e problemas conhecidos
 
@@ -330,6 +334,15 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Retorno do usuário: Git `2.43.0.windows.1`, executável em `C:\Program Files\Git\cmd\git.exe` e auxiliares em `C:/Program Files/Git/mingw64/libexec/git-core`. São caminhos padrão compatíveis entre si; isso não confirma integridade/execução do helper ou de suas dependências. Recomendado atualizar/reinstalar o pacote completo pelo instalador oficial, reabrir editor/terminais e testar acesso por `git ls-remote --heads` na branch autorizada antes de repetir o clone. Reparo ainda não executado/confirmado na máquina afetada; a idade da versão não comprova a causa.
 - Nenhum comando de diagnóstico/reparo foi executado na outra máquina por ferramentas; dependemos das saídas do usuário. Neste computador: branch autorizada, árvore inicialmente limpa, remoto oficial, fetch concluído e comparação `0 0` em `b127021`. Somente este status alterado; aplicação/configurações preservadas. Revisão documental/diff na entrega, sem testes funcionais, commit/push, merge ou deploy.
 
+### Retomada neste computador — 2026-12-03
+
+- Repositório localizado em `C:\Users\gotoh\Desktop\joyful-village-vacation-bridge\joyful-village-vacation-bridge`; a pasta aberta é sua pasta pai. Comandos Git executados na raiz do clone após identificar essa estrutura. Leitura integral de `AGENTS.md`, deste status e README, além de conferência do `.gitignore` e referências do cliente.
+- Git `2.56.1.windows.2`; branch `desenvolvimento-henrique`, remoto de leitura/escrita oficial e árvore inicialmente limpa, sem arquivos modificados/não rastreados ou entradas de conflito. O primeiro fetch falhou por indisponibilidade de rede no sandbox; repetido com acesso à rede permitido, concluiu com sucesso.
+- Após `git fetch origin`, `HEAD` e `origin/desenvolvimento-henrique` em `5c5157c55d531077a5988010b20e2444c2f04f19`; `git rev-list --left-right --count HEAD...origin/desenvolvimento-henrique` retornou `0 0`. Diagnóstico apresentado antes de qualquer integração; fast-forward desnecessário. Nenhum checkout, stash, descarte, rebase ou merge executado.
+- `node --check script.js` aprovado com Node.js `v26.13.1`. Conferência estática de referências HTML/CSS/JavaScript, tokens dark, DM Sans e chaves de armazenamento compatível com os documentos. Revisão documental, links locais, UTF-8, formatação, `git diff --check` e preservação dos arquivos da aplicação conferidos no encerramento.
+- Tarefa exclusivamente de retomada/documentação: sem novos testes de navegador, integração online ou dados de alunos. Acesso HTTPS ao GitHub funcional neste clone; causa e procedimento de reparo da falha anterior continuam sem confirmação. Capturas, ZIPs, roteiros locais e anexo do servidor não estão presentes neste clone.
+- Somente este status alterado, sem commit, push ou deploy. B01–B03, B05–B06 e B08 permanecem propostas sem autorização de implementação; aguardar a próxima tarefa do usuário.
+
 ## Próximas tarefas
 
 
@@ -359,12 +372,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** orientar diagnóstico de erro remote-https ao clonar na outra máquina com Windows 11.
-- **Estado da entrega:** versão/caminhos recebidos e compatíveis com instalação padrão; orientada atualização/reinstalação completa e teste HTTPS antes do clone. Causa e reparo ainda não confirmados na outra máquina. Aplicação/configurações preservadas; somente este status atualizado, sem commit/push, merge ou deploy. Capturas e ZIP continuam locais.
+- **Última tarefa:** retomar neste computador, recuperar integralmente o contexto e conferir branch, remoto, estado local e sincronização após fetch.
+- **Estado da entrega:** clone encontrado na subpasta de mesmo nome, branch autorizada e remoto oficial confirmados; árvore inicialmente limpa e `0 0` após fetch em `5c5157c`. Nenhuma atualização a integrar. Somente este status atualizado; aplicação preservada, sem commit/push, merge ou deploy.
 - **Concluído:** governança, análises e testes anteriores; leitura do brand kit e repaginação visual com validação local, conforme os resultados e limites registrados acima.
 - **Ainda precisa ser feito:** validar em celular físico/Safari e ampliar auditoria de acessibilidade; confirmar implantação/planilha e ambiente de teste para o fluxo online. PIN, abas e fórmula estão esclarecidos para a cópia recebida. B04 resolvido; B01–B03, B05–B06 e B08 permanecem propostas sem implementação.
-- **Bloqueios:** validação depende de reparo/teste pelo usuário na outra máquina; não há acesso à instalação afetada. Falta de identificação do Apps Script/planilha/ambiente de teste continua limitando validação online.
-- **Próxima ação recomendada:** atualizar/reparar o Git na outra máquina, verificar HTTPS com `git ls-remote --heads` e, com sucesso, repetir o clone. Identidade/migração continuam propostas sem implementação. Commit sugerido para este registro: `docs: registra diagnostico do erro remote-https no Windows`.
-- **Git no momento desta atualização:** HEAD `b127021`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); somente este status modificado, sem commit/push. Revalidar no início da próxima sessão.
-- **Continuidade em outro computador:** código e instruções de sincronização disponíveis no remoto em `b127021`; este registro de diagnóstico permanece local até commit/push autorizados. Prints/ZIP exigem transferência separada; não serão enviados pelo Git. Manter HTML/CSS/JavaScript e `assets/`.
+- **Bloqueios:** nenhum para continuar o trabalho local solicitado. Falta de identificação do Apps Script/planilha/ambiente de teste continua limitando validação online. Fetch HTTPS funciona neste clone; a causa do erro remote-https anterior e o reparo realizado não foram confirmados.
+- **Próxima ação recomendada:** aguardar a próxima tarefa do usuário, sem implementar pendências automaticamente. Identidade/migração continuam propostas sem implementação. Commit sugerido para este registro: `docs: registra retomada e sincronizacao neste computador`.
+- **Git no momento desta atualização:** HEAD `5c5157c55d531077a5988010b20e2444c2f04f19`; branch `desenvolvimento-henrique` alinhada à referência remota após fetch (`0 0`); somente este status modificado, sem commit/push. Revalidar no início da próxima sessão.
+- **Continuidade em outro computador:** código e instruções disponíveis no remoto em `5c5157c`; este registro de retomada permanece local até commit/push autorizados. Prints/ZIP/roteiros de sessões anteriores e anexo do servidor não estão neste clone e exigem transferência separada. Manter HTML/CSS/JavaScript e `assets/`; progresso do navegador não acompanha o Git.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
