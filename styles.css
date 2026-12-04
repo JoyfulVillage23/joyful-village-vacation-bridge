@@ -250,7 +250,7 @@ a.rcard:hover { border-color: var(--brand); transform: translateY(-2px); }
 #sumtxt { min-height: 220px; background: var(--field); font: 400 16px/1.7 ui-monospace, Menlo, Consolas, monospace; }
 .flash { color: var(--success); font-size: 14px; font-weight: 500; }
 
-/* Activity dialog: same controls, selection limit and native modal behavior. */
+/* Daily required worksheet and extras, using the native modal dialog. */
 dialog { width: calc(100% - 32px); max-width: 660px; max-height: calc(100dvh - 32px); overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-card); padding: 0; background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px rgb(30 15 40 / 24%); }
 dialog::backdrop { background: rgb(30 15 40 / 60%); }
 .dh { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); padding: 22px 24px; background: var(--surface); }
@@ -274,6 +274,15 @@ dialog::backdrop { background: rgb(30 15 40 / 60%); }
 .rl { display: flex; flex-wrap: wrap; gap: 10px; }
 .rl a { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line)); border-radius: 14px; background: color-mix(in srgb, var(--c) 8%, var(--surface)); color: color-mix(in srgb, var(--c) 60%, var(--ink)); font-size: 14px; font-weight: 600; line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; }
 .rl a:hover { border-color: var(--c); }
+.rl a[aria-disabled="true"] { cursor: not-allowed; }
+.wizer-card { --c: var(--brand); border-width: 2px; }
+.wizer-card h3, .wizer-card p { margin: 0; }
+.wizer-topic, .wizer-direction { overflow-wrap: anywhere; }
+.wizer-direction { color: var(--muted); }
+.wizer-link { align-self: flex-start; max-width: 100%; text-decoration: none; }
+.extras-title { margin: 8px 0 0; }
+.legacy-progress { margin-top: 24px; }
+.legacy-progress .btn { margin-top: 16px; }
 #dDone { min-width: 120px; }
 
 @media (max-width: 1000px) {
@@ -298,7 +307,8 @@ dialog::backdrop { background: rgb(30 15 40 / 60%); }
   .brand img { width: 96px; }
   .hero-content { padding-block: 24px; }
   .sub { font-size: 15px; }
-  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tabs .tab:last-child { grid-column: 1 / -1; }
   .tab { padding: 10px 8px; font-size: 14px; }
   .lead { margin-top: 12px; }
   .levels { margin-top: 24px; }

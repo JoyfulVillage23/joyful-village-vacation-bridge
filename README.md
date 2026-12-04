@@ -21,7 +21,7 @@ Leia integralmente [AGENTS.md](AGENTS.md) e [PROJECT_STATUS.md](PROJECT_STATUS.m
 | `README.md` | Configuração e execução local |
 | `.gitignore` | Exclusões de arquivos locais e sensíveis |
 
-O cliente usa JavaScript sem framework, `localStorage`, `fetch`, Clipboard e SVG inline. A fonte DM Sans vem do Google Fonts; músicas, vídeos e playlists abrem no YouTube. A sincronização e a pontuação dependem de um Google Apps Script cujo código não está versionado aqui.
+O cliente usa JavaScript sem framework, `localStorage`, `fetch`, Clipboard e SVG inline. A fonte DM Sans vem do Google Fonts; músicas, vídeos e playlists abrem no YouTube e as folhas obrigatórias abrem no Wizer.me. O cliente calcula os pontos de atividades/sequência; sincronização e bônus manual da teacher dependem de um Google Apps Script cujo código não está versionado aqui.
 
 Não há `package.json`, instalação de dependências ou etapa de build. Não há leitura de variáveis de ambiente. O [GitHub Pages do repositório](https://joyfulvillage23.github.io/joyful-village-vacation-bridge/) foi consultado em 02/12/2026 e correspondeu à versão antiga da `main`; configuração, responsáveis pelo deploy e ambiente de teste continuam pendentes de confirmação.
 
@@ -67,14 +67,15 @@ O comando Python é uma instrução de execução; sua execução nesta tarefa n
 
 ## Comportamento atual
 
-- Níveis: Wolf Cubs, Wolves e Wolves 4 & Advanced, acessíveis pelos hashes `#wolf-cubs`, `#wolves` e `#advanced`.
-- Categorias: Songs, Relationships, Mindfulness, Video e Goals; até duas atividades selecionadas por dia.
+- Níveis: Wolf Cubs 0, Wolf Cubs 1, Wolf Cubs 2, Wolves e Wolves 4 & Advanced, acessíveis por `#wolf-cubs-0`, `#wolf-cubs-1`, `#wolf-cubs-2`, `#wolves` e `#advanced`.
+- Cada nível tem 40 folhas obrigatórias em `WIZER_BY_LEVEL` (200 no total). A folha do dia abre no Wizer.me; o aluno marca sua conclusão na caixinha, sem verificação automática com a plataforma. O índice 30 em `acts` registra essa conclusão, valendo 3 pontos e desbloqueando os extras.
+- Extras mantêm as categorias Songs, Relationships, Mindfulness, Video e Goals; até dois por dia, 1 ponto cada. As três trilhas Cubs compartilham as listas antigas e recursos, com folhas obrigatórias e instruções curtas próprias.
 - Respostas escritas e emoções em atividades aplicáveis, notas e assinatura digitada do responsável.
-- Contagem de dias com alguma atividade selecionada, barra de progresso e resumo copiável. O rótulo “Day Streak!” representa essa contagem; o bônus de sequência exibido em pontos vem do servidor.
+- Dia concluído exige a marcação do Wizer.me; barra e resumo usam essa regra. São até 5 pontos de atividades por dia; assinatura salva vale 0. O total também inclui o bônus existente de sequência (5 por bloco de cinco dias consecutivos) e o bônus manual da teacher recebido do servidor. A interface discrimina essas parcelas; “Day Streak!” representa a quantidade de dias concluídos.
 - Salvamento no navegador separado por nível, sob chaves `vb2026-<nível>`. Não há separação local por aluno.
-- Cadastro/conexão por primeiro nome + inicial do sobrenome, teacher, sessão e PIN de quatro dígitos; sincronização automática após conexão e exibição dos totais retornados pelo Apps Script.
+- Cadastro/conexão por primeiro nome + inicial do sobrenome, teacher, sessão e PIN de quatro dígitos; sincronização automática após conexão, preservando essa identidade e o contrato recebido do Apps Script.
 - Apagamento do progresso local mediante segundo clique de confirmação. Não equivale a apagar dados no servidor.
-- Layout ajustado à largura do aparelho, com textos e campos maiores, botões com altura mínima de 48px e meses empilhados em telas menores. Diálogos aproveitam a largura do celular e mantêm o cabeçalho/fechar visíveis durante a rolagem. Os textos e as regras existentes foram preservados.
+- Layout ajustado à largura do aparelho, com textos e campos maiores, botões com altura mínima de 48px e meses empilhados em telas menores. Diálogos aproveitam a largura do celular e mantêm o cabeçalho/fechar visíveis durante a rolagem. As cinco abas usam duas colunas no celular, com a última ocupando a largura inteira.
 - Recursos Digitais em duas colunas com cards quadrados até 600px e três colunas acima disso, preservando títulos, tipos e links.
 - Logo original transparente sobre o cabeçalho creme no claro e escuro no dark, sem base própria atrás da imagem.
 - Interruptor de sol/lua, sem menu, alterna entre claro/escuro por clique, toque ou arraste horizontal. Sem escolha manual salva, acompanha o dispositivo; sem preferência detectável, usa claro. Enter/Espaço alternam e as setas esquerda/direita escolhem claro/escuro; a animação respeita movimento reduzido.
@@ -85,7 +86,13 @@ Consulte o status para a classificação de verificação de cada funcionalidade
 
 O `Code.gs` recebido em 03/12/2026 identifica o cadastro por nível + sessão + teacher + nome, ignorando acentos, maiúsculas/minúsculas e espaços excedentes em teacher/nome. O cliente guarda a teacher usada na conexão para salvar e reconectar com a mesma identidade. Conexões antigas sem essa informação pedem entrada novamente, preservando dias e respostas locais. O campo orienta a inicial do sobrenome, mas não exige um formato específico. Homônimos com a mesma combinação ainda podem colidir; o ID único foi adiado pelo usuário. O armazenamento local continua separado apenas por nível.
 
-Esse Apps Script está fora do Git e não foi publicado nesta tarefa. A autora coordenará sua atualização com a do cliente; a versão recebida não comprova o código em produção. Mudanças de identificação/pontos e eventual migração exigem alinhamento prévio e backup da planilha.
+O guia e o servidor recebidos em 04/12/2026 atualizam os cinco níveis e as regras acima, mantendo essa identificação. Esse Apps Script está fora do Git e não foi publicado nesta tarefa. A autora coordenará sua atualização com a do cliente; a versão recebida não comprova o código em produção. Não publicar o cliente novo com servidor antigo: ele pode rejeitar os novos níveis ou descartar o índice 30. Fazer backup da planilha e combinar a atualização antes de qualquer publicação/migração.
+
+O documento do servidor contém uma linha literal `|---|` entre `clean_` e `norm_`, inválida em JavaScript. A autora deve conferir e remover esse separador se estiver no editor antes do deploy. Nos testes locais ele foi retirado apenas da cópia temporária de teste; documento, Apps Script e planilha reais não foram modificados.
+
+Dados anteriores: Wolves/Advanced mantêm as mesmas chaves locais; extras sem Wizer.me ficam preservados, bloqueados e sem pontos até marcar a obrigatória. O antigo `#wolf-cubs` abre a seleção: a chave `vb2026-wolf-cubs` é preservada e um aviso permite copiar seu progresso para uma única trilha Cubs vazia, escolhida explicitamente. A recuperação conserva dias/respostas/notas/assinaturas e campos de cadastro, mas exige nova entrada online; não transporta PIN, conexão ou pontos antigos. Não há migração automática das abas antigas da planilha. Desmarcar a obrigatória desmarca os extras desse dia, mantendo respostas, notas e assinatura.
+
+Fontes lidas integralmente em 04/12/2026: [guia do cliente](https://docs.google.com/document/d/1hEC0E4L08zw_7hA6HfkU4-zB2tLyRTqViWe6WQzCLJ8/edit), [servidor Code.gs](https://docs.google.com/document/d/1U_gvMbgV9egeILdNRrrEnVwegZwet-tGVy5PqtZnpeQ/edit) e documentos vinculados de [Cubs 0](https://docs.google.com/document/d/1DlaROr5DHf0luRae59GjdwaqEs-wdXfMzM3-6ATgnFE/edit), [Cubs 1](https://docs.google.com/document/d/100eqCaTbiZtWzLbrN0LKYJGgn75Quwho4avcHxttpYs/edit) e [Cubs 2](https://docs.google.com/document/d/13ImtLy8drHPuNEIt54lClmMcVP3FxBsn7ABEHEaSxc4/edit). O guia contém os 80 registros de Wolves/Advanced; os 120 de Cubs vieram das tabelas vinculadas. O link de Advanced em 21/01 termina em `...` no original; o usuário confirmou que faz parte do título, e o endereço foi mantido. Disponibilidade e conteúdo das folhas no Wizer.me não foram validados.
 
 ## Domínio e hospedagem
 
@@ -103,7 +110,7 @@ git diff --check
 git status --short --branch
 ```
 
-Não há suíte automatizada versionada. Para uma alteração funcional, verificar localmente os fluxos afetados e eventuais regressões: navegação nos três níveis; abertura e fechamento de dias; limite de duas atividades; respostas, notas e assinatura; recarga e isolamento de armazenamento; resumo e cópia; confirmação de apagamento; responsividade, tema e teclado. Usar exclusivamente dados fictícios. Testes online exigem ambiente de teste designado e conferência do estado no servidor; esse ambiente ainda precisa ser identificado.
+Não há suíte automatizada versionada. Para uma alteração funcional, verificar localmente os fluxos afetados e eventuais regressões: navegação nos cinco níveis; folha correta por data; bloqueio dos extras antes da obrigatória; 3 + até 2 pontos e assinatura zero; abertura/fechamento de dias; respostas, notas e assinatura; recarga e isolamento de armazenamento; recuperação do Cubs antigo sem sobrescrever dados; resumo e cópia; confirmação de apagamento; responsividade, tema e teclado. Usar exclusivamente dados fictícios. Testes online exigem ambiente de teste designado e conferência do estado no servidor; esse ambiente ainda precisa ser identificado.
 
 Antes de encerrar uma tarefa, registrar resultados e limites no `PROJECT_STATUS.md`, inclusive quando só houver análise estática ou simulação.
 
