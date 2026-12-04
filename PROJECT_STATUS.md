@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-04 17:32:01 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-04 17:52:08 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD no início da tarefa atual | `7c69cf10db516ae22d89f7664aa68ecba17b4b00` — desenvolvimento alinhado ao remoto após fetch |
-| Fase atual | Revisão de segurança local concluída; riscos de autenticação/privacidade e possível fórmula em planilha pendentes de avaliação |
+| HEAD no início da tarefa atual | `d00d50b` — desenvolvimento alinhado ao remoto após fetch |
+| Fase atual | Cliente atualizado localmente para o novo endpoint informado; commit/push e PR para publicação pendentes |
 
 ## Resumo executivo
 
@@ -415,6 +415,15 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Referências primárias: [Web Apps/identidade de execução Google](https://developers.google.com/apps-script/guides/web), [OWASP armazenamento no navegador](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html), [OWASP limitação de tentativas](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) e [Google Range.setValues](https://developers.google.com/apps-script/reference/spreadsheet/range#setValues(Object)). Recomendada avaliação de controles do servidor/credenciais/permissões com a autora antes da divulgação; mudanças exigem tarefa/autorização própria e backup.
 - Relatório e roteiro em `.tmp/security-review-report.json` e `.tmp/security-review.cjs`, ignorados pelo Git; padrões encontrados nunca imprimem o valor sensível. Resultado: zero padrões pesquisados de credenciais, cinco verificações locais de controle/caminho de dados aprovadas, zero chamadas à API real. Revisão documental/diff e `git diff --check` na entrega. Somente este status alterado, sem correções funcionais, commit/push/merge/deploy.
 
+### Atualização do endereço da implantação Apps Script — 2026-12-04
+
+- Usuário informou que a última versão do Apps Script foi implantada, confirmou mudança de URL e forneceu o novo endereço de execução. Autorizada a troca dessa referência no cliente; nenhuma autorização de commit/push, merge, DNS ou deploy pelo agente. O endereço completo permanece apenas no cliente, sem cópia nesta documentação.
+- Início com árvore limpa na `desenvolvimento-henrique`, remoto oficial. Fetch concluído; desenvolvimento local/remoto `0 0` em `d00d50b`. Comparação com main `2 1`, sem integração automática: desenvolvimento inclui registros documentais posteriores e main o merge anterior. Registro da revisão de segurança anterior já estava commitado, observado no Git.
+- Alterada somente a constante `API` em `script.js` para a URL HTTPS `/exec` fornecida. Comparação do arquivo com HEAD, normalizando finais de linha e substituindo apenas a declaração de API, confirmou conteúdo restante idêntico. Nenhuma alteração de regras, cadastro, armazenamento, calendário, aparência ou pontuação.
+- Verificações locais aprovadas: igualdade exata com a URL recebida, protocolo/host/caminho de execução, compilação/sintaxe via Node, `git diff --check` e chamada da função real `post()` com `fetch` simulado. Confirmados novo destino, método POST, corpo JSON preservado e retorno de sucesso com dados fictícios. Zero chamadas externas/cadastros na planilha real; não comprova acesso, versão publicada, permissões ou compatibilidade real do novo servidor.
+- A pedido do usuário, a mensagem destinada à autora passou a tratar somente da implantação e da possível interpretação de campos como fórmulas; riscos de PIN/URL não foram corrigidos nem autorizados para implementação. Implantação nova é informação do usuário, sem leitura do novo `Code.gs` ou confirmação independente da correção de B09/separador. Essas pendências de validação continuam registradas, sem presumir o estado do código publicado.
+- Atualizados somente JavaScript e este status. Sem commit/push/merge/deploy ou alteração de DNS. Para o site publicado usar a nova referência, enviar mudanças autorizadas na branch de desenvolvimento e integrar por PR à origem de publicação do Pages. O DNS não precisa mudar por causa da URL do Apps Script.
+
 ## Próximas tarefas
 
 
@@ -445,12 +454,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** avaliar segurança/exposição no Git e no cliente, usando a cópia recebida do servidor e testes em memória.
-- **Estado da entrega:** oito arquivos/25 revisões/60 blobs de texto inspecionados; zero padrões pesquisados de chaves/tokens. URL de execução já pública no cliente/main; `.gs` e temporários fora do Git. Riscos B03/B08 reconfirmados e B09 potencial registrado. Cinco verificações locais aprovadas, zero chamadas à API real. Somente status alterado; segurança/permissões reais ainda não verificadas.
+- **Última tarefa:** atualizar o cliente para o novo endereço de execução do Apps Script fornecido pelo usuário.
+- **Estado da entrega:** somente constante API alterada no JavaScript e este status atualizado. URL/HTTPS, igualdade do restante do código, sintaxe e envio POST simulado aprovados; nenhuma chamada real. Alterações ainda locais, sem commit/push/merge/deploy. Servidor novo implantado conforme relato do usuário; funcionamento real e conteúdo não verificados.
 - **Concluído:** governança, análises e testes anteriores; leitura do brand kit e repaginação visual com validação local, conforme os resultados e limites registrados acima.
-- **Ainda precisa ser feito:** autora conferir o separador inválido `|---|` no `Code.gs`; fazer backup da planilha e coordenar publicação do servidor novo com o cliente. Validar em ambiente de teste e escolher/configurar domínio final antes de divulgação. Nenhuma migração de abas antigas realizada. Preview externo não publicado; disponibilidade/conteúdo das folhas Wizer, celular físico/Safari e acessibilidade pendentes. B01–B03/B05–B06 e colisões residuais B08 permanecem; ID único adiado.
+- **Ainda precisa ser feito:** commit/push autorizados e PR para publicar a nova referência no Pages; validar a integração em ambiente designado e configurar domínio/HTTPS antes de divulgar. Autora implantou nova versão segundo o usuário, mas precisamos confirmar o conteúdo/correção de fórmulas B09 e do separador inválido anterior, sem presumir resolução. Nenhuma migração de abas antigas realizada. Disponibilidade de folhas Wizer, celular físico/Safari e acessibilidade pendentes. B01–B03/B05–B06 e colisões residuais B08 continuam; ID único adiado.
 - **Bloqueios:** falta de identificação da implantação/planilha/ambiente de teste limita validação online. Publicação e alterações no servidor/infraestrutura dependem de autorização própria e alinhamento com a autora; backup antes de mudanças no servidor/dados. Sem bloqueio para trabalho local solicitado.
-- **Próxima ação recomendada:** avaliar com a autora controles de PIN/tentativas, isolamento e possível fórmula em planilha; conferir permissões e implantação compatível em ambiente de teste antes de divulgar. Continuar plano Pages + DNS Hostinger, sem configurar/publicar automaticamente. Commit documental sugerido: `docs: registra revisao de seguranca e riscos de autenticacao e planilha`.
-- **Git no momento desta atualização:** HEAD `7c69cf10db516ae22d89f7664aa68ecba17b4b00`; desenvolvimento alinhado ao remoto após fetch (`0 0`); main em `615cde9`. Comparação desenvolvimento/main `1 1`, com diferença somente documental antes desta revisão. Apenas status modificado localmente, sem commit/push; nenhum merge automático. Revalidar na próxima sessão.
-- **Continuidade em outro computador:** desenvolvimento remoto contém até `7c69cf1` e main contém o merge do PR #3, incluindo Wizer/novas regras. Relato desta revisão permanece local até commit/push autorizados. Fontes estão no Drive; relatórios/roteiros/capturas ignorados exigem transferência separada. Manter HTML/CSS/JavaScript e `assets/`; progresso do navegador não acompanha o Git.
+- **Próxima ação recomendada:** revisar/publicar a nova referência via branch de desenvolvimento e PR quando autorizado; validar o fluxo online em ambiente combinado e continuar o plano Pages + DNS Hostinger. Sem corrigir outras pendências ou publicar automaticamente. Commit sugerido: `fix: atualiza endpoint do Google Apps Script`.
+- **Git no momento desta atualização:** HEAD `d00d50b`; desenvolvimento alinhado ao remoto após fetch (`0 0`); main em `615cde9`. Comparação desenvolvimento/main `2 1`. JavaScript e status modificados localmente, sem commit/push; nenhum merge automático. Revalidar na próxima sessão.
+- **Continuidade em outro computador:** desenvolvimento remoto contém até `d00d50b`; a nova URL só estará disponível após commit/push autorizados. Main contém o merge anterior do PR #3, ainda com o endpoint antigo na referência consultada. Relatórios/roteiros/capturas ignorados exigem transferência separada; manter HTML/CSS/JavaScript e `assets/`. Progresso do navegador não acompanha o Git.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
