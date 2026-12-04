@@ -1333,7 +1333,7 @@ function localSummary(){
 
 
 /* Online saving: paste the Apps Script web app URL between the quotes to turn it on. */
-var API="https://script.google.com/macros/s/AKfycbxhZt1D6aNfpNtDuuokSprSmcAZO2FyfJnRx4l-Tfo0wV3XwjMSNxb6AykEmXGgT6jt/exec";
+var API="https://script.google.com/macros/s/AKfycbxnYrsVtSBSjNuvDNly17By3vFfzGrB1HH6jpFcwr6jaeEnNIgRx3pnn_okaASxGHPZ/exec";
 var pushT=null,busy=false,again=false;
 function post(obj){return fetch(API,{method:"POST",body:JSON.stringify(obj)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"Erro");return j})}
 function setMsg(t,bad){var m=$("#onMsg");if(m){m.textContent=t;m.style.color=bad?"var(--mind)":""}}
