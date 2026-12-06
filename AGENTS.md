@@ -17,7 +17,8 @@ Estrutura atual:
 ├── styles.css          # Estilos, temas e regras de layout responsivo
 ├── script.js           # Dados, regras, interface dinâmica, armazenamento e integração
 ├── assets/
-│   └── joyful-village-logo.png  # Logo original transparente fornecida pelo usuário
+│   ├── joyful-village-logo.png       # Logo original transparente do modo claro
+│   └── joyful-village-logo-dark.png  # Logo branca/amarela transparente do modo escuro
 ├── AGENTS.md           # Instruções e padrões permanentes
 ├── PROJECT_STATUS.md   # Estado, decisões, pendências e ponto de retomada
 ├── README.md           # Configuração, execução e contribuição
@@ -44,9 +45,10 @@ Fontes de referência: este arquivo para instruções e padrões permanentes; `P
 - Não alterar calendários, listas de atividades, limites de seleção, sessões ou pontuação como parte de uma tarefa de organização/documentação.
 - Prioridades registradas para problemas técnicos são recomendações de triagem, não autorização para implementar correções fora do escopo solicitado.
 - Manter a separação entre `index.html`, `styles.css` e `script.js`, com referências relativas. O script é carregado ao final do HTML, após os elementos usados pela aplicação. Os três arquivos devem ser mantidos juntos na execução e em eventual publicação autorizada; não há build ou módulos necessários.
-- Preservar também a pasta `assets/` nas cópias/publicações. Usar a logo original sem alterar cores ou proporção, manter texto alternativo acessível e fundo transparente para mostrar o mesmo background do cabeçalho, sem base branca.
+- Preservar também a pasta `assets/` nas cópias/publicações. Usar as duas logos originais sem alterar cores ou proporção: `joyful-village-logo.png` somente no claro e `joyful-village-logo-dark.png` (branca/amarela, fornecida em 06/12) somente no dark. A escolha acompanha o tema efetivo por CSS, inclusive preferência manual/sistema; só uma imagem fica visível/acessível por vez. Manter texto alternativo e transparência real, mostrando o background do cabeçalho, sem base branca ou preta.
 - A faixa da marca (`.masthead`) acompanha o tema: creme no claro e superfície elevada escura no dark. Por instrução expressa do usuário, imagem e contêiner permanecem transparentes, sem área clara atrás da logo, filtros ou recoloração. Isso substitui a decisão anterior de manter toda a faixa creme; a opção de área de proteção prevista no guia não deve ser aplicada contra essa preferência.
 - Aparência: usar interruptor apenas com sol/lua, acionável por clique, arraste e teclado, sem menu ou opção “Sistema”. Na ausência de escolha manual, seguir o dispositivo; sem preferência detectável, usar claro. Manter a escolha manual separada em `vb-theme`, sem misturar com `vb2026-<nível>` nem removê-la ao limpar progresso. Respeitar preferência de movimento reduzido.
+- Ensaio visual dos cards iniciais de 06/12: verde suave para Cubs 0, amarelo para Cubs 1, laranja para Cubs 2, vermelho para Wolves e roxo para Advanced, derivados da paleta existente e adaptados ao tema. Conforme esclarecimento expresso do usuário, alterar somente as cores desses cards; preservar nomes, textos, tags atuais, ordem, dimensões, destinos e todas as regras. Não acrescentar “9y+”, remover idades ou unir trilhas.
 
 ## Segurança e privacidade
 
