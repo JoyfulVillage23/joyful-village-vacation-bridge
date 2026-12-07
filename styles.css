@@ -65,6 +65,9 @@
   --switch-track: color-mix(in srgb, var(--jv-lavender) 30%, var(--jv-surface));
   --switch-border: var(--jv-lavender);
   --switch-idle: var(--jv-purple);
+  --jv-logo-light-display: block;
+  --jv-logo-dark-display: none;
+  --jv-level-tint: 12%;
   --display: var(--font-primary);
   --body: var(--font-primary);
 }
@@ -90,6 +93,9 @@
     --switch-track: var(--jv-background);
     --switch-border: var(--jv-border);
     --switch-idle: var(--jv-text-secondary);
+    --jv-logo-light-display: none;
+    --jv-logo-dark-display: block;
+    --jv-level-tint: 18%;
     --songs: #bd92ff; --rel: #4ccb7c; --mind: #ff7479; --video: #ffa44d; --goals: #74a8ff;
     --on-cat: #150f27;
     --shadow-header: 0 4px 16px rgb(0 0 0 / 30%);
@@ -115,6 +121,9 @@
   --switch-track: var(--jv-background);
   --switch-border: var(--jv-border);
   --switch-idle: var(--jv-text-secondary);
+  --jv-logo-light-display: none;
+  --jv-logo-dark-display: block;
+  --jv-level-tint: 18%;
   --songs: #bd92ff; --rel: #4ccb7c; --mind: #ff7479; --video: #ffa44d; --goals: #74a8ff;
   --on-cat: #150f27;
   --shadow-header: 0 4px 16px rgb(0 0 0 / 30%);
@@ -137,6 +146,8 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 88px; padding-block: 10px; }
 .brand { display: inline-flex; flex: none; align-items: center; margin: 0; padding: 0; background: transparent; }
 .brand img { display: block; width: 104px; height: auto; }
+.brand .brand-logo-light { display: var(--jv-logo-light-display); }
+.brand .brand-logo-dark { display: var(--jv-logo-dark-display); }
 .hero-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding-block: 32px 28px; }
 .hero-heading { min-width: 0; }
 .hero-heading h1::before { content: ""; display: block; width: 36px; height: 5px; border-radius: 3px; background: var(--yellow); margin-bottom: 12px; }
@@ -163,11 +174,13 @@ main { display: flex; flex-direction: column; gap: 24px; padding-top: 0; }
 #app { display: flex; flex-direction: column; gap: 24px; }
 .lead { max-width: 66ch; margin: 12px 0 0; color: var(--muted); }
 .levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
-.level { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-card); text-decoration: none; transition: border-color .18s, transform .18s; }
-.level:hover { border-color: var(--brand); transform: translateY(-3px); }
-.level .age { padding: 6px 12px; border-radius: 10px; background: var(--lavender); color: var(--heading); font-size: 14px; font-weight: 600; }
-.level:nth-child(2) .age { background: var(--warm); }
-.level:nth-child(3) .age { background: var(--calm); }
+.level { --level-color: var(--jv-brand-purple); position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 28px; border: 1px solid color-mix(in srgb, var(--level-color) 25%, var(--line)); border-radius: var(--radius-card); background: color-mix(in srgb, var(--level-color) var(--jv-level-tint), var(--surface)); color: var(--ink); box-shadow: var(--shadow-card); text-decoration: none; transition: border-color .18s, transform .18s; }
+.level[href="#wolf-cubs-0"] { --level-color: var(--jv-brand-green); }
+.level[href="#wolf-cubs-1"] { --level-color: var(--jv-brand-yellow); }
+.level[href="#wolf-cubs-2"] { --level-color: color-mix(in srgb, var(--jv-brand-terracotta) 55%, var(--jv-brand-yellow)); }
+.level[href="#wolves"] { --level-color: var(--jv-brand-terracotta); }
+.level:hover { border-color: var(--level-color); transform: translateY(-3px); }
+.level .age { padding: 6px 12px; border-radius: 10px; background: color-mix(in srgb, var(--level-color) 24%, var(--surface)); color: var(--heading); font-size: 14px; font-weight: 600; }
 .level b { font-size: 22px; line-height: 1.25; font-weight: 700; color: var(--heading); }
 .level span.go { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; margin-top: auto; padding-top: 12px; font-size: 15px; font-weight: 600; color: var(--brand); }
 .level .go::after, .rcard .lk::after { font-size: 20px; line-height: 1; }

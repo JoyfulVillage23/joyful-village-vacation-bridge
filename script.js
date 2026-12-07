@@ -1095,9 +1095,9 @@ var WIZER_BY_LEVEL={
       "u": "https://app.wizer.me/worksheets/IIAF9P-more-school-persuasive-writing-practice"
     },
     "12-27": {
-      "t": "PAST SIMPLE: AFFIRMATIVE & NEGATIVE",
-      "g": "Simple Past (Regular & Negative)",
-      "u": "https://app.wizer.me/category/worksheet/CNX35E-past-simple-affirmative-negative"
+      "t": "Past Simple — Grade 6 English",
+      "g": "Past Simple",
+      "u": "https://app.wizer.me/worksheets/UYV7CZ-past-simple"
     },
     "12-28": {
       "t": "Zero and First Conditional Quiz — Grade 6 English",
@@ -1115,9 +1115,9 @@ var WIZER_BY_LEVEL={
       "u": "https://app.wizer.me/worksheets/PILE3N-prepositions-of-time-in-on-at"
     },
     "12-31": {
-      "t": "Persuasive vs. Argumentative Writing — Grade 6 ELA",
-      "g": "6-Step Argument (Claim & Evidence)",
-      "u": "https://app.wizer.me/worksheets/ANZD20-persuasive-vs.-argumentative-writing"
+      "t": "Fact and Opinion — Grade 4 ELA",
+      "g": "Fact and Opinion",
+      "u": "https://app.wizer.me/worksheets/7AVQBM-fact-and-opinion"
     },
     "1-1": {
       "t": "Simple past tense (was/were, did, regular vs. irregular)",
@@ -1135,14 +1135,14 @@ var WIZER_BY_LEVEL={
       "u": "https://app.wizer.me/worksheets/R1YD0K-past-simple---irregular-verbs-7th-grade"
     },
     "1-4": {
-      "t": "Past Continuous — Grade 6–8 English",
-      "g": "Time Expressions & Past Progressive",
-      "u": "https://app.wizer.me/worksheets/X2IK7Q-past-continuous"
+      "t": "Past Continuous Quiz — Grade 6 English",
+      "g": "Past Continuous",
+      "u": "https://app.wizer.me/preview/FB6UL7"
     },
     "1-5": {
-      "t": "Learn Argumentative Text: Claims, Evidence & Counterargument",
-      "g": "6-Step Argument (Claims & Counterargument)",
-      "u": "https://app.wizer.me/category/ela/17IUY0-argumentative-text"
+      "t": "Pros and cons of using mobile phones (speaking, listening, writing) — Grade 8 English",
+      "g": "Speaking, Listening & Writing",
+      "u": "https://app.wizer.me/worksheets/P65AVX-pros-and-cons-of-using-mobile-phones-speaking-listening-writing"
     },
     "1-6": {
       "t": "Simple Past Tense Regular Verbs — Grade 8 English",
@@ -1391,8 +1391,8 @@ function pad(n){return n<10?"0"+n:""+n}
 function todayKey(){var t=new Date();var y=t.getFullYear(),m=t.getMonth()+1,d=t.getDate();if((y===2026&&m===12)||(y===2027&&m===1))return m+"-"+d;return ""}
 
 function renderLanding(){
-  $("#levels").innerHTML=Object.keys(LEVELS).map(function(id){var L=LEVELS[id];
-    return '<a class="level" href="#'+id+'"><span class="age">'+esc(L.age)+'</span><b>'+esc(L.name)+'</b><span>'+esc(L.blurb)+'</span><span class="go">Abrir calendário</span></a>'}).join("");
+  $("#levels").innerHTML=Object.keys(LEVELS).map(function(id){var L=LEVELS[id],title=id==="wolves"?"Wolves 2 & 3":L.name;
+    return '<a class="level" href="#'+id+'"><b>'+esc(title)+'</b><span>'+esc(L.blurb)+'</span><span class="go">Abrir calendário</span></a>'}).join("");
 }
 function renderTabs(){
   $("#tabs").innerHTML=Object.keys(LEVELS).map(function(id){var L=LEVELS[id];

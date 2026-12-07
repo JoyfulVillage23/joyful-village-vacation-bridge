@@ -15,7 +15,8 @@ Leia integralmente [AGENTS.md](AGENTS.md) e [PROJECT_STATUS.md](PROJECT_STATUS.m
 | `index.html` | Estrutura da interface e carregamento dos arquivos CSS/JavaScript |
 | `styles.css` | Estilos, temas e layout responsivo |
 | `script.js` | Dados de atividades, regras, interface dinâmica, armazenamento e integração |
-| `assets/joyful-village-logo.png` | Logo original transparente usada no cabeçalho |
+| `assets/joyful-village-logo.png` | Logo original transparente do cabeçalho no modo claro |
+| `assets/joyful-village-logo-dark.png` | Logo branca/amarela transparente do cabeçalho no modo escuro |
 | `AGENTS.md` | Instruções permanentes para agentes e desenvolvedores |
 | `PROJECT_STATUS.md` | Progresso, decisões, testes, pendências e retomada |
 | `README.md` | Configuração e execução local |
@@ -31,7 +32,9 @@ O HTML carrega `styles.css` por um link relativo e `script.js` ao final da pági
 
 A apresentação segue o [Brand Kit do Ecossistema Joyful Village](https://docs.google.com/document/d/1qfOejghAovgmW0VAnWj9AlHZBt6zUWSTf6NGMNVcDoI/edit), consultado em 02/12/2026: DM Sans 400/500/600/700, fundo creme, ações roxas, amarelo nos acentos, cards de 28px e botões de 14px de raio. Cores, raios e sombras estão centralizados em `styles.css`; a disposição dos componentes atende ao conteúdo do Vacation Bridge. O guia e sua captura ilustrativa são referências, não um template obrigatório ou manual institucional definitivo.
 
-O tema escuro segue a seção Dark Mode do guia: fundo `#17121F`, cards `#231A30`, superfícies elevadas e cabeçalho `#30233D`, ação `#C39BE8`, hover `#D2B1EF` e foco amarelo `#FCBB0B`. A faixa da marca acompanha o tema. A pedido expresso do usuário, a logo fica diretamente sobre o cabeçalho, sem base clara, filtros ou edição do PNG. Categorias mantêm a relação com a legenda; os estados concluídos têm ajustes de contraste para os números.
+O tema escuro segue a seção Dark Mode do guia: fundo `#17121F`, cards `#231A30`, superfícies elevadas e cabeçalho `#30233D`, ação `#C39BE8`, hover `#D2B1EF` e foco amarelo `#FCBB0B`. A faixa da marca acompanha o tema. A logo original fica no claro; no dark aparece a versão branca/amarela fornecida em 06/12/2026. Ambos os PNGs permanecem originais, com transparência real e sem base própria ou filtros; apenas uma logo fica visível conforme o tema efetivo. Categorias mantêm a relação com a legenda; os estados concluídos têm ajustes de contraste para os números.
+
+Nos cinco cards da tela inicial, fundos e bordas recebem tons suaves das camisetas: verde em Cubs 0, amarelo em Cubs 1, laranja em Cubs 2, vermelho em Wolves e roxo em Advanced. São misturas das cores institucionais com as superfícies existentes, com intensidade própria para claro/escuro. Em 07/12, por solicitação do usuário, as tags acima dos títulos foram retiradas e o card vermelho passou a exibir “Wolves 2 & 3”. Descrições, ordem, cores, destinos e conteúdo das trilhas foram preservados. Os metadados de idade e nomes usados nas abas/resumos continuam iguais; o ajuste de texto é somente na página inicial.
 
 ## Clonar e configurar
 
@@ -77,7 +80,7 @@ O comando Python é uma instrução de execução; sua execução nesta tarefa n
 - Apagamento do progresso local mediante segundo clique de confirmação. Não equivale a apagar dados no servidor.
 - Layout ajustado à largura do aparelho, com textos e campos maiores, botões com altura mínima de 48px e meses empilhados em telas menores. Diálogos aproveitam a largura do celular e mantêm o cabeçalho/fechar visíveis durante a rolagem. As cinco abas usam duas colunas no celular, com a última ocupando a largura inteira.
 - Recursos Digitais em duas colunas com cards quadrados até 600px e três colunas acima disso, preservando títulos, tipos e links.
-- Logo original transparente sobre o cabeçalho creme no claro e escuro no dark, sem base própria atrás da imagem.
+- Logo original transparente no cabeçalho claro; versão branca/amarela transparente exclusivamente no dark, sem base própria atrás das imagens.
 - Interruptor de sol/lua, sem menu, alterna entre claro/escuro por clique, toque ou arraste horizontal. Sem escolha manual salva, acompanha o dispositivo; sem preferência detectável, usa claro. Enter/Espaço alternam e as setas esquerda/direita escolhem claro/escuro; a animação respeita movimento reduzido.
 - A escolha manual fica em `vb-theme`, é independente do progresso e se sincroniza entre abas da mesma origem. Se o armazenamento estiver indisponível, a troca funciona na página atual. Não há opção visual “Sistema”; o comportamento automático é usado quando não existe preferência manual válida.
 - Temas claro/escuro e layouts verificados em Chrome com larguras de 320 a 1920px. Validação em aparelhos físicos, Safari e auditoria completa de acessibilidade permanecem pendentes.
