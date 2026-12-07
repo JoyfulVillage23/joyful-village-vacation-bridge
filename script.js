@@ -1391,8 +1391,8 @@ function pad(n){return n<10?"0"+n:""+n}
 function todayKey(){var t=new Date();var y=t.getFullYear(),m=t.getMonth()+1,d=t.getDate();if((y===2026&&m===12)||(y===2027&&m===1))return m+"-"+d;return ""}
 
 function renderLanding(){
-  $("#levels").innerHTML=Object.keys(LEVELS).map(function(id){var L=LEVELS[id];
-    return '<a class="level" href="#'+id+'"><span class="age">'+esc(L.age)+'</span><b>'+esc(L.name)+'</b><span>'+esc(L.blurb)+'</span><span class="go">Abrir calendário</span></a>'}).join("");
+  $("#levels").innerHTML=Object.keys(LEVELS).map(function(id){var L=LEVELS[id],title=id==="wolves"?"Wolves 2 & 3":L.name;
+    return '<a class="level" href="#'+id+'"><b>'+esc(title)+'</b><span>'+esc(L.blurb)+'</span><span class="go">Abrir calendário</span></a>'}).join("");
 }
 function renderTabs(){
   $("#tabs").innerHTML=Object.keys(LEVELS).map(function(id){var L=LEVELS[id];

@@ -34,7 +34,7 @@ A apresentação segue o [Brand Kit do Ecossistema Joyful Village](https://docs.
 
 O tema escuro segue a seção Dark Mode do guia: fundo `#17121F`, cards `#231A30`, superfícies elevadas e cabeçalho `#30233D`, ação `#C39BE8`, hover `#D2B1EF` e foco amarelo `#FCBB0B`. A faixa da marca acompanha o tema. A logo original fica no claro; no dark aparece a versão branca/amarela fornecida em 06/12/2026. Ambos os PNGs permanecem originais, com transparência real e sem base própria ou filtros; apenas uma logo fica visível conforme o tema efetivo. Categorias mantêm a relação com a legenda; os estados concluídos têm ajustes de contraste para os números.
 
-Nos cinco cards da tela inicial, fundos/bordas/tags recebem tons suaves das camisetas: verde em Cubs 0, amarelo em Cubs 1, laranja em Cubs 2, vermelho em Wolves e roxo em Advanced. São misturas das cores institucionais com as superfícies existentes, com intensidade própria para claro/escuro. O ensaio preserva todos os textos e tags atuais, ordem, destinos, tamanhos e conteúdo das trilhas, conforme esclarecimento do usuário. As demais áreas do site mantêm a apresentação anterior.
+Nos cinco cards da tela inicial, fundos e bordas recebem tons suaves das camisetas: verde em Cubs 0, amarelo em Cubs 1, laranja em Cubs 2, vermelho em Wolves e roxo em Advanced. São misturas das cores institucionais com as superfícies existentes, com intensidade própria para claro/escuro. Em 07/12, por solicitação do usuário, as tags acima dos títulos foram retiradas e o card vermelho passou a exibir “Wolves 2 & 3”. Descrições, ordem, cores, destinos e conteúdo das trilhas foram preservados. Os metadados de idade e nomes usados nas abas/resumos continuam iguais; o ajuste de texto é somente na página inicial.
 
 ## Clonar e configurar
 

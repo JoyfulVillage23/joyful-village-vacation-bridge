@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-07 03:48:38 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-07 15:15:16 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD no início da tarefa atual | `b5e3b2d204d0c961b1fdc6862b1f4a33f9271377` — desenvolvimento alinhado ao remoto após fetch |
-| Fase atual | Sincronização com GitHub confirmada; desenvolvimento 3 commits à frente e nenhum atrás da main, PR visual adiado |
+| HEAD no início da tarefa atual | `bae9258dee3fc006b16917b1305dae86fb436f2a` — desenvolvimento alinhado ao remoto após fetch |
+| Fase atual | Cards iniciais sem tags superiores e com título Wolves 2 & 3; alteração local conferida, PR visual continua adiado |
 
 ## Resumo executivo
 
@@ -473,6 +473,17 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Executado `git push origin desenvolvimento-henrique`, sem force: retorno `Everything up-to-date`, exit code 0. Não havia commits restantes para transferir. GitHub já contém o CNAME e o histórico incorporado, além do ensaio visual e seu registro documental. Os três commits exclusivos do desenvolvimento em relação à main são o visual, o merge de sincronização e o documental; nenhum commit da main falta agora.
 - Conferidos branch/remoto, referências, ancestrais, status e `git diff --check`; nenhuma alteração na aplicação ou novo teste funcional necessário. Nenhum PR, merge na main, alteração de DNS ou deploy executado. Somente este registro atualizado após a confirmação, sem novo commit/push documental. Mensagem sugerida: `docs: confirma sincronizacao remota da branch de desenvolvimento`.
 
+### Remoção das tags e título Wolves 2 & 3 na página inicial — 2026-12-07
+
+- Pedido expresso: retirar as idades acima dos títulos da página principal e trocar “Wolves” por “Wolves 2 & 3” no card vermelho. Substitui, nesse escopo, a instrução de 06/12 de preservar todas as tags/textos do ensaio de cores. As cinco tags superiores foram retiradas; nenhum novo rótulo foi acrescentado.
+- Início: AGENTS/status lidos, branch `desenvolvimento-henrique`, árvore limpa e remoto oficial. Fetch concluído; HEAD/desenvolvimento remoto em `bae9258dee3fc006b16917b1305dae86fb436f2a`, comparação `0 0`. Desenvolvimento/main `4 0`, main mantida em `ff1db20`. Nenhuma integração Git necessária ou executada.
+- Mudança do cliente restrita a `renderLanding()` em `script.js`: deixa de renderizar o span da tag e aplica o título solicitado somente ao card `#wolves`. Metadados de nomes/idades de LEVELS, abas, cabeçalho e resumo mantidos; descrições, ordem, destinos, cores, regras e armazenamento preservados. Comparação com HEAD removendo apenas a função alterada confirmou restante do JavaScript idêntico, normalizados finais de linha. HTML/CSS/CNAME sem diferenças de conteúdo no Git, ambas as logos byte a byte intactas. A primeira comparação binária de texto sinalizou CRLF do checkout versus LF do blob; conferência corrigida normalizando finais de linha, sem mudança adicional na aplicação.
+- AGENTS atualizado para refletir a instrução nova, preservando a decisão anterior como histórico; README descreve os cards atuais. Sem mudanças de configuração, dados de alunos ou integração Apps Script.
+- Taste Skill 2.5.1 localizada em caminho com diretório `taste-skill` adicional ao catálogo, após busca do caminho inicialmente inexistente; lida com referências de sistema/cards/gate. Usado somente o capturador oficial da skill, sequencialmente, para HTTP local com Chrome headless e perfis temporários limpos. Pedido restrito a texto/tags; nenhum template, nova paleta, animação ou dependência incorporado.
+- Capturas de desktop 1440×900 e celular 390px (imagem completa 390×1540), ambas no dark efetivo do dispositivo, inspecionadas: cinco cards, ausência das tags, título correto no vermelho e textos dentro dos cards, sem cortes horizontais visíveis. Arquivos em `.tmp/landing-2026-12-07/`, ignorados pelo Git. Não foram cadastrados alunos nem acionada integração online; perfil novo abre a seleção, sem sessão salva.
+- `node --check script.js`, comparação estática do escopo, revisão do diff e `git diff --check` aprovados. Gate da skill retornou `GATE: OFF (no build active)`; não representa aprovação do checklist global nem foi reiniciado para ampliar o escopo. Navegadores/servidores próprios encerrados. Limites: emulação Chrome em duas larguras, sem rodada adicional do claro, interação online, aparelho físico/Safari ou auditoria completa de acessibilidade; CSS/temas não modificados.
+- Alterados JavaScript, AGENTS, README e este status. Sem commit/push, abertura de PR, merge na main ou deploy. O adiamento do PR visual continua válido; a tarefa atual não autoriza publicação. Commit sugerido: `style: remove tags dos cards iniciais e renomeia Wolves 2 e 3`.
+
 ## Próximas tarefas
 
 
@@ -503,12 +514,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** executar o push autorizado exclusivamente para desenvolvimento e confirmar a sincronização com GitHub.
-- **Estado da entrega:** push executado com sucesso, retorno `Everything up-to-date`; merge `6bbda3b` e documentação já estavam no remoto em `b5e3b2d`. Desenvolvimento sincronizado com o clone e sem commits da main faltando; ensaio visual preservado. Somente este novo registro continua local, sem commit. Sem PR visual, merge na main ou deploy.
+- **Última tarefa:** retirar as tags superiores dos cards iniciais e exibir “Wolves 2 & 3” no card vermelho.
+- **Estado da entrega:** renderLanding atualizado e capturas desktop/mobile dark conferidas; sintaxe, diff e preservação do restante do cliente aprovados. JavaScript, AGENTS, README e este status modificados localmente, sem commit/push. Sem PR visual, merge na main ou deploy.
 - **Concluído:** governança, análises e testes anteriores; leitura do brand kit e repaginação visual com validação local, conforme os resultados e limites registrados acima.
-- **Ainda precisa ser feito:** PR visual continua adiado; não há pendência de envio do merge ou sincronização dos commits atuais. Este registro posterior à confirmação permanece sem commit. A nova API já está na main após PR #4, mas deploy real não foi verificado. DNS/HTTPS, integração online, B09/separador anterior, Wizer e validações em celular físico/Safari/acessibilidade continuam pendentes, sem correções automáticas; ID adiado.
+- **Ainda precisa ser feito:** revisão/commit/push autorizados do ajuste dos cards e documentação; PR visual continua adiado. Não há pendência de sincronização do merge anterior. A nova API já está na main após PR #4, mas deploy real não foi verificado. DNS/HTTPS, integração online, B09/separador anterior, Wizer e validações em celular físico/Safari/acessibilidade continuam pendentes, sem correções automáticas; ID adiado.
 - **Bloqueios:** falta de identificação da implantação/planilha/ambiente de teste limita validação online. Publicação e alterações no servidor/infraestrutura dependem de autorização própria e alinhamento com a autora; backup antes de mudanças no servidor/dados. Sem bloqueio para trabalho local solicitado.
-- **Próxima ação recomendada:** aguardar a próxima tarefa, mantendo PR visual adiado e sem alterar a main. Commit sugerido para este registro documental: `docs: confirma sincronizacao remota da branch de desenvolvimento`.
-- **Git no momento desta atualização:** HEAD e desenvolvimento remoto em `b5e3b2d204d0c961b1fdc6862b1f4a33f9271377`, comparação `0 0`; main remota `ff1db20`, desenvolvimento/main `3 0`. Somente este status modificado após confirmar o push, sem commit; aplicação intacta, nenhuma publicação executada.
-- **Continuidade em outro computador:** desenvolvimento remoto contém até `b5e3b2d`, incluindo CNAME, merge e registros anteriores. Somente este registro de confirmação permanece local. Relatórios/roteiros/capturas ignorados exigem transferência separada; manter HTML/CSS/JavaScript e as duas logos em `assets/`. Progresso do navegador não acompanha o Git.
+- **Próxima ação recomendada:** aguardar orientação para revisão/publicação, mantendo o PR visual adiado e sem alterar a main. Commit sugerido: `style: remove tags dos cards iniciais e renomeia Wolves 2 e 3`.
+- **Git no momento desta atualização:** HEAD/desenvolvimento remoto em `bae9258dee3fc006b16917b1305dae86fb436f2a`, comparação `0 0` após fetch; main remota `ff1db20`, desenvolvimento/main `4 0`. Quatro arquivos modificados localmente, sem commit/push; nenhuma publicação executada.
+- **Continuidade em outro computador:** desenvolvimento remoto contém até `bae9258`, incluindo CNAME, merge, ensaio visual e registros anteriores. O ajuste de tags/título desta tarefa ainda está somente neste computador. Capturas ignoradas exigem transferência separada; manter HTML/CSS/JavaScript e as duas logos em `assets/`. Progresso do navegador não acompanha o Git.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
