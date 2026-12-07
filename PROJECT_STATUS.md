@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-06 02:15:36 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-07 03:45:08 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD no início da tarefa atual | `f3d099688b9090fb6fe0d11fd28f0e9aed1747eb` — desenvolvimento alinhado ao remoto após fetch |
-| Fase atual | Ensaio visual local: logo transparente exclusiva do dark e cores suaves nos cinco cards iniciais, com estrutura/textos/regras preservados |
+| HEAD no início da tarefa atual | `fb12d82e7fe42a041f4528b2deecc87a7f7e7e33` — desenvolvimento alinhado ao remoto após fetch |
+| Fase atual | Main integrada localmente ao desenvolvimento; mudanças visuais preservadas, push do merge e PR visual ainda não executados |
 
 ## Resumo executivo
 
@@ -444,6 +444,28 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - `node --check script.js`, `git diff --check`, revisão dos diffs, links locais da documentação/galeria, integridade dos PNGs e ausência de mudanças no script/logo clara conferidos no encerramento. Limites: emulação Chrome, sem aparelho físico/Safari, auditoria completa de acessibilidade ou integração real. B01–B03/B05–B09 e demais pendências funcionais continuam fora do escopo.
 - Alterados HTML, CSS, AGENTS, README e este status, mais o novo PNG dark. Sem commit, push, merge na main ou deploy. Commit sugerido: `style: aplica logo dark transparente e cores suaves nos cards iniciais`.
 
+### Comparação “1 ahead / 3 behind” sem abrir PR — 2026-12-07
+
+- Usuário pediu explicar o contador do GitHub e as pendências, explicitando que não quer abrir PR das mudanças visuais agora. Consulta de diagnóstico/documentação, sem autorização de integração ou publicação.
+- Branch `desenvolvimento-henrique`, árvore inicialmente limpa e remoto oficial. Fetch concluído. HEAD e desenvolvimento remoto coincidem em `fb12d82e7fe42a041f4528b2deecc87a7f7e7e33` (`0 0`); nenhuma alteração local ou commit sem push encontrado no início. A tarefa visual anterior já estava commitada e enviada, observada no Git, sem execução de commit/push pelo agente.
+- Desenvolvimento remoto comparado à main remota: `1 3`. Único commit exclusivo do desenvolvimento: `fb12d82`, logo dark/cores dos cards. Exclusivos da main: `615cde9` (merge PR #3), `5dd6f22` (merge PR #4) e `ff1db20` (`Create CNAME`). Main em `ff1db208bcacadff21a45a31b1f5ba671aef8fd4`. Os merges registram integrações anteriores e não significam duas correções funcionais novas faltando.
+- Evidência de conteúdo: `git diff --stat f3d0996 5dd6f22` vazio; `git diff --name-status f3d0996 origin/main` retorna apenas `A CNAME`. O arquivo contém `vacationbridge.joyful.com.br`; esse é o único conteúdo acrescentado pela main desde a base comum das mudanças visuais. HTML/CSS/logo da main ainda são os anteriores ao ensaio; as demais diferenças documentais refletem o próprio commit visual. Não interpretar um `D` no diff desenvolvimento → main como exclusão local da logo.
+- O contador compara branches do GitHub, não clone local/remoto da mesma branch. Atualizar futuramente desenvolvimento com a main pode trazer CNAME/histórico sem enviar o ensaio visual para main, mas, como os históricos divergem, não seria fast-forward. Nenhum merge, rebase, cherry-pick, descarte ou troca de branch executado; PR não aberto. Um pull da própria branch não incorpora automaticamente a main.
+- `CNAME` no repositório não comprova DNS, HTTPS ou disponibilidade do site. Permanecem pendentes de validação a configuração real do domínio e o fluxo online no servidor atual/ambiente combinado; nenhum acesso ao Apps Script ou dado de aluno nesta consulta. Não há migração de dados de famílias planejada: o usuário informou que ainda não existem dados de uso e pretende definir o domínio antes de divulgar.
+- Verificações: status/branch/remoto, fetch, comparação de commits, grafo, estatísticas e diff de conteúdo; referência oficial [Comparing commits — GitHub](https://docs.github.com/en/pull-requests/how-tos/commit-changes/comparing-commits). Revisão documental, `git diff --check` e ausência de mudanças na aplicação conferidos no encerramento. Sem novos testes funcionais, pois somente este status foi editado. Sem commit/push, PR, merge ou deploy.
+- Commit sugerido para este registro: `docs: registra comparacao entre desenvolvimento e main`.
+
+### Sincronização local da main para desenvolvimento — 2026-12-07
+
+- Após o diagnóstico anterior, usuário pediu executar a sincronização. Realizada integração da main somente em `desenvolvimento-henrique`, mantendo o PR visual adiado; main não alterada. O pedido foi tratado como autorização da integração local e do commit necessário ao merge. Não foi realizado push.
+- Nova conferência/fetch: HEAD e desenvolvimento remoto em `fb12d82`, main em `ff1db20`, comparação `1 3`, sem mudanças remotas desde a consulta anterior. Único trabalho local pendente: este status, do diagnóstico anterior; índice inicialmente vazio. Cópia de segurança em `.tmp/sync-main-2026-12-07/PROJECT_STATUS.before.md`, ignorada pelo Git.
+- Prévia com `git merge-tree --write-tree HEAD origin/main` sem conflitos; comparação da árvore prevista com HEAD mostrou apenas adição de CNAME. Apresentado o diagnóstico antes de integrar. Executado `git merge --no-commit --no-ff origin/main`; integração automática sem conflitos, preservando byte a byte o status local pendente. Nenhum stash, descarte, reset, rebase ou troca de branch.
+- Antes do commit, índice conferido: somente CNAME. Conteúdo `vacationbridge.joyful.com.br` confirmado. `git diff --cached --check` e `node --check script.js` aprovados; comparação com `fb12d82` confirmou aplicação, JavaScript, CSS, logos, README, AGENTS e `.gitignore` intactos. Árvore preparada igual à prevista: `61e57f9fd1b396c218639ae35054cb13c8dd5841`.
+- Commit de merge local criado: `6bbda3b1931c654e018d813f1093bbb75f5a3aa8` — `merge: sincroniza main em desenvolvimento-henrique`, com pais `fb12d82` e `ff1db20`. Nenhuma alteração documental pendente foi incluída nesse commit; o diagnóstico anterior foi preservado e este registro acrescentado depois.
+- Estado dos commits após integração: `HEAD...origin/main` = `2 0` (ensaio visual e merge exclusivos do desenvolvimento local); `HEAD...origin/desenvolvimento-henrique` = `4 0` (os três commits recebidos da main mais o novo merge ainda não estão nessa referência remota). A página GitHub continua mostrando `1 ahead / 3 behind` até envio autorizado da branch de desenvolvimento.
+- Verificação final: main remota mantida em `ff1db20`, conteúdo do merge somente CNAME, nenhuma entrada de conflito, ausência de mudanças funcionais e `git diff --check`/formatação documental aprovados. Não há motivo para repetir testes de navegador, pois os arquivos da aplicação são idênticos ao commit visual já testado. Nenhum PR, alteração de DNS, chamada ao Apps Script ou deploy realizado.
+- Pendência: push exclusivamente de `desenvolvimento-henrique` para refletir essa integração no GitHub, conforme autorização aplicável; este status continua local e sem commit. Mensagem sugerida para o registro documental: `docs: registra sincronizacao local da main no desenvolvimento`.
+
 ## Próximas tarefas
 
 
@@ -474,12 +496,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** ensaio visual da logo transparente exclusiva do dark e cores suaves dos cinco cards iniciais, preservando textos/tags e regras conforme esclarecimento do usuário.
-- **Estado da entrega:** HTML/CSS e novo PNG prontos localmente, com documentação atualizada; JavaScript e logo clara originais intactos. Doze cenários focados e dez navegações aprovados; contraste mínimo 4,91:1. Comparativo local em `.local/visual-2026-12-06/ABRIR-COMPARATIVO.html`; limites do checklist amplo registrados em `VERIFICACAO.txt`. Sem commit/push/merge/deploy.
+- **Última tarefa:** executar sincronização local da main para desenvolvimento, preservando o ensaio visual e o registro documental pendente.
+- **Estado da entrega:** merge local `6bbda3b` concluído sem conflitos; CNAME adicionado, HTML/CSS/JavaScript/logos e regras intactos. Status local anterior preservado e atualizado, sem commit. Nenhum push, PR visual, merge na main ou deploy realizado. Comparativo visual anterior continua local em `.local/visual-2026-12-06/`.
 - **Concluído:** governança, análises e testes anteriores; leitura do brand kit e repaginação visual com validação local, conforme os resultados e limites registrados acima.
-- **Ainda precisa ser feito:** avaliar o ensaio visual antes de eventual commit/push/PR autorizado; conferir publicação da nova referência API já commitada em `f3d0996`, sem presumir deploy. Validar integração em ambiente designado e configurar domínio/HTTPS antes de divulgar. Autora implantou nova versão segundo o usuário, mas conteúdo/correção de B09 e do separador anterior ainda não foram verificados. Disponibilidade de Wizer, celular físico/Safari e acessibilidade pendentes. B01–B03/B05–B06 e colisões residuais B08 continuam; ID único adiado.
+- **Ainda precisa ser feito:** enviar o merge local para desenvolvimento remoto quando autorizado; registrar/enviar este status mediante autorização própria. PR visual continua adiado. CNAME/histórico da main já recebidos localmente; a nova API já está na main após PR #4, mas deploy real não foi verificado. DNS/HTTPS, integração online, B09/separador anterior, Wizer e validações em celular físico/Safari/acessibilidade continuam pendentes, sem correções automáticas; ID adiado.
 - **Bloqueios:** falta de identificação da implantação/planilha/ambiente de teste limita validação online. Publicação e alterações no servidor/infraestrutura dependem de autorização própria e alinhamento com a autora; backup antes de mudanças no servidor/dados. Sem bloqueio para trabalho local solicitado.
-- **Próxima ação recomendada:** aguardar avaliação do usuário sobre a logo e as cores, sem alterar estrutura, textos, tags ou regras. Commit sugerido: `style: aplica logo dark transparente e cores suaves nos cards iniciais`. Publicação e outras pendências continuam dependendo de solicitação própria.
-- **Git no momento desta atualização:** HEAD `f3d099688b9090fb6fe0d11fd28f0e9aed1747eb`; desenvolvimento alinhado ao remoto após fetch (`0 0`). Cinco arquivos rastreados modificados e um PNG novo não rastreado; `script.js` intacto. Main não integrada e publicação não verificada nesta tarefa. Sem commit/push; revalidar na próxima sessão.
-- **Continuidade em outro computador:** desenvolvimento remoto contém até `f3d0996`, incluindo a troca anterior de endpoint. Este ensaio visual permanece somente neste computador até commit/push autorizados. Relatórios/roteiros/capturas ignorados exigem transferência separada; manter HTML/CSS/JavaScript e as duas logos em `assets/`. Progresso do navegador não acompanha o Git.
+- **Próxima ação recomendada:** concluir envio autorizado somente para a branch de desenvolvimento, mantendo PR visual adiado e sem alterar a main. Commit sugerido para este registro documental: `docs: registra sincronizacao local da main no desenvolvimento`.
+- **Git no momento desta atualização:** HEAD `6bbda3b1931c654e018d813f1093bbb75f5a3aa8`; desenvolvimento remoto ainda `fb12d82`; main remota `ff1db20`. Local/main `2 0`; local/desenvolvimento remoto `4 0`. Somente este status modificado, sem commit; merge local ainda sem push, nenhuma publicação.
+- **Continuidade em outro computador:** remoto de desenvolvimento permanece em `fb12d82` até envio do merge autorizado. CNAME e histórico da main já existem neste clone via `6bbda3b`; este registro também permanece local. Relatórios/roteiros/capturas ignorados exigem transferência separada; manter HTML/CSS/JavaScript e as duas logos em `assets/`. Progresso do navegador não acompanha o Git.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
