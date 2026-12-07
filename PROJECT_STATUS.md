@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-07 15:15:16 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-07 17:02:08 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD no início da tarefa atual | `bae9258dee3fc006b16917b1305dae86fb436f2a` — desenvolvimento alinhado ao remoto após fetch |
-| Fase atual | Cards iniciais sem tags superiores e com título Wolves 2 & 3; alteração local conferida, PR visual continua adiado |
+| HEAD no início da tarefa atual | `a25a55a003dba784d98de7b8cbc18312972c3f6a` — desenvolvimento alinhado ao remoto após fetch |
+| Fase atual | Quatro atividades Wizer.me de Advanced revisadas localmente; integração futura conjunta com os ajustes visuais |
 
 ## Resumo executivo
 
@@ -484,6 +484,15 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - `node --check script.js`, comparação estática do escopo, revisão do diff e `git diff --check` aprovados. Gate da skill retornou `GATE: OFF (no build active)`; não representa aprovação do checklist global nem foi reiniciado para ampliar o escopo. Navegadores/servidores próprios encerrados. Limites: emulação Chrome em duas larguras, sem rodada adicional do claro, interação online, aparelho físico/Safari ou auditoria completa de acessibilidade; CSS/temas não modificados.
 - Alterados JavaScript, AGENTS, README e este status. Sem commit/push, abertura de PR, merge na main ou deploy. O adiamento do PR visual continua válido; a tarefa atual não autoriza publicação. Commit sugerido: `style: remove tags dos cards iniciais e renomeia Wolves 2 e 3`.
 
+### Troca de quatro atividades Wizer.me de Advanced — 2026-12-07
+
+- Usuário encaminhou revisão do JV e pediu executar na própria branch, para integrar depois junto às demais mudanças. Nenhuma autorização de edição direta/merge na main, commit, push ou deploy. Início com árvore limpa na `desenvolvimento-henrique`, remoto oficial. Fetch concluído; desenvolvimento local/remoto `0 0` em `a25a55a003dba784d98de7b8cbc18312972c3f6a`. O ajuste anterior de cards já estava commitado/enviado, observado no Git; foi preservado.
+- Alterados somente quatro registros de `WIZER_BY_LEVEL.advanced`, com URLs exatas fornecidas e títulos/temas coerentes com as novas atividades: `12-27` Past Simple — Grade 6 English (UYV7CZ); `12-31` Fact and Opinion — Grade 4 ELA (7AVQBM); `1-4` Past Continuous Quiz — Grade 6 English (FB6UL7); `1-5` Pros and cons of using mobile phones (speaking, listening, writing) — Grade 8 English (P65AVX). Mantido o caminho `/preview/FB6UL7` de 04/01, sem substituí-lo por worksheet. Fonte dessas quatro revisões é a mensagem do usuário, que atualiza os registros correspondentes do guia anterior.
+- Verificação local em Node/VM: quatro objetos comparados com os valores fornecidos, URLs HTTPS no host Wizer, cinco níveis com 40 entradas cada e os demais 196 registros idênticos a HEAD. Removendo somente o bloco de dados na comparação, todo o restante do JavaScript é idêntico à base. Calendário, obrigatória índice 30/pontos, extras, armazenamento, endpoint, aparência e navegação preservados. `node --check script.js`, revisão do diff e `git diff --check` aprovados.
+- A primeira conferência por stdin no PowerShell converteu o travessão do valor esperado em `?`; o arquivo UTF-8 estava correto. Reexecutada com escape Unicode no valor esperado, sem qualquer ajuste adicional na aplicação, e todas as verificações passaram. Sem novo roteiro/suíte versionado ou dependência.
+- Zero chamadas externas, cadastros ou alteração de Apps Script/planilha. Não foram verificadas disponibilidade, exigências de login ou conteúdo efetivo dos quatro endereços no Wizer.me; títulos foram os enviados pelo usuário. Sem novos testes de navegador, pois o escopo altera dados de links/textos e preserva a renderização existente.
+- Atualizados somente `script.js` e este status; alterações ainda locais, sem commit/push, PR, merge ou deploy. Integração conjunta com as mudanças visuais continua para decisão posterior. Commit sugerido: `fix: atualiza quatro atividades Wizer de Advanced`.
+
 ## Próximas tarefas
 
 
@@ -514,12 +523,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** retirar as tags superiores dos cards iniciais e exibir “Wolves 2 & 3” no card vermelho.
-- **Estado da entrega:** renderLanding atualizado e capturas desktop/mobile dark conferidas; sintaxe, diff e preservação do restante do cliente aprovados. JavaScript, AGENTS, README e este status modificados localmente, sem commit/push. Sem PR visual, merge na main ou deploy.
+- **Última tarefa:** atualizar quatro atividades Wizer.me de Advanced em 27/12, 31/12, 04/01 e 05/01, na branch de desenvolvimento.
+- **Estado da entrega:** quatro URLs, títulos e temas atualizados; objetos conferidos, demais 196 registros/restante do JavaScript preservados, sintaxe e diff aprovados. JavaScript e este status modificados localmente, sem commit/push. Ajuste anterior dos cards já está no remoto em `a25a55a`; nenhuma integração na main ou publicação nesta tarefa.
 - **Concluído:** governança, análises e testes anteriores; leitura do brand kit e repaginação visual com validação local, conforme os resultados e limites registrados acima.
-- **Ainda precisa ser feito:** revisão/commit/push autorizados do ajuste dos cards e documentação; PR visual continua adiado. Não há pendência de sincronização do merge anterior. A nova API já está na main após PR #4, mas deploy real não foi verificado. DNS/HTTPS, integração online, B09/separador anterior, Wizer e validações em celular físico/Safari/acessibilidade continuam pendentes, sem correções automáticas; ID adiado.
+- **Ainda precisa ser feito:** revisão/commit/push autorizados das quatro atividades e documentação; PR conjunto com mudanças visuais fica para decisão posterior. Não há pendência de sincronização do merge anterior. A nova API já está na main após PR #4, mas deploy real não foi verificado. Disponibilidade/login/conteúdo dos novos links, DNS/HTTPS, integração online, B09/separador anterior e validações em celular físico/Safari/acessibilidade continuam pendentes, sem correções automáticas; ID adiado.
 - **Bloqueios:** falta de identificação da implantação/planilha/ambiente de teste limita validação online. Publicação e alterações no servidor/infraestrutura dependem de autorização própria e alinhamento com a autora; backup antes de mudanças no servidor/dados. Sem bloqueio para trabalho local solicitado.
-- **Próxima ação recomendada:** aguardar orientação para revisão/publicação, mantendo o PR visual adiado e sem alterar a main. Commit sugerido: `style: remove tags dos cards iniciais e renomeia Wolves 2 e 3`.
-- **Git no momento desta atualização:** HEAD/desenvolvimento remoto em `bae9258dee3fc006b16917b1305dae86fb436f2a`, comparação `0 0` após fetch; main remota `ff1db20`, desenvolvimento/main `4 0`. Quatro arquivos modificados localmente, sem commit/push; nenhuma publicação executada.
-- **Continuidade em outro computador:** desenvolvimento remoto contém até `bae9258`, incluindo CNAME, merge, ensaio visual e registros anteriores. O ajuste de tags/título desta tarefa ainda está somente neste computador. Capturas ignoradas exigem transferência separada; manter HTML/CSS/JavaScript e as duas logos em `assets/`. Progresso do navegador não acompanha o Git.
+- **Próxima ação recomendada:** aguardar orientação para revisão/envio e futura integração conjunta, sem alterar a main automaticamente. Commit sugerido: `fix: atualiza quatro atividades Wizer de Advanced`.
+- **Git no momento desta atualização:** HEAD/desenvolvimento remoto em `a25a55a003dba784d98de7b8cbc18312972c3f6a`, comparação `0 0` após fetch. JavaScript e status modificados localmente, sem commit/push; nenhuma publicação executada.
+- **Continuidade em outro computador:** desenvolvimento remoto contém até `a25a55a`, incluindo o ajuste de tags/título e mudanças anteriores. As quatro novas atividades desta tarefa ainda estão somente neste computador. Capturas ignoradas exigem transferência separada; manter HTML/CSS/JavaScript e as duas logos em `assets/`. Progresso do navegador não acompanha o Git.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
