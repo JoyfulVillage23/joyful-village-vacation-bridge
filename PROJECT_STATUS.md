@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-07 17:02:08 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-10 13:59:41 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD no início da tarefa atual | `a25a55a003dba784d98de7b8cbc18312972c3f6a` — desenvolvimento alinhado ao remoto após fetch |
-| Fase atual | Quatro atividades Wizer.me de Advanced revisadas localmente; integração futura conjunta com os ajustes visuais |
+| HEAD no início da tarefa atual | `6ddc9a5967a2cc153f277ebcf71337b926466533` — desenvolvimento alinhado ao remoto após fetch |
+| Fase atual | Orientação sobre liberar os cinco níveis atuais e acrescentar Cubbies depois, preservando cadastros; sem implementação do novo nível |
 
 ## Resumo executivo
 
@@ -493,6 +493,17 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Zero chamadas externas, cadastros ou alteração de Apps Script/planilha. Não foram verificadas disponibilidade, exigências de login ou conteúdo efetivo dos quatro endereços no Wizer.me; títulos foram os enviados pelo usuário. Sem novos testes de navegador, pois o escopo altera dados de links/textos e preserva a renderização existente.
 - Atualizados somente `script.js` e este status; alterações ainda locais, sem commit/push, PR, merge ou deploy. Integração conjunta com as mudanças visuais continua para decisão posterior. Commit sugerido: `fix: atualiza quatro atividades Wizer de Advanced`.
 
+### Cadastros atuais e inclusão futura de Cubbies — 2026-12-10
+
+- Usuário perguntou se pode enviar o link às famílias dos níveis atuais para cadastro enquanto Cubbies é desenvolvido na sua branch, e se a publicação posterior afetaria esses registros. Esclareceu que famílias de Cubbies ainda não estão incluídas no sistema; a intenção é acrescentar esse nível para permitir sua participação. Não há migração de cadastros Cubbies de outro nível prevista nesse cenário. Consulta de impacto, sem solicitação de implementar o nível ou publicar mudanças.
+- Estado conferido: `desenvolvimento-henrique`, árvore inicialmente limpa e remoto oficial. Fetch concluído; HEAD/desenvolvimento remoto em `6ddc9a5967a2cc153f277ebcf71337b926466533`, comparação `0 0`. Main em `96d7586e7038aab6d70e0d7369b30c22d8b1ec77` (merge PR #5); comparação desenvolvimento/main `0 1`, com conteúdo de todos os arquivos idêntico. Logo, cards e quatro revisões de Advanced já estão no conteúdo da main; implantação efetiva do site não foi consultada. Nenhuma branch integrada automaticamente nesta consulta.
+- Inspecionados `skey`, `load`, `rawSave`, `enter`, `push` e `resume`: armazenamento local separado por `vb2026-<nível>`; cadastro online enviado ao Apps Script com nível/nome/teacher/sessão/PIN; retorno do servidor mesclado aos dias locais. Cliente ainda contém somente os cinco níveis existentes, sem Cubbies. A lógica do servidor recebido usa planilha vinculada e abas por nível; o código efetivamente publicado continua sem leitura/validação nesta consulta.
+- Adicionar um sexto nível é compatível com a preservação dos atuais se a alteração for aditiva: identificador/chave próprios para Cubbies, sem renomear os cinco IDs/chaves existentes ou reinterpretar datas/índices de atividades/estado já salvos. Manter mesma planilha, abas/registros existentes, identidade e regras atuais. Merge/publicação do cliente, por si só, não migra nem apaga dados; o impacto depende do código integrado. Não garantir preservação sem revisar e testar a implementação futura.
+- Será necessário conferir/ampliar o suporte do Apps Script para o novo nível; merge no GitHub não atualiza `Code.gs`. A versão nova do servidor deve continuar aceitando os cinco níveis, inclusive clientes antigos ainda abertos, e ser coordenada com a publicação do cliente. Não excluir/recriar abas existentes para acrescentar Cubbies. Antes de mudanças no servidor/planilha, alinhar com a autora e fazer backup; validar em ambiente combinado a recuperação de um cadastro anterior e a criação de um novo Cubbies.
+- Manter o domínio HTTPS definitivo e as chaves locais para conservar acesso ao progresso no mesmo navegador. O cadastro deve ter confirmação de salvamento online; apenas preencher campos não comprova registro no servidor. A liberação às famílias atuais pressupõe o fluxo online validado na implantação atual; os testes anteriores simulados não substituem essa conferência.
+- Referências primárias: [localStorage e origem — MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) e [implantações independentes do Apps Script](https://developers.google.com/apps-script/concepts/deployments). Verificações desta consulta foram leitura de código/documentação, fetch, comparações Git e revisão documental/`git diff --check`. Sem testes funcionais novos, leitura de dados de famílias, chamadas ao Apps Script ou alterações no cliente/servidor. Somente este status editado, sem commit/push, merge, criação de Cubbies ou deploy.
+- Commit sugerido: `docs: registra cuidados para incluir Cubbies com cadastros ativos`.
+
 ## Próximas tarefas
 
 
@@ -523,12 +534,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** atualizar quatro atividades Wizer.me de Advanced em 27/12, 31/12, 04/01 e 05/01, na branch de desenvolvimento.
-- **Estado da entrega:** quatro URLs, títulos e temas atualizados; objetos conferidos, demais 196 registros/restante do JavaScript preservados, sintaxe e diff aprovados. JavaScript e este status modificados localmente, sem commit/push. Ajuste anterior dos cards já está no remoto em `a25a55a`; nenhuma integração na main ou publicação nesta tarefa.
+- **Última tarefa:** orientar sobre liberar cadastros nos cinco níveis existentes e incluir Cubbies posteriormente, preservando os registros atuais.
+- **Estado da entrega:** consulta/documentação apenas. Cubbies ainda não implementado e famílias desse nível ainda não incluídas, conforme o usuário. Explicadas as condições de compatibilidade no cliente/Apps Script e os testes/backup antes da atualização. Mudanças anteriores já no conteúdo da main após PR #5, sem confirmação de deploy. Somente este status alterado agora, sem commit/push/merge/deploy.
 - **Concluído:** governança, análises e testes anteriores; leitura do brand kit e repaginação visual com validação local, conforme os resultados e limites registrados acima.
-- **Ainda precisa ser feito:** revisão/commit/push autorizados das quatro atividades e documentação; PR conjunto com mudanças visuais fica para decisão posterior. Não há pendência de sincronização do merge anterior. A nova API já está na main após PR #4, mas deploy real não foi verificado. Disponibilidade/login/conteúdo dos novos links, DNS/HTTPS, integração online, B09/separador anterior e validações em celular físico/Safari/acessibilidade continuam pendentes, sem correções automáticas; ID adiado.
+- **Ainda precisa ser feito:** validar cadastro/salvamento/reentrada no domínio e servidor atuais antes da divulgação. Se o usuário solicitar implementar Cubbies, revisar os requisitos e acrescentá-lo de forma aditiva no cliente/servidor, com backup e testes de preservação dos cinco níveis existentes. Quatro revisões de Advanced e mudanças visuais já estão na main após PR #5, sem publicação verificada. Disponibilidade/login/conteúdo dos links, DNS/HTTPS, B09/separador anterior e validações em celular físico/Safari/acessibilidade continuam sem confirmação; demais pendências não implementadas, ID adiado.
 - **Bloqueios:** falta de identificação da implantação/planilha/ambiente de teste limita validação online. Publicação e alterações no servidor/infraestrutura dependem de autorização própria e alinhamento com a autora; backup antes de mudanças no servidor/dados. Sem bloqueio para trabalho local solicitado.
-- **Próxima ação recomendada:** aguardar orientação para revisão/envio e futura integração conjunta, sem alterar a main automaticamente. Commit sugerido: `fix: atualiza quatro atividades Wizer de Advanced`.
-- **Git no momento desta atualização:** HEAD/desenvolvimento remoto em `a25a55a003dba784d98de7b8cbc18312972c3f6a`, comparação `0 0` após fetch. JavaScript e status modificados localmente, sem commit/push; nenhuma publicação executada.
-- **Continuidade em outro computador:** desenvolvimento remoto contém até `a25a55a`, incluindo o ajuste de tags/título e mudanças anteriores. As quatro novas atividades desta tarefa ainda estão somente neste computador. Capturas ignoradas exigem transferência separada; manter HTML/CSS/JavaScript e as duas logos em `assets/`. Progresso do navegador não acompanha o Git.
+- **Próxima ação recomendada:** aguardar solicitação concreta para Cubbies e coordenar a validação da versão atual; não implementar/publicar o novo nível automaticamente. Commit sugerido para esta consulta: `docs: registra cuidados para incluir Cubbies com cadastros ativos`.
+- **Git no momento desta atualização:** HEAD/desenvolvimento remoto em `6ddc9a5967a2cc153f277ebcf71337b926466533`, comparação `0 0` após fetch. Main em `96d7586`, um commit de merge à frente, com conteúdo idêntico. Somente este status modificado, sem commit/push; nenhuma integração ou publicação executada nesta consulta.
+- **Continuidade em outro computador:** desenvolvimento remoto contém até `6ddc9a5`, incluindo as quatro atividades revistas; main incorpora esse conteúdo via PR #5. Somente este registro de orientação permanece local até commit/push autorizados. Capturas ignoradas exigem transferência separada; manter HTML/CSS/JavaScript e as duas logos em `assets/`. Progresso do navegador não acompanha o Git.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
