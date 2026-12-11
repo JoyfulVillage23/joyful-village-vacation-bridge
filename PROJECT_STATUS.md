@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-11 14:05:01 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-11 14:39:54 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
-| HEAD no início da tarefa atual | `d743c6de754aafb2ff6f3fb5e6f3a4e44ae62da2` — desenvolvimento alinhado ao seu upstream após fetch |
-| Fase atual | Integração autorizada da main até `7900229` no desenvolvimento, sem conflitos; verificações locais aprovadas e documentação atualizada para o envio autorizado |
+| HEAD no início da tarefa atual | `046d534f95703d0ed232397a21160efbb81ccc27` — árvore inicialmente limpa; remoto não consultado novamente nesta comparação local |
+| Fase atual | Consulta sobre os dois HTMLs: conteúdo atual idêntico, entrada principal `index.html`, sem remoção de arquivos |
 
 ## Resumo executivo
 
@@ -536,6 +536,13 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Nenhum teste novo de navegador ou serviço real; zero chamadas externas/dados reais. Limites de Apps Script/IA/plataformas permanecem. AGENTS, README e este status refletem a versão mais recente; nada além da integração/documentação foi implementado.
 - Mensagem do merge complementar: `merge: incorpora atualizacoes recentes da main`. Ambos os merges seguem no envio autorizado somente para desenvolvimento. Hash final, sucesso do push, árvore limpa e alinhamento remoto devem ser conferidos ao concluir e informados na entrega; este registro é preparado antes desse commit.
 
+### Comparação dos dois arquivos HTML — 2026-12-11
+
+- Usuário perguntou por que existem `index.html` e `joyful_village_vacation_bridge.html` e o que muda entre eles. A cópia com nome do projeto entrou no upload `6c12df6` da main e foi preservada na integração; a intenção do envio duplicado não está documentada.
+- Conferência no HEAD local `046d534`: os dois arquivos são byte a byte idênticos (SHA-256 igual e `git diff --no-index` vazio). Ambos carregam os mesmos `styles.css`, `script.js` e logos. Busca no código rastreado não encontrou referências ao nome do HTML adicional; ele não é necessário ao carregamento de `index.html`.
+- Explicado que `index.html` é a entrada principal documentada e o arquivo adicional é outra URL para o mesmo conteúdo atual. Manter duplicatas editadas separadamente pode causar divergência futura; nenhuma remoção ou redirecionamento implementado nesta consulta.
+- Verificações: comparação integral, hashes, histórico de inclusão, referências locais e revisão documental/`git diff --check`. Sem execução de navegador, chamadas à API ou novo fetch; não se afirma sincronização remota atual a partir dessa consulta local. Somente este status atualizado, sem commit/push. Mensagem sugerida: `docs: esclarece duplicidade dos arquivos HTML`.
+
 ## Próximas tarefas
 
 
@@ -566,12 +573,12 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 
 ## Ponto de retomada
 
-- **Última tarefa:** integrar as atualizações da main no desenvolvimento e enviar essa branch, conforme autorização expressa.
-- **Estado da entrega:** atualizações de `origin/main` até `7900229` aplicadas sem conflitos na `desenvolvimento-henrique`; quatro arquivos do cliente idênticos à main e documentação atualizada. Este registro acompanha o merge complementar; resultado do push e hash final são confirmados na entrega. Sem PR, alteração da main ou deploy.
+- **Última tarefa:** explicar a presença dos dois HTMLs e comparar seus conteúdos atuais.
+- **Estado da entrega:** HTMLs idênticos no HEAD local `046d534`; `index.html` continua sendo a entrada principal. Nenhum arquivo do cliente removido ou alterado. Somente este registro documental pendente, sem commit/push nesta consulta.
 - **Concluído:** governança, análises e testes anteriores; leitura do brand kit e repaginação visual com validação local, conforme os resultados e limites registrados acima.
 - **Ainda precisa ser feito:** em tarefa própria, revisar/testar no navegador e validar o contrato do servidor para Cubbies/Wordwall, BHC e IA. Não implementar Cubbies do zero: o código já veio da main. Verificações locais delimitadas de dados/estado/pontos passaram; não substituem o fluxo online. Cadastro/reentrada, domínio/HTTPS, disponibilidade de links, B09 e demais pendências anteriores continuam sem validação nova; não implementar correções extras automaticamente.
 - **Bloqueios:** falta de identificação da implantação/planilha/ambiente de teste limita validação online. Publicação e alterações no servidor/infraestrutura dependem de autorização própria e alinhamento com a autora; backup antes de mudanças no servidor/dados. Sem bloqueio para trabalho local solicitado.
-- **Próxima ação recomendada:** concluir/verificar commit e push autorizados somente no desenvolvimento e aguardar a próxima tarefa. Mensagem complementar: `merge: incorpora atualizacoes recentes da main`.
-- **Git no momento desta atualização:** primeira integração concluída em `b140afb`; pais do merge complementar preparado: esse commit e main `7900229eb7e3d118309b2a1e7f96098f9498cafe`. Referências finais devem ser conferidas após commit/push; os arquivos de aplicação incluem integralmente a main, com registros documentais exclusivos preservados.
+- **Próxima ação recomendada:** continuar o desenvolvimento por `index.html`; aguardar tarefa própria para eventual remoção/ajuste da cópia adicional. Mensagem sugerida para a consulta: `docs: esclarece duplicidade dos arquivos HTML`.
+- **Git no momento desta atualização:** branch `desenvolvimento-henrique`, HEAD observado `046d534f95703d0ed232397a21160efbb81ccc27`; árvore inicialmente limpa. Este status fica modificado localmente. Sem nova consulta remota ou integração nesta tarefa.
 - **Continuidade em outro computador:** após o push confirmado na entrega, fazer fetch e comparar com `origin/desenvolvimento-henrique`; não presumir que um clone antigo já tem a integração. Capturas ignoradas exigem transferência separada; manter HTML/CSS/JavaScript e as duas logos em `assets/`. Progresso do navegador não acompanha o Git.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
