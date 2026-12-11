@@ -1518,7 +1518,7 @@ function ansOf(r,i,t){
 function inputsHtml(t){
   var n=emoN(t);
   if(n){var h='<div class="emo">';for(var e=0;e<n;e++)h+='<input type="text" class="emoIn" data-e="'+e+'" maxlength="60" aria-label="Emotion '+(e+1)+'" placeholder="emotion '+(e+1)+'">';return h+'</div>'}
-  if(needsIn(t))return '<div class="ans"><textarea class="ansIn" maxlength="300" rows="2" aria-label="Sua resposta" placeholder="Digite aqui / Type here"></textarea></div>';
+  if(needsIn(t))return '<div class="ans"><textarea class="ansIn" maxlength="300" rows="2" aria-label="Sua resposta" placeholder="Digite aqui / Type here"></textarea>'+(API?'<div class="ai-row"><button type="button" class="btn ai-btn">Pedir feedback da IA ✨</button></div><div class="ai-box" hidden></div>':"")+'</div>';
   return "";
 }
 function answersList(){
@@ -1547,12 +1547,16 @@ function openDay(key){
     return '<div class="item extra-item" data-i="'+i+'"><label><input type="checkbox" data-i="'+i+'"'+(r.acts.indexOf(i)>-1?' checked':'')+'><span>'+esc(t)+'</span></label>'+linkHtml(t)+inputsHtml(t)+'</div>';
   }).join("");
   var plat=platformOf(wz);
+  var wzCoach=(API&&plat==="Wizer.me")?('<div class="ai-coach"><p class="ai-coach-title">AI Writing Coach ✨ (opcional)</p>'+
+    '<textarea id="wzAiIn" maxlength="1500" rows="2" placeholder="Cole aqui o que você escreveu no Wizer.me para receber feedback da IA..."></textarea>'+
+    '<div class="ai-row" style="margin-top:0"><button type="button" class="btn ai-btn" id="wzAiBtn">Pedir feedback da IA ✨</button></div>'+
+    '<div class="ai-box" id="wzAiBox" hidden></div></div>'):"";
   var mandatory='<section class="item wizer-card" aria-labelledby="wizerTitle">'+
     '<h3 id="wizerTitle">Atividade obrigatória · 3 pts</h3><p class="wizer-topic"><strong>'+esc(wz.g)+'</strong> — '+esc(wz.t)+'</p>'+
     (wz.d?'<p class="wizer-direction">'+esc(wz.d)+'</p>':'')+
     '<a class="btn wizer-link" href="'+esc(wz.u)+'" target="_blank" rel="noopener noreferrer">Abrir atividade no '+plat+'</a>'+
     '<label><input type="checkbox" id="wizer_check_30" data-i="30"'+(isDayDone(r)?' checked':'')+'><span>Concluí a atividade no '+plat+'</span></label>'+
-    '<p class="note">Ao desmarcar, os extras também serão desmarcados. Respostas, notas e assinatura continuam salvas.</p></section>';
+    '<p class="note">Ao desmarcar, os extras também serão desmarcados. Respostas, notas e assinatura continuam salvas.</p>'+wzCoach+'</section>';
   dlg.innerHTML='<div class="dh"><span class="ic">'+ico(day.cat)+'</span><div><h2 id="dTitle">'+esc(label)+'</h2><p>'+CAT[day.cat]+'</p></div><button type="button" class="x" id="dClose" aria-label="Fechar">&times;</button></div>'+
     '<div class="db">'+mandatory+'<h3 class="extras-title">Atividades extras · até 2 (1 pt cada)</h3><p class="hint" id="dHint" role="status"></p>'+items+
     '<label class="f">Notes (opcional)<textarea id="dNote" placeholder="Write here / Escreva aqui"></textarea></label>'+
@@ -1566,7 +1570,7 @@ function openDay(key){
     dlg.querySelectorAll(".extra-item").forEach(function(it){
       var cb=it.querySelector('input[type="checkbox"]'),off=!done||(!cb.checked&&n>=2);
       cb.disabled=off;it.classList.toggle("dis",off);
-      it.querySelectorAll("textarea,.emoIn").forEach(function(x){x.disabled=off});
+      it.querySelectorAll("textarea,.emoIn,.ai-btn").forEach(function(x){x.disabled=off});
       it.querySelectorAll(".rl a").forEach(function(a){
         if(off){a.setAttribute("aria-disabled","true");a.setAttribute("tabindex","-1")}
         else{a.removeAttribute("aria-disabled");a.removeAttribute("tabindex")}
@@ -1613,6 +1617,24 @@ function openDay(key){
   $("#dSig").addEventListener("input",function(){r.sig=this.value.trim();save();refresh()});
   $("#dClose").addEventListener("click",function(){dlg.close()});
   $("#dDone").addEventListener("click",function(){dlg.close()});
+  function askAi(btn,box,promptText,textVal){
+    var txt=(textVal||"").trim();
+    if(txt.length<3){box.hidden=false;box.classList.add("err");box.textContent="Escreva pelo menos uma frase antes de pedir o feedback.";return}
+    var old=btn.textContent;btn.disabled=true;btn.textContent="Analisando…";
+    box.hidden=false;box.classList.remove("err");box.textContent="Lendo seu texto e preparando dicas…";
+    post({action:"ai_feedback",level:level,prompt:promptText,text:txt})
+      .then(function(j){box.classList.remove("err");box.textContent=j.feedback||"Sem resposta."})
+      .catch(function(e){box.classList.add("err");box.textContent=e.message||"Erro ao pedir feedback."})
+      .then(function(){btn.disabled=false;btn.textContent=old});
+  }
+  var wzBtn=$("#wzAiBtn");
+  if(wzBtn){wzBtn.addEventListener("click",function(){askAi(wzBtn,$("#wzAiBox"),wz.g+" — "+wz.t,$("#wzAiIn").value)})}
+  dlg.querySelectorAll(".extra-item .ai-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var item=btn.closest(".extra-item"),i=+item.getAttribute("data-i"),it=list[i],q=typeof it==="string"?it:it.t;
+      askAi(btn,item.querySelector(".ai-box"),q,item.querySelector(".ansIn").value);
+    });
+  });
   sync();
   if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}}
 }

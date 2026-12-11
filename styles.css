@@ -306,6 +306,15 @@ dialog::backdrop { background: rgb(30 15 40 / 60%); }
 .wizer-topic, .wizer-direction { overflow-wrap: anywhere; }
 .wizer-direction { color: var(--muted); }
 .wizer-link { align-self: flex-start; max-width: 100%; text-decoration: none; }
+.ai-coach { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; padding-top: 12px; border-top: 1px dashed color-mix(in srgb, var(--brand) 30%, var(--line)); }
+.ai-coach-title { font-size: 14px; font-weight: 600; color: var(--heading); margin: 0; }
+.ai-coach textarea { min-height: 76px; }
+.ai-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
+.btn.ai-btn { min-height: 40px; padding: 8px 14px; font-size: 14px; border-radius: 12px; background: color-mix(in srgb, var(--brand) 12%, var(--surface)); color: var(--brand); border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
+.btn.ai-btn:hover:not(:disabled) { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.btn.ai-btn:disabled { opacity: .6; cursor: not-allowed; }
+.ai-box { margin-top: 6px; padding: 12px 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--brand) 28%, var(--line)); background: var(--lavender); color: var(--ink); font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai-box.err { border-color: color-mix(in srgb, var(--danger) 40%, var(--line)); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); color: var(--danger); }
 .extras-title { margin: 8px 0 0; }
 .legacy-progress { margin-top: 24px; }
 .legacy-progress .btn { margin-top: 16px; }
