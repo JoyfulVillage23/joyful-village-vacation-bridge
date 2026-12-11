@@ -13,6 +13,7 @@ Leia integralmente [AGENTS.md](AGENTS.md) e [PROJECT_STATUS.md](PROJECT_STATUS.m
 | Arquivo | Responsabilidade |
 | --- | --- |
 | `index.html` | Estrutura da interface e carregamento dos arquivos CSS/JavaScript |
+| `joyful_village_vacation_bridge.html` | Cópia adicional do HTML recebida da main em 11/12; entrada principal continua sendo `index.html` |
 | `styles.css` | Estilos, temas e layout responsivo |
 | `script.js` | Dados de atividades, regras, interface dinâmica, armazenamento e integração |
 | `assets/joyful-village-logo.png` | Logo original transparente do cabeçalho no modo claro |
@@ -73,11 +74,13 @@ O comando Python é uma instrução de execução; sua execução nesta tarefa n
 ## Comportamento atual
 
 - Níveis: Cubbies, Wolf Cubs 0, Wolf Cubs 1, Wolf Cubs 2, Wolves e Wolves 4 & Advanced, acessíveis por `#cubbies`, `#wolf-cubs-0`, `#wolf-cubs-1`, `#wolf-cubs-2`, `#wolves` e `#advanced`.
-- Cada nível tem 40 atividades obrigatórias em `WIZER_BY_LEVEL` (240 no total). Na versão da main `16ba00a`, são 40 links YouTube para Cubbies, 178 Wordwall e 22 Wizer.me. O aluno marca sua conclusão na caixinha, sem verificação automática com as plataformas. O índice 30 em `acts` registra essa conclusão, valendo 3 pontos e desbloqueando os extras.
+- Cada nível tem 40 atividades obrigatórias em `WIZER_BY_LEVEL` (240 no total). Na versão da main `7900229`, são 40 links YouTube para Cubbies, 178 Wordwall e 22 Wizer.me. O aluno marca sua conclusão na caixinha, sem verificação automática com as plataformas. O índice 30 em `acts` registra essa conclusão, valendo 3 pontos e desbloqueando os extras.
+- Cubbies tem extras próprios, uma história Mabi Tales repetida em cada par de dias, jogo opcional de phonics sem tela e instruções de materiais específicas. O botão Níveis permite voltar à seleção inicial.
 - Extras mantêm as categorias Songs, Relationships, Mindfulness, Video e Goals; até dois por dia, 1 ponto cada. As três trilhas Cubs compartilham as listas antigas e recursos, com folhas obrigatórias e instruções curtas próprias.
 - Respostas escritas e emoções em atividades aplicáveis, notas e assinatura digitada do responsável.
 - Dia concluído exige a marcação da obrigatória; barra e resumo usam essa regra. São até 5 pontos de atividades por dia; assinatura salva vale 0. O total também inclui o bônus de sequência (5 por bloco de cinco dias consecutivos), BHC e o bônus manual da teacher recebido do servidor. A interface discrimina essas parcelas; “Day Streak!” representa a quantidade de dias concluídos.
 - Tracker Brain Heart Coherence: contador `S.bhc` por nível, de 0 a 10; completar 10 acrescenta 5 pontos. Estado local antigo sem o campo carrega com zero; o salvamento online envia `state.bhc`.
+- Para Cubbies e Cubs 0, o guia e os rótulos do tracker usam 5-Finger Breathing (MindUP Brain Break), conservando o mesmo contador e bônus.
 - Botões de feedback de escrita por IA enviam `action: "ai_feedback"`, nível, enunciado e texto ao Apps Script. A interface foi recebida da main; funcionamento e contrato do servidor publicado ainda não foram verificados.
 - Salvamento no navegador separado por nível, sob chaves `vb2026-<nível>`. Não há separação local por aluno.
 - Cadastro/conexão por primeiro nome + inicial do sobrenome, teacher, sessão e PIN de quatro dígitos; sincronização automática após conexão, preservando essa identidade e o contrato recebido do Apps Script.

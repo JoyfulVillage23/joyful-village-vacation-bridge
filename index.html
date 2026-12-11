@@ -19,11 +19,17 @@
         <img class="brand-logo-light" src="assets/joyful-village-logo.png" alt="Joyful Village" width="644" height="387">
         <img class="brand-logo-dark" src="assets/joyful-village-logo-dark.png" alt="Joyful Village" width="1080" height="650">
       </p>
-      <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="Modo escuro" title="Ativar modo escuro">
+      <div class="hero-actions">
+        <a class="home-btn" id="homeBtn" href="#" hidden aria-label="Voltar para a escolha de níveis" title="Voltar para os níveis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Níveis</span>
+        </a>
+        <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="Modo escuro" title="Ativar modo escuro">
         <span class="theme-thumb" aria-hidden="true"></span>
         <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
         <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/></svg>
-      </button>
+        </button>
+      </div>
     </div>
   </div>
   <div class="wrap hero-content">
@@ -96,25 +102,27 @@
 
     <section class="materials">
       <div class="card">
-        <h3>Lista de materiais</h3>
-        <ul>
+        <h3 id="matTitle">Lista de materiais</h3>
+        <ul id="matList">
           <li>Calendário da Vacation Bridge;</li>
           <li>Um caderno para anotar;</li>
           <li>O script do Brain Heart Coherence.</li>
         </ul>
       </div>
       <div class="card bhc">
-        <h3>Brain Heart Coherence</h3>
-        <ol>
-          <li>Get comfortable and close your eyes.</li>
-          <li>Take a deep breath in… out…</li>
-          <li>Now focus on your heart area. Think of the word “HAPPY”. Let yourself FEEL happy.</li>
-          <li>With your super powers, send happiness to your friends… Family… Brasília… Brasil…</li>
-          <li>Now gently go back to your happy heart.</li>
-          <li>Take a deep breath in… out…</li>
-          <li>Put a smile on your heart and a smile on your face.</li>
-          <li>When you are ready, open your eyes!</li>
-        </ol>
+        <h3 id="bhcTitle">Brain Heart Coherence</h3>
+        <div id="bhcGuide">
+          <ol>
+            <li>Get comfortable and close your eyes.</li>
+            <li>Take a deep breath in… out…</li>
+            <li>Now focus on your heart area. Think of the word “HAPPY”. Let yourself FEEL happy.</li>
+            <li>With your super powers, send happiness to your friends… Family… Brasília… Brasil…</li>
+            <li>Now gently go back to your happy heart.</li>
+            <li>Take a deep breath in… out…</li>
+            <li>Put a smile on your heart and a smile on your face.</li>
+            <li>When you are ready, open your eyes!</li>
+          </ol>
+        </div>
         <div class="bhc-tracker" aria-label="Progresso do Brain Heart Coherence">
           <div class="bhc-head">
             <span class="bhc-title">Pratique 10 vezes durante as férias</span>

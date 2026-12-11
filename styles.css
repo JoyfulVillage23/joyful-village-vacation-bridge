@@ -397,3 +397,32 @@ dialog::backdrop { background: rgb(30 15 40 / 60%); }
   .bar i, .theme-thumb, .theme-switch svg, .level, .rcard { transition: none; }
   .level:hover, a.rcard:hover { transform: none; }
 }
+
+.hero-actions { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+.home-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--heading);
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  box-shadow: var(--shadow-sm); transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.home-btn[hidden] { display: none; }
+.home-btn svg { width: 15px; height: 15px; flex: none; }
+.home-btn:hover { background: var(--tint); border-color: color-mix(in srgb, var(--brand) 38%, var(--line)); }
+.home-btn:active { transform: translateY(1px); }
+
+.five-finger { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.five-finger-note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--heading); }
+.five-finger-svg {
+  width: 100%; max-width: 310px; height: auto; display: block;
+  margin-inline: auto; padding: 10px; border-radius: 14px;
+  background: var(--surface); border: 1px solid color-mix(in srgb, var(--success) 26%, var(--line));
+}
+
+.phonics-box {
+  margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+  background: color-mix(in srgb, #4DA6E8 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, #4DA6E8 34%, var(--line));
+}
+.phonics-box strong { display: block; font-size: 13px; color: var(--heading); margin-bottom: 4px; }
+.phonics-box p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--text); }

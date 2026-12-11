@@ -137,7 +137,7 @@ var LEVELS={
 /* Cubs tracks share the original extra activities and digital resources. */
 var cubsExtras=LEVELS["wolf-cubs"];
 LEVELS={
- "cubbies":{name:"Cubbies",age:"",blurb:"Histórias animadas (Mabi Tales) e músicas curtinhas em inglês para assistir em família.",res:[["The Alphabet Hip-Hop","song"],["Phonics Song (Gracie's Corner)","song"],["If You're Happy and You Know It","song"],["Apples and Bananas Song","song"],["Affirmation","song"],["Happy","song"],["Merry Christmas","song"]],lists:cubsExtras.lists},
+ "cubbies":{name:"Cubbies",age:"",blurb:"1 história do Mabi Tales a cada 2 dias (o mesmo vídeo vale por 2 dias seguidos) + brincadeiras lúdicas em família.",res:[["The Alphabet Hip-Hop","song"],["Phonics Song (Gracie's Corner)","song"],["If You're Happy and You Know It","song"],["Apples and Bananas Song","song"],["Affirmation","song"],["Happy","song"],["Merry Christmas","song"]],lists:{"songs": ["Dance and sing along to “The Alphabet Hip-Hop”;", "Watch and move to “Phonics Song (Gracie's Corner)”;", "Play “If You're Happy and You Know It” and act out every movement;", "Sing “Apples and Bananas Song” making funny voices;", "Listen to the “Affirmation Song” and say “I am happy!”;", "Have a 1-song dance party with your family;", "Do a mini Karaoke at home with your favorite English song;", "Clap along to “Happy” every time you hear the word “happy”;", "Practice “We Wish You a Merry Christmas” with gestures;", "Sing the Learning Formula to someone in your family."], "mind": ["Look at the sky and observe the clouds for 1 minute;", "Smell something you like for 30 seconds (flower, fruit, soap);", "Close your eyes and listen carefully to 3 sounds around you;", "Do the 5-Finger Breathing Brain Break with someone at home;", "Mindful touch: close your eyes and guess 3 objects just by touching them;", "Do the Tree Pose and hold for 3 slow breaths;", "Do the Chair Pose and count as high as you can;", "Share 1 happy moment from your day with someone in your family;", "Take 2 slow belly breaths before eating a meal;", "Mindful tasting: eat a piece of fruit slowly and describe if it is sweet or sour."], "video": ["Retell today's Mabi Tale using only gestures and faces (no screen!);", "Point to 5 colors or animals you spotted in the story;", "Act out your favorite scene from the Mabi Tale with someone;", "Draw your favorite character from the story;", "Show a Bonus Song to a family member and sing together;", "Make the sound of 3 animals from the stories you watched;", "Watch a short cartoon episode you already love in English;", "Play “What happened next?” about today's Mabi Tale;", "Pick your favorite Mabi Tale so far and tell your family why you like it."], "goals": ["Jump 5 times while counting 1 to 20 in English;", "Play “I Spy” with 10 colors around the house (What color are your shoes?);", "Touch your nose, head, eyes, ears, mouth, and hair as someone calls them out;", "Draw and name 5 shapes: circle, triangle, square, heart, and star;", "Make the sound and movement of 5 different animals;", "Name 5 foods you like (“I like…”) and 1 food you don't like (“I don't like…”);", "Go outside or look out the window and point to 5 things in nature;", "Play today's Mabi Phonics Game (no screen needed!);", "Say your name and age in English in a funny monster or robot voice;", "Name 4 people in your family in English (mom, dad, grandma, brother/sister)."], "rel": ["Make a happy, sad, angry, sleepy, and surprised face with someone;", "Ask for something at home using “Please” and “Thank you”;", "Ask “Can I have a hug, please?” to someone you love;", "Say “Good morning!” or “Good night!” in English to 3 people;", "Ask “How can I help you?” and help with one tiny task at home;", "Play “Name 3 Colors” together with a friend or family member;", "Teach the Joyful Jiggle to someone in your family;", "Cook or prepare a simple snack together naming the foods in English;", "Give a high-five and say “Good job!” to someone today."]}},
  "wolf-cubs-0":{name:"Wolf Cubs 0",age:"",blurb:"Letras, vocabulário e escuta com atividades curtinhas no Wordwall e Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
  "wolf-cubs-1":{name:"Wolf Cubs 1",age:"",blurb:"Leitura inicial, sons, rimas e frases curtas no Wordwall e Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
  "wolf-cubs-2":{name:"Wolf Cubs 2",age:"",blurb:"Ortografia, prefixos/sufixos e histórias curtas no Wordwall e Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
@@ -151,241 +151,281 @@ var WIZER_BY_LEVEL = {
           "g": "Mabi Tales",
           "t": "Brown Bear, Brown Bear, What Do You See?",
           "u": "https://youtu.be/cOfzTsIN7xc?si=gRcQf112X72c-Fwv",
-          "d": "Watch the Mabi Tale together in English!"
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Som /b/ + CVC (bag · big · bug): encontre 3 objetos em casa que começam com /b/ (como Bear e Blue) e bata palmas falando bag, big, bug!"
       },
       "12-24": {
           "g": "Mabi Tales",
-          "t": "Little Red Riding Hood",
-          "u": "https://youtu.be/RT-EwqgHqCk?feature=shared",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "Brown Bear, Brown Bear, What Do You See?",
+          "u": "https://youtu.be/cOfzTsIN7xc?si=gRcQf112X72c-Fwv",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Som /b/ + CVC (bag · big · bug): encontre 3 objetos em casa que começam com /b/ (como Bear e Blue) e bata palmas falando bag, big, bug!"
       },
       "12-25": {
           "g": "Mabi Tales",
-          "t": "The Night Before Christmas",
-          "u": "https://youtu.be/3BNq2EP6U90?si=4F5rfR3yVHVcgf7b",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "Little Red Riding Hood",
+          "u": "https://youtu.be/RT-EwqgHqCk?feature=shared",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Som /r/ + CVC (red · run · rug): aponte para 3 coisas vermelhas (red) e faça a mímica de run e rug puxando o som /r/!"
       },
       "12-26": {
           "g": "Mabi Tales",
-          "t": "The Three Little Pigs",
-          "u": "https://youtu.be/NnQzOZRkhx4?si=Seh4IxO93-tmnD1n",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "Little Red Riding Hood",
+          "u": "https://youtu.be/RT-EwqgHqCk?feature=shared",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Som /r/ + CVC (red · run · rug): aponte para 3 coisas vermelhas (red) e faça a mímica de run e rug puxando o som /r/!"
       },
       "12-27": {
           "g": "Mabi Tales",
-          "t": "The Very Hungry Caterpillar",
-          "u": "https://youtu.be/75NQK-Sm1YY?feature=shared",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "The Night Before Christmas",
+          "u": "https://youtu.be/3BNq2EP6U90?si=4F5rfR3yVHVcgf7b",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Som /n/ + CVC (nap · net · nut): sussurre 3 palavras com /n/ (night, nose, nap) e finja tirar uma soneca (nap)!"
       },
       "12-28": {
           "g": "Mabi Tales",
-          "t": "Goldilocks And The Three Bears",
-          "u": "https://youtu.be/qOJ_A5tgBKM?feature=shared",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "The Night Before Christmas",
+          "u": "https://youtu.be/3BNq2EP6U90?si=4F5rfR3yVHVcgf7b",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Som /n/ + CVC (nap · net · nut): sussurre 3 palavras com /n/ (night, nose, nap) e finja tirar uma soneca (nap)!"
       },
       "12-29": {
           "g": "Mabi Tales",
-          "t": "Jack and the Beanstalk",
-          "u": "https://youtu.be/Sg0Bf2VAvlk?feature=shared",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "The Three Little Pigs",
+          "u": "https://youtu.be/NnQzOZRkhx4?si=Seh4IxO93-tmnD1n",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Som /p/ + CVC (pig · pot · pan): assopre como o lobo fazendo /p/ forte (pig, pot, pan) — sinta o ar na palma da mão!"
       },
       "12-30": {
           "g": "Mabi Tales",
-          "t": "Cinderella",
-          "u": "https://youtu.be/BXDsucz23OA?feature=shared",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "The Three Little Pigs",
+          "u": "https://youtu.be/NnQzOZRkhx4?si=Seh4IxO93-tmnD1n",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Som /p/ + CVC (pig · pot · pan): assopre como o lobo fazendo /p/ forte (pig, pot, pan) — sinta o ar na palma da mão!"
       },
       "12-31": {
           "g": "Mabi Tales",
-          "t": "Going on a Bear Hunt",
-          "u": "https://youtu.be/5_ShP3fiEhU?si=AMT_ay2xptmPIWh7",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "The Very Hungry Caterpillar",
+          "u": "https://youtu.be/75NQK-Sm1YY?feature=shared",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Som /k/ + CVC (cat · cap · cup): faça de conta que está comendo folhinhas como a lagarta toda vez que ouvir cat, cap, cup!"
       },
       "1-1": {
           "g": "Mabi Tales",
-          "t": "The Gingerbread Man",
-          "u": "https://youtu.be/YoQyyB5xvLk?feature=shared",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "The Very Hungry Caterpillar",
+          "u": "https://youtu.be/75NQK-Sm1YY?feature=shared",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Som /k/ + CVC (cat · cap · cup): faça de conta que está comendo folhinhas como a lagarta toda vez que ouvir cat, cap, cup!"
       },
       "1-2": {
           "g": "Mabi Tales",
-          "t": "Pete the Cat: I Love My White Shoes",
-          "u": "https://youtu.be/ew20Wt69Uls?si=OKiBNZztBmQMhI-J",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "Goldilocks And The Three Bears",
+          "u": "https://youtu.be/qOJ_A5tgBKM?feature=shared",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Sons /b/ e /g/ (bed · big · gum): pule na cama (bed) ou no sofá falando big, bed, bear com voz de Papai, Mamãe e Bebê Urso!"
       },
       "1-3": {
           "g": "Mabi Tales",
-          "t": "Elmer the Patchwork Elephant",
-          "u": "https://youtu.be/DmD02WayhbA?si=AvUd1V2E0dQfLc7D",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "Goldilocks And The Three Bears",
+          "u": "https://youtu.be/qOJ_A5tgBKM?feature=shared",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Sons /b/ e /g/ (bed · big · gum): pule na cama (bed) ou no sofá falando big, bed, bear com voz de Papai, Mamãe e Bebê Urso!"
       },
       "1-4": {
           "g": "Mabi Tales",
-          "t": "Snow White",
-          "u": "https://youtu.be/k9vcFAZBzt0?si=oUASzeIPGBw3uGHR",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "Jack and the Beanstalk",
+          "u": "https://youtu.be/Sg0Bf2VAvlk?feature=shared",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Sons /dʒ/ e /t/ (jam · jet · top): finja escalar o pé de feijão até o topo (top) repetindo Jack, jam, jet!"
       },
       "1-5": {
           "g": "Mabi Tales",
-          "t": "The Little Red Hen",
-          "u": "https://youtu.be/CLqGLE5zTIk?si=m7XiIjwKLHnHSWne",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "Jack and the Beanstalk",
+          "u": "https://youtu.be/Sg0Bf2VAvlk?feature=shared",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Sons /dʒ/ e /t/ (jam · jet · top): finja escalar o pé de feijão até o topo (top) repetindo Jack, jam, jet!"
       },
       "1-6": {
           "g": "Mabi Tales",
-          "t": "The Napping House",
-          "u": "https://youtu.be/9zxmgpKLgDw?si=RW64-tVqioIFQENj",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "Cinderella",
+          "u": "https://youtu.be/BXDsucz23OA?feature=shared",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Som /s/ + CVC (sit · sun · six): gire como no baile e faça estátua quando ouvir sit, sun, six!"
       },
       "1-7": {
           "g": "Mabi Tales",
-          "t": "Pinocchio",
-          "u": "https://youtu.be/X12Kdn03JkY?si=HYQoenzd-5CBNo9v",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "Cinderella",
+          "u": "https://youtu.be/BXDsucz23OA?feature=shared",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Som /s/ + CVC (sit · sun · six): gire como no baile e faça estátua quando ouvir sit, sun, six!"
       },
       "1-8": {
           "g": "Mabi Tales",
-          "t": "Pete's A Pizza",
-          "u": "https://youtu.be/zFT5mKv7oJg?si=8NJSdyA0OuiMgkMc",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "Going on a Bear Hunt",
+          "u": "https://youtu.be/5_ShP3fiEhU?si=AMT_ay2xptmPIWh7",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Som /h/ + CVC (hat · hop · hot): coloque um chapéu imaginário (hat) e dê 5 pulinhos (hop) falando hunt, hat, hop, hot!"
       },
       "1-9": {
           "g": "Mabi Tales",
-          "t": "The Lion and the Mouse",
-          "u": "https://youtu.be/iZ9xK7xIYmI?si=Or8OS1A1Bj754SYp",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "Going on a Bear Hunt",
+          "u": "https://youtu.be/5_ShP3fiEhU?si=AMT_ay2xptmPIWh7",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Som /h/ + CVC (hat · hop · hot): coloque um chapéu imaginário (hat) e dê 5 pulinhos (hop) falando hunt, hat, hop, hot!"
       },
       "1-10": {
           "g": "Mabi Tales",
-          "t": "The Ugly Duckling",
-          "u": "https://youtu.be/X4o5_8cEAHs?si=rdc1PnzxZ78UnNN2",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "The Gingerbread Man",
+          "u": "https://youtu.be/YoQyyB5xvLk?feature=shared",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Som /m/ + CVC (man · map · mop): corra parado por 5 segundos e congele quando ouvir man, map, mop!"
       },
       "1-11": {
           "g": "Mabi Tales",
-          "t": "Ten Apples Up on Top!",
-          "u": "https://youtu.be/8mKE7xOxaoA?si=M2izBEsJG6mKRTyh",
-          "d": "Watch the Mabi Tale together in English!"
+          "t": "The Gingerbread Man",
+          "u": "https://youtu.be/YoQyyB5xvLk?feature=shared",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Som /m/ + CVC (man · map · mop): corra parado por 5 segundos e congele quando ouvir man, map, mop!"
       },
       "1-12": {
           "g": "Mabi Tales",
-          "t": "Brown Bear, Brown Bear, What Do You See?",
-          "u": "https://youtu.be/cOfzTsIN7xc?si=gRcQf112X72c-Fwv",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "Pete the Cat: I Love My White Shoes",
+          "u": "https://youtu.be/ew20Wt69Uls?si=OKiBNZztBmQMhI-J",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Rima -at (cat · hat · mat): aponte para os seus sapatos e rime cat, hat, mat, sat com a voz bem tranquila do Pete!"
       },
       "1-13": {
           "g": "Mabi Tales",
-          "t": "Little Red Riding Hood",
-          "u": "https://youtu.be/RT-EwqgHqCk?feature=shared",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "Pete the Cat: I Love My White Shoes",
+          "u": "https://youtu.be/ew20Wt69Uls?si=OKiBNZztBmQMhI-J",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Rima -at (cat · hat · mat): aponte para os seus sapatos e rime cat, hat, mat, sat com a voz bem tranquila do Pete!"
       },
       "1-14": {
           "g": "Mabi Tales",
-          "t": "The Night Before Christmas",
-          "u": "https://youtu.be/3BNq2EP6U90?si=4F5rfR3yVHVcgf7b",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "Elmer the Patchwork Elephant",
+          "u": "https://youtu.be/DmD02WayhbA?si=AvUd1V2E0dQfLc7D",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Som /ɛ/ + CVC (red · pen · ten): fale 3 cores do Elmer e conte até ten segurando algo red ou uma pen!"
       },
       "1-15": {
           "g": "Mabi Tales",
-          "t": "The Three Little Pigs",
-          "u": "https://youtu.be/NnQzOZRkhx4?si=Seh4IxO93-tmnD1n",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "Elmer the Patchwork Elephant",
+          "u": "https://youtu.be/DmD02WayhbA?si=AvUd1V2E0dQfLc7D",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Som /ɛ/ + CVC (red · pen · ten): fale 3 cores do Elmer e conte até ten segurando algo red ou uma pen!"
       },
       "1-16": {
           "g": "Mabi Tales",
-          "t": "The Very Hungry Caterpillar",
-          "u": "https://youtu.be/75NQK-Sm1YY?feature=shared",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "Snow White",
+          "u": "https://youtu.be/k9vcFAZBzt0?si=oUASzeIPGBw3uGHR",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Som /w/ + CVC (web · wet · wig): olhe pela janela procurando algo white e balance os dedos falando web, wet, wig!"
       },
       "1-17": {
           "g": "Mabi Tales",
-          "t": "Goldilocks And The Three Bears",
-          "u": "https://youtu.be/qOJ_A5tgBKM?feature=shared",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "Snow White",
+          "u": "https://youtu.be/k9vcFAZBzt0?si=oUASzeIPGBw3uGHR",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Som /w/ + CVC (web · wet · wig): olhe pela janela procurando algo white e balance os dedos falando web, wet, wig!"
       },
       "1-18": {
           "g": "Mabi Tales",
-          "t": "Jack and the Beanstalk",
-          "u": "https://youtu.be/Sg0Bf2VAvlk?feature=shared",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "The Little Red Hen",
+          "u": "https://youtu.be/CLqGLE5zTIk?si=m7XiIjwKLHnHSWne",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Rima -en (hen · pen · ten): bata as asinhas como a galinha (hen) rimando hen, pen, ten, men!"
       },
       "1-19": {
           "g": "Mabi Tales",
-          "t": "Cinderella",
-          "u": "https://youtu.be/BXDsucz23OA?feature=shared",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "The Little Red Hen",
+          "u": "https://youtu.be/CLqGLE5zTIk?si=m7XiIjwKLHnHSWne",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Rima -en (hen · pen · ten): bata as asinhas como a galinha (hen) rimando hen, pen, ten, men!"
       },
       "1-20": {
           "g": "Mabi Tales",
-          "t": "Going on a Bear Hunt",
-          "u": "https://youtu.be/5_ShP3fiEhU?si=AMT_ay2xptmPIWh7",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "The Napping House",
+          "u": "https://youtu.be/9zxmgpKLgDw?si=RW64-tVqioIFQENj",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Rima -ap (nap · cap · tap): dê um bocejo bem grande, bata 3 vezes no joelho (tap) e rime nap, cap, tap!"
       },
       "1-21": {
           "g": "Mabi Tales",
-          "t": "The Gingerbread Man",
-          "u": "https://youtu.be/YoQyyB5xvLk?feature=shared",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "The Napping House",
+          "u": "https://youtu.be/9zxmgpKLgDw?si=RW64-tVqioIFQENj",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Rima -ap (nap · cap · tap): dê um bocejo bem grande, bata 3 vezes no joelho (tap) e rime nap, cap, tap!"
       },
       "1-22": {
           "g": "Mabi Tales",
-          "t": "Pete the Cat: I Love My White Shoes",
-          "u": "https://youtu.be/ew20Wt69Uls?si=OKiBNZztBmQMhI-J",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "Pinocchio",
+          "u": "https://youtu.be/X12Kdn03JkY?si=HYQoenzd-5CBNo9v",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Rima -in (pin · bin · fin): toque no nariz e rime pin, bin, fin — estique os braços bem longe na última palavra!"
       },
       "1-23": {
           "g": "Mabi Tales",
-          "t": "Elmer the Patchwork Elephant",
-          "u": "https://youtu.be/DmD02WayhbA?si=AvUd1V2E0dQfLc7D",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "Pinocchio",
+          "u": "https://youtu.be/X12Kdn03JkY?si=HYQoenzd-5CBNo9v",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Rima -in (pin · bin · fin): toque no nariz e rime pin, bin, fin — estique os braços bem longe na última palavra!"
       },
       "1-24": {
           "g": "Mabi Tales",
-          "t": "Snow White",
-          "u": "https://youtu.be/k9vcFAZBzt0?si=oUASzeIPGBw3uGHR",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "Pete's A Pizza",
+          "u": "https://youtu.be/zFT5mKv7oJg?si=8NJSdyA0OuiMgkMc",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Rima -ot (pot · hot · top): finja abrir massa de pizza e colocar ingredientes no topo (top) falando pot, hot, top!"
       },
       "1-25": {
           "g": "Mabi Tales",
-          "t": "The Little Red Hen",
-          "u": "https://youtu.be/CLqGLE5zTIk?si=m7XiIjwKLHnHSWne",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "Pete's A Pizza",
+          "u": "https://youtu.be/zFT5mKv7oJg?si=8NJSdyA0OuiMgkMc",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Rima -ot (pot · hot · top): finja abrir massa de pizza e colocar ingredientes no topo (top) falando pot, hot, top!"
       },
       "1-26": {
           "g": "Mabi Tales",
-          "t": "The Napping House",
-          "u": "https://youtu.be/9zxmgpKLgDw?si=RW64-tVqioIFQENj",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "The Lion and the Mouse",
+          "u": "https://youtu.be/iZ9xK7xIYmI?si=Or8OS1A1Bj754SYp",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Sons /l/ e /m/ (leg · log · mug): ruja como o leão para leg, log, lip e faça som de ratinho para mug, mop, mat!"
       },
       "1-27": {
           "g": "Mabi Tales",
-          "t": "Pinocchio",
-          "u": "https://youtu.be/X12Kdn03JkY?si=HYQoenzd-5CBNo9v",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "The Lion and the Mouse",
+          "u": "https://youtu.be/iZ9xK7xIYmI?si=Or8OS1A1Bj754SYp",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Sons /l/ e /m/ (leg · log · mug): ruja como o leão para leg, log, lip e faça som de ratinho para mug, mop, mat!"
       },
       "1-28": {
           "g": "Mabi Tales",
-          "t": "Pete's A Pizza",
-          "u": "https://youtu.be/zFT5mKv7oJg?si=8NJSdyA0OuiMgkMc",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "The Ugly Duckling",
+          "u": "https://youtu.be/X4o5_8cEAHs?si=rdc1PnzxZ78UnNN2",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Som /ʌ/ + CVC (duck · bug · hug): ande rebolando como patinho (duck) e dê um abraço (hug) falando duck, bug, hug, sun!"
       },
       "1-29": {
           "g": "Mabi Tales",
-          "t": "The Lion and the Mouse",
-          "u": "https://youtu.be/iZ9xK7xIYmI?si=Or8OS1A1Bj754SYp",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "The Ugly Duckling",
+          "u": "https://youtu.be/X4o5_8cEAHs?si=rdc1PnzxZ78UnNN2",
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Som /ʌ/ + CVC (duck · bug · hug): ande rebolando como patinho (duck) e dê um abraço (hug) falando duck, bug, hug, sun!"
       },
       "1-30": {
           "g": "Mabi Tales",
-          "t": "The Ugly Duckling",
-          "u": "https://youtu.be/X4o5_8cEAHs?si=rdc1PnzxZ78UnNN2",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "t": "Ten Apples Up on Top!",
+          "u": "https://youtu.be/8mKE7xOxaoA?si=M2izBEsJG6mKRTyh",
+          "d": "Dia 1/2: Watch the Mabi Tale together in English!",
+          "p": "Rima -op (top · hop · mop): equilibre um bichinho de pelúcia na cabeça (top) e dê 3 pulinhos falando top, hop, mop, pop!"
       },
       "1-31": {
           "g": "Mabi Tales",
           "t": "Ten Apples Up on Top!",
           "u": "https://youtu.be/8mKE7xOxaoA?si=M2izBEsJG6mKRTyh",
-          "d": "Rewatch and point out favorite characters or words together!"
+          "d": "Dia 2/2: Rewatch or retell the story together — or skip the screen and play the phonics & extra games!",
+          "p": "Rima -op (top · hop · mop): equilibre um bichinho de pelúcia na cabeça (top) e dê 3 pulinhos falando top, hop, mop, pop!"
       }
   },
   "wolf-cubs-0": {
@@ -1693,15 +1733,37 @@ function renderRes(){
   }).join("");
 }
 function platformOf(wz){return wz&&wz.u&&wz.u.indexOf("wordwall.net")>-1?"Wordwall":(wz&&wz.u&&(wz.u.indexOf("youtu.be")>-1||wz.u.indexOf("youtube.com")>-1)?"YouTube":"Wizer.me")}
+function renderMaterials(){
+  var t=$("#matTitle"),l=$("#matList");if(!t||!l)return;
+  if(level==="cubbies"){
+    t.textContent="Como funciona o Cubbies";
+    l.innerHTML="<li>1 história do Mabi Tales a cada 2 dias (o mesmo vídeo fica por 2 dias seguidos para evitar excesso de tela);</li><li>Não precisa de caderno nem lição escrita — tudo é oral, lúdico e em família;</li><li>Escolha até 2 brincadeiras extras por dia + o 5-Finger Breathing Brain Break.</li>";
+  }else{
+    t.textContent="Lista de materiais";
+    var scriptName=(level==="wolf-cubs-0")?"O script do 5-Finger Breathing (MindUP Brain Break).":"O script do Brain Heart Coherence.";
+    l.innerHTML="<li>Calendário da Vacation Bridge;</li><li>Um caderno para anotar;</li><li>"+scriptName+"</li>";
+  }
+}
 function renderBhc(){
-  var box=$("#bhcBoxes"),badge=$("#bhcBadge");if(!box||!badge)return;
+  var box=$("#bhcBoxes"),badge=$("#bhcBadge"),title=$("#bhcTitle"),guide=$("#bhcGuide");
+  if(!box||!badge)return;
+  var isFive=(level==="cubbies"||level==="wolf-cubs-0");
+  if(title&&guide){
+    if(isFive){
+      title.textContent="5-Finger Breathing (MindUP Brain Break)";
+      guide.innerHTML='<div class="five-finger"><p class="five-finger-note">Slowly trace the outside of your hand with your index finger: <strong>breathe in</strong> as you trace up a finger, and <strong>breathe out</strong> as you trace down.</p><svg class="five-finger-svg" viewBox="0 0 320 220" role="img" aria-label="5-Finger Breathing hand tracing diagram: trace up to breathe in, trace down to breathe out"><path d="M92 195 L82 142 C74 128 54 114 58 100 C62 88 76 94 92 114 L96 62 C96 48 114 48 114 62 L118 106 L124 42 C125 28 143 28 144 42 L148 104 L158 46 C160 32 178 34 176 48 L172 108 L188 64 C193 52 210 58 205 70 L186 128 C184 156 172 180 162 195 Z" fill="color-mix(in srgb, var(--success) 16%, var(--surface))" stroke="var(--success)" stroke-width="3" stroke-linejoin="round"/><circle cx="72" cy="152" r="5" fill="var(--brand)"/><text x="20" y="156" font-size="11" font-weight="700" fill="var(--brand)">Start here</text><text x="195" y="34" font-size="11" font-weight="700" fill="var(--success)">↑ Breathe in</text><text x="195" y="50" font-size="11" font-weight="700" fill="var(--muted)">↓ Breathe out</text><path d="M84 100 L90 70 M117 65 L120 40 M148 65 L152 40 M178 76 L184 58" stroke="var(--success)" stroke-width="2" stroke-dasharray="3 3" fill="none"/></svg></div>';
+    }else{
+      title.textContent="Brain Heart Coherence";
+      guide.innerHTML='<ol><li>Get comfortable and close your eyes.</li><li>Take a deep breath in… out…</li><li>Now focus on your heart area. Think of the word “HAPPY”. Let yourself FEEL happy.</li><li>With your super powers, send happiness to your friends… Family… Brasília… Brasil…</li><li>Now gently go back to your happy heart.</li><li>Take a deep breath in… out…</li><li>Put a smile on your heart and a smile on your face.</li><li>When you are ready, open your eyes!</li></ol>';
+    }
+  }
   var count=clampBhc(S.bhc),done=count>=10;
   badge.textContent=done?"🏁 +5 pts conquistados!":count+"/10 · +5 pts na 🏁";
   badge.classList.toggle("done",done);
   var h="";
   for(var i=0;i<10;i++){
     var ck=i<count;
-    h+='<label class="bhc-box"><input type="checkbox" data-bhc="'+i+'"'+(ck?' checked':'')+' aria-label="Brain Heart Coherence '+(i+1)+' de 10"><span>'+(ck?'✓':(i+1))+'</span></label>';
+    h+='<label class="bhc-box"><input type="checkbox" data-bhc="'+i+'"'+(ck?' checked':'')+' aria-label="'+(isFive?'5-Finger Breathing ':'Brain Heart Coherence ')+(i+1)+' de 10"><span>'+(ck?'✓':(i+1))+'</span></label>';
   }
   h+='<span class="bhc-goal'+(done?' done':'')+'" title="Meta: 10 vezes = +5 pts" aria-hidden="true">🏁</span>';
   box.innerHTML=h;
@@ -1741,7 +1803,7 @@ function summary(){
   return lines.join("\n");
 }
 
-function refresh(){renderCal();renderStreak();renderBhc();renderPts();$("#sumtxt").value=summary();renderLegacyCubs()}
+function refresh(){renderCal();renderStreak();renderMaterials();renderBhc();renderPts();$("#sumtxt").value=summary();renderLegacyCubs()}
 
 var RULES=[[/Affirmation/,"Affirmation"],[/song “Happy”/,"Happy"],[/We wish you a merry christmas/i,"Merry Christmas"],[/Be kind to others/i,"Be Kind"],[/Two Wolves/,"Two Wolves"],[/Super Minds 2/,"Super Minds 2"],[/perseverance/i,"Perseverance"],[/Power Up 1/,"Power Up 1"],[/I Forgive You/,"I Forgive You"],[/Embrace your Mistakes/i,"Embrace Your Mistakes"],[/Think 1/,"Think 1"],[/Think 3/,"Think 3"]];
 var ACT={video:"Abrir vídeo",song:"Abrir música",playlist:"Abrir playlist"};
@@ -1803,7 +1865,7 @@ function openDay(key){
     (wz.d?'<p class="wizer-direction">'+esc(wz.d)+'</p>':'')+
     '<a class="btn wizer-link" href="'+esc(wz.u)+'" target="_blank" rel="noopener noreferrer">Abrir atividade no '+plat+'</a>'+
     '<label><input type="checkbox" id="wizer_check_30" data-i="30"'+(isDayDone(r)?' checked':'')+'><span>Concluí a atividade no '+plat+'</span></label>'+
-    '<p class="note">Ao desmarcar, os extras também serão desmarcados. Respostas, notas e assinatura continuam salvas.</p>'+wzCoach+'</section>';
+    (wz&&wz.p?'<div class="phonics-box"><strong>Phonics Game do dia (opcional · sem tela) 🔤</strong><p>'+esc(wz.p)+'</p></div>':'')+'<p class="note">Ao desmarcar, os extras também serão desmarcados. Respostas, notas e assinatura continuam salvas.</p>'+wzCoach+'</section>';
   dlg.innerHTML='<div class="dh"><span class="ic">'+ico(day.cat)+'</span><div><h2 id="dTitle">'+esc(label)+'</h2><p>'+CAT[day.cat]+'</p></div><button type="button" class="x" id="dClose" aria-label="Fechar">&times;</button></div>'+
     '<div class="db">'+mandatory+'<h3 class="extras-title">Atividades extras · até 2 (1 pt cada)</h3><p class="hint" id="dHint" role="status"></p>'+items+
     '<label class="f">Notes (opcional)<textarea id="dNote" placeholder="Write here / Escreva aqui"></textarea></label>'+
@@ -1928,12 +1990,12 @@ function route(){
   level=LEVELS[h]?h:null;
   var app=$("#app"),landing=$("#landing"),tabs=$("#tabs");
   if(!level){
-    landing.hidden=false;app.hidden=true;app.style.display="none";tabs.hidden=true;
+    landing.hidden=false;app.hidden=true;app.style.display="none";tabs.hidden=true;var hb=$("#homeBtn");if(hb)hb.hidden=true;
     $("#sub").textContent="Atividades de férias em inglês, de 23 de dezembro a 31 de janeiro.";
     renderLanding();renderLegacyCubs();return;
   }
   load();
-  landing.hidden=true;app.hidden=false;app.style.display="flex";tabs.hidden=false;
+  landing.hidden=true;app.hidden=false;app.style.display="flex";tabs.hidden=false;var hb=$("#homeBtn");if(hb)hb.hidden=false;
   $("#sub").textContent=LEVELS[level].name+(LEVELS[level].age?" · "+LEVELS[level].age:"")+" · December 23 – January 31";
   renderTabs();renderLegend();renderRes();
   $("#fName").value=S.name;$("#fTeacher").value=S.teacher;

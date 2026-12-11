@@ -7,11 +7,11 @@
 | Projeto / organização | Joyful Village Vacation Bridge / Joyful Village |
 | Objetivo | Apoiar a prática de inglês nas férias por meio de atividades diárias por nível, acompanhamento e resumo para o Village |
 | Repositório oficial | https://github.com/JoyfulVillage23/joyful-village-vacation-bridge |
-| Última atualização | 2026-12-11 14:01:29 -03:00 — America/Sao_Paulo |
+| Última atualização | 2026-12-11 14:05:01 -03:00 — America/Sao_Paulo |
 | Branch de trabalho registrada | `desenvolvimento-henrique` |
 | Base analisada | `08e04b65b26b60c05d96a02bbe3bffbbebceed8a` |
 | HEAD no início da tarefa atual | `d743c6de754aafb2ff6f3fb5e6f3a4e44ae62da2` — desenvolvimento alinhado ao seu upstream após fetch |
-| Fase atual | Integração autorizada da main `16ba00a` no desenvolvimento, sem conflitos; verificações locais aprovadas e documentação atualizada para o commit de merge |
+| Fase atual | Integração autorizada da main até `7900229` no desenvolvimento, sem conflitos; verificações locais aprovadas e documentação atualizada para o envio autorizado |
 
 ## Resumo executivo
 
@@ -49,7 +49,7 @@ Na tarefa seguinte, foram localizados `vacation-bridge.html` e `Code.gs` em Down
 
 ## Arquitetura e tecnologias
 
-**Estado recebido da main em 11/12/2026:** `16ba00a` integrado no desenvolvimento sem alterações adicionais nos três arquivos do cliente. São seis níveis e 40 datas por nível. A obrigatória pode abrir YouTube, Wordwall ou Wizer.me; índice 30, extras e assinatura mantêm as regras locais anteriores. Novo contador `S.bhc` de 0 a 10 dá +5 pontos ao atingir 10; o cliente envia `state.bhc` e solicita IA por `ai_feedback`. Chaves locais existentes preservadas; dados antigos sem BHC carregam com zero. A inclusão de Cubbies, do card azul e desses recursos veio da main, sem implementação independente pelo agente. As referências de 04/12 e os testes de navegador abaixo são históricos; não comprovam o servidor ou a interface novos.
+**Estado recebido da main em 11/12/2026:** integrada até `7900229`, sem alterações adicionais nos arquivos do cliente. São seis níveis e 40 datas por nível. A obrigatória pode abrir YouTube, Wordwall ou Wizer.me; índice 30, extras e assinatura mantêm as regras locais anteriores. Contador `S.bhc` de 0 a 10 dá +5 pontos ao atingir 10; o cliente envia `state.bhc` e solicita IA por `ai_feedback`. Cubbies tem extras próprios, histórias em pares de dois dias e phonics opcional; Cubbies/Cubs 0 usam o guia 5-Finger Breathing. Há botão de retorno Níveis e um HTML adicional idêntico à entrada na importação. Chaves locais existentes preservadas; dados antigos sem BHC carregam com zero. Essas inclusões vieram da main, sem implementação independente pelo agente. As referências de 04/12 e os testes de navegador abaixo são históricos; não comprovam o servidor ou a interface novos.
 
 **Regras funcionais registradas em 04/12/2026:** lidos integralmente os dois documentos indicados e as três tabelas Cubs vinculadas. Implementados `wolf-cubs-0`, `wolf-cubs-1`, `wolf-cubs-2`, `wolves` e `advanced`, com 40 folhas cada. Obrigatória Wizer.me (índice 30, 3 pontos) desbloqueia até dois extras de 1 ponto; assinatura salva vale zero. Calendário, extras, recursos, identidade online e redesign preservados. Recuperação explícita do antigo Cubs mantém sua chave original e não transporta conexão/PIN. Testes locais aprovados, sem acesso ao servidor real; publicação do cliente/Apps Script ainda precisa ser coordenada. As seções históricas anteriores descrevem as regras vigentes na época.
 
@@ -73,7 +73,7 @@ Na tarefa seguinte, foram localizados `vacation-bridge.html` e `Code.gs` em Down
 - **Identidade e PIN no código recebido em 03/12:** nível + sessão + teacher + nome; `norm_` ignora acentos, maiúsculas/minúsculas e espaços excedentes de teacher/nome. Se a identidade ainda não existe, `enter` grava os quatro dígitos escolhidos pelo usuário; se existe, exige igualdade com o PIN salvo e explica eventual homônimo, sugerindo mais letras do sobrenome. `Answers` usa a mesma composição normalizada; a remoção da chave antiga também confere teacher. PIN em texto legível; sem ação de recuperação/troca ou controle explícito de tentativas neste arquivo. O ID único foi adiado; o armazenamento do navegador continua somente por nível.
 - **Pontos do cliente:** obrigatória 3 + até dois extras de 1, assinatura zero, 5 por bloco completo de cinco dias consecutivos com a obrigatória marcada, mais bônus manual recebido online. A main de 11/12 acrescenta +5 ao completar 10 práticas BHC. O total pode superar os 5 pontos de atividades por dia devido aos bônus discriminados. A comparação com `Code.gs` registrada em 04/12 precede BHC; não comprova a regra nova no servidor.
 - **Outros serviços:** Google Fonts (DM Sans); links para vídeos e playlists no YouTube; Clipboard para cópia, com alternativa de seleção manual.
-- **Estrutura:** três arquivos de aplicação (`index.html`, `styles.css`, `script.js`), pasta `assets/` com a logo e quatro arquivos de documentação/configuração local, detalhados no README. Os três arquivos e a pasta de imagens precisam acompanhar qualquer cópia ou publicação autorizada. Sem `package.json`, lockfile, build ou dependências instaláveis declaradas.
+- **Estrutura:** entrada `index.html`, `styles.css`, `script.js`, pasta `assets/` com as duas logos e documentação/configuração local, detalhados no README. A main de 11/12 acrescenta `joyful_village_vacation_bridge.html`, cópia do HTML principal na versão recebida. Preservar todos os arquivos importados. Sem `package.json`, lockfile, build ou dependências instaláveis declaradas.
 - **Hospedagem e deploy:** [GitHub Pages do repositório](https://joyfulvillage23.github.io/joyful-village-vacation-bridge/) acessível em 2026-12-02, com HTML idêntico à `origin/main` em `08e04b6`; usado como referência publicada nos prints. Processo/configuração de deploy, responsáveis e ambiente de teste ainda não confirmados. Nenhuma publicação executada.
 - **Execução local:** abrir `index.html` ou usar servidor estático conforme o README. Nenhuma variável de ambiente é consumida atualmente.
 
@@ -83,7 +83,7 @@ Estados permitidos: **Concluído**, **Em desenvolvimento**, **Pendente**, **Agua
 
 | Funcionalidade / entrega | Estado | Evidência e limite |
 | --- | --- | --- |
-| Dados dos seis níveis e 240 atividades diárias | Necessita revisão | Estrutura, 40 datas por nível e URLs HTTPS conferidas em Node; arquivos idênticos à main `16ba00a`. Disponibilidade e conteúdo externos não conferidos; validação no Chrome de 04/12 cobria os cinco níveis anteriores |
+| Dados dos seis níveis e 240 atividades diárias | Necessita revisão | Estrutura, 40 datas por nível e URLs HTTPS conferidas em Node; arquivos idênticos à main `7900229`. Disponibilidade e conteúdo externos não conferidos; validação no Chrome de 04/12 cobria os cinco níveis anteriores |
 | Cubbies, Wordwall, tracker BHC e feedback por IA recebidos da main | Necessita revisão | Integração sem conflitos; carregamento local fictício e bônus BHC verificados em Node. Sem teste novo de navegador ou Apps Script/IA publicados |
 | Navegação por nível e renderização de calendários | Concluído | Cinco níveis × quatro larguras × dois temas; 40 dias por nível, sem overflow, preferências/cores e logo preservadas |
 | Obrigatória, desbloqueio e limite de dois extras | Concluído | Wizer=3, extras até 2, terceiro bloqueado, assinatura=0; seleção ao escrever/emoção, desmarcar e preservar respostas verificados no Chrome |
@@ -527,6 +527,15 @@ Outras limitações: datas e listas estão fixas no código; a interpretação d
 - Limites: zero chamadas externas ou dados reais. Não realizados novos testes de navegador, disponibilidade dos links ou fluxo completo de cadastro/sincronização/IA. Apps Script/planilha não foram alterados ou publicados; suporte do servidor a Cubbies, `state.bhc` e `ai_feedback` continua sem confirmação. Testes históricos não comprovam esses recursos novos.
 - Este registro acompanha o commit de merge autorizado, com mensagem `merge: atualiza desenvolvimento-henrique com a main`. O hash final, o sucesso do push e as contagens remotas são conferidos após o envio e informados na entrega; não podem ser deduzidos desta cópia preparada antes do commit. Main e configuração de upstream permanecem intactas; nenhum PR/deploy executado.
 
+### Novos commits da main recebidos durante a integração — 2026-12-11
+
+- Usuário informou nova atualização na main e perguntou como incorporá-la. Explicado o fluxo: conferir árvore limpa na `desenvolvimento-henrique`, `git fetch origin`, `git merge origin/main`, revisar/testar e `git push origin desenvolvimento-henrique`. Pull sem argumentos continua consultando o upstream do desenvolvimento; não trocar esse upstream para main.
+- Novo fetch recebeu dois commits, `6c12df6` e `7900229eb7e3d118309b2a1e7f96098f9498cafe`. A primeira integração já preparada foi concluída em `b140afb`; em seguida `git merge --no-commit --no-ff origin/main` incorporou os dois novos commits sem conflitos. Nenhum reset, descarte ou rebase.
+- Novidades desse complemento: botão Níveis, materiais específicos, guia 5-Finger Breathing para Cubbies/Cubs 0, extras próprios de Cubbies, histórias repetidas em pares de dois dias e jogos opcionais de phonics. Recebido também `joyful_village_vacation_bridge.html`, idêntico a `index.html` nessa revisão, com referências relativas existentes. Mantidos todos os arquivos da main sem edição funcional adicional.
+- Reexecutadas verificações proporcionais à nova versão: sintaxe; quatro arquivos recebidos idênticos a `origin/main`; 240 registros HTTPS; 20 pares Cubbies com mesmo vídeo/phonics e instruções 1/2 e 2/2; dados/recursos dos cinco níveis anteriores idênticos a `16ba00a`; seis carregamentos fictícios, dias/respostas preservados, inicialização/persistência de BHC e pontos locais aprovados. Ambos os HTMLs sem IDs duplicados e com oito referências locais existentes; documentação UTF-8, blocos de código e links locais verificados. Roteiro/relatório ignorados: `.tmp/sync-main-2026-12-11/verify.cjs` e `checks-latest.json`.
+- Nenhum teste novo de navegador ou serviço real; zero chamadas externas/dados reais. Limites de Apps Script/IA/plataformas permanecem. AGENTS, README e este status refletem a versão mais recente; nada além da integração/documentação foi implementado.
+- Mensagem do merge complementar: `merge: incorpora atualizacoes recentes da main`. Ambos os merges seguem no envio autorizado somente para desenvolvimento. Hash final, sucesso do push, árvore limpa e alinhamento remoto devem ser conferidos ao concluir e informados na entrega; este registro é preparado antes desse commit.
+
 ## Próximas tarefas
 
 
@@ -558,11 +567,11 @@ As correções abaixo são **propostas para priorização, ainda sem autorizaç�
 ## Ponto de retomada
 
 - **Última tarefa:** integrar as atualizações da main no desenvolvimento e enviar essa branch, conforme autorização expressa.
-- **Estado da entrega:** merge automático de `origin/main` (`16ba00a`) aplicado sem conflitos na `desenvolvimento-henrique`; cliente idêntico à main e documentação atualizada. Este registro acompanha o commit de integração; resultado do push e hash final são confirmados na entrega. Sem PR, alteração da main ou deploy.
+- **Estado da entrega:** atualizações de `origin/main` até `7900229` aplicadas sem conflitos na `desenvolvimento-henrique`; quatro arquivos do cliente idênticos à main e documentação atualizada. Este registro acompanha o merge complementar; resultado do push e hash final são confirmados na entrega. Sem PR, alteração da main ou deploy.
 - **Concluído:** governança, análises e testes anteriores; leitura do brand kit e repaginação visual com validação local, conforme os resultados e limites registrados acima.
 - **Ainda precisa ser feito:** em tarefa própria, revisar/testar no navegador e validar o contrato do servidor para Cubbies/Wordwall, BHC e IA. Não implementar Cubbies do zero: o código já veio da main. Verificações locais delimitadas de dados/estado/pontos passaram; não substituem o fluxo online. Cadastro/reentrada, domínio/HTTPS, disponibilidade de links, B09 e demais pendências anteriores continuam sem validação nova; não implementar correções extras automaticamente.
 - **Bloqueios:** falta de identificação da implantação/planilha/ambiente de teste limita validação online. Publicação e alterações no servidor/infraestrutura dependem de autorização própria e alinhamento com a autora; backup antes de mudanças no servidor/dados. Sem bloqueio para trabalho local solicitado.
-- **Próxima ação recomendada:** concluir/verificar commit e push autorizados somente no desenvolvimento e aguardar a próxima tarefa. Mensagem de integração: `merge: atualiza desenvolvimento-henrique com a main`.
-- **Git no momento desta atualização:** pais do merge preparado: desenvolvimento `d743c6de754aafb2ff6f3fb5e6f3a4e44ae62da2` e main `16ba00acd91eb5f2699a66baf1e7eb0aaa3cd41f`. Referências finais devem ser conferidas após commit/push; os três arquivos de aplicação incluem integralmente a main, com registros documentais exclusivos preservados.
+- **Próxima ação recomendada:** concluir/verificar commit e push autorizados somente no desenvolvimento e aguardar a próxima tarefa. Mensagem complementar: `merge: incorpora atualizacoes recentes da main`.
+- **Git no momento desta atualização:** primeira integração concluída em `b140afb`; pais do merge complementar preparado: esse commit e main `7900229eb7e3d118309b2a1e7f96098f9498cafe`. Referências finais devem ser conferidas após commit/push; os arquivos de aplicação incluem integralmente a main, com registros documentais exclusivos preservados.
 - **Continuidade em outro computador:** após o push confirmado na entrega, fazer fetch e comparar com `origin/desenvolvimento-henrique`; não presumir que um clone antigo já tem a integração. Capturas ignoradas exigem transferência separada; manter HTML/CSS/JavaScript e as duas logos em `assets/`. Progresso do navegador não acompanha o Git.
 - **Para a próxima sessão:** ler integralmente `AGENTS.md` e este arquivo; conferir branch/estado/remoto, fazer fetch quando possível, revisar diferenças e só então retomar. Não repetir testes como se comprovassem o servidor real.
