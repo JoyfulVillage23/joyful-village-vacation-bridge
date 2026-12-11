@@ -426,3 +426,9 @@ dialog::backdrop { background: rgb(30 15 40 / 60%); }
 }
 .phonics-box strong { display: block; font-size: 13px; color: var(--heading); margin-bottom: 4px; }
 .phonics-box p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--text); }
+
+.five-finger-img {
+  width: 100%; max-width: 360px; height: auto; display: block;
+  margin-inline: auto; border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--success) 26%, var(--line));
+}
