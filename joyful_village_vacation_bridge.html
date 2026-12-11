@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joyful Village Vacation Bridge</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="masthead">
+    <div class="wrap hero-top">
+      <p class="brand">
+        <img class="brand-logo-light" src="assets/joyful-village-logo.png" alt="Joyful Village" width="644" height="387">
+        <img class="brand-logo-dark" src="assets/joyful-village-logo-dark.png" alt="Joyful Village" width="1080" height="650">
+      </p>
+      <div class="hero-actions">
+        <a class="home-btn" id="homeBtn" href="#" hidden aria-label="Voltar para a escolha de níveis" title="Voltar para os níveis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span>Níveis</span>
+        </a>
+        <button type="button" class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="Modo escuro" title="Ativar modo escuro">
+        <span class="theme-thumb" aria-hidden="true"></span>
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap hero-content">
+    <div class="hero-heading">
+      <h1>Vacation Bridge</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Níveis" hidden></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card legacy-progress" id="legacyProgress" aria-labelledby="legacyTitle" hidden>
+    <h2 id="legacyTitle">Seu progresso anterior</h2>
+    <p class="note" id="legacyMessage"></p>
+    <button type="button" class="btn ghost" id="importLegacyBtn" hidden>Usar progresso anterior neste nível</button>
+  </section>
+  <section id="landing">
+    <h2>Escolha o nível do aluno</h2>
+    <p class="lead">Cada nível tem seu próprio calendário e suas próprias atividades. O progresso fica salvo neste aparelho, então use sempre o mesmo celular ou computador.</p>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <div id="app" hidden>
+    <section class="top">
+      <div class="card registration">
+        <div class="fields">
+          <label class="f">First name + last initial<input type="text" id="fName" autocomplete="off" maxlength="40" placeholder="Ex.: Ana L"></label>
+          <label class="f">Teacher<input type="text" id="fTeacher" autocomplete="off"></label>
+        </div>
+        <div id="online" hidden>
+          <div class="fields online-fields">
+            <label class="f">Session<select id="fSess"><option value="">Escolha…</option><option value="MWM">MWM · Mon/Wed Morning</option><option value="MWA">MWA · Mon/Wed Afternoon</option><option value="TTHM">TTHM · Tue/Thu Morning</option><option value="TTHA">TTHA · Tue/Thu Afternoon</option></select></label>
+            <label class="f">PIN (4 números)<input type="text" id="fPin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+            <div class="online-action"><button type="button" class="btn" id="goBtn">Salvar online</button></div>
+          </div>
+          <p class="note" id="onMsg"></p>
+        </div>
+      </div>
+      <div class="card streak">
+        <h2>Day Streak!</h2>
+        <div class="num"><span id="sNum">0</span> <small>de <span id="sTot">40</span> dias</small></div>
+        <div class="bar" role="progressbar" aria-label="Dias concluídos" aria-valuemin="0" aria-valuemax="40" id="sBar"><i id="sFill" style="width:0"></i></div>
+        <div class="pts"><span>Pontos</span> <b id="pts">—</b></div>
+        <p class="note" id="ptsNote"></p>
+      </div>
+    </section>
+
+    <details class="card instructions" open>
+      <summary>Vacation Bridge Instructions</summary>
+      <ol class="steps">
+        <li>Veja o ícone do dia no calendário;</li>
+        <li>Confira na legenda o que o ícone representa;</li>
+        <li>Toque no dia, abra a atividade obrigatória (Wordwall ou Wizer.me) e conclua;</li>
+        <li>Marque “Concluí a atividade” para registrar os 3 pontos e desbloquear os extras;</li>
+        <li>Na lista do tema do dia, escolha até 2 extras, em qualquer ordem. Depois de concluir, marque as caixinhas (1 ponto cada, até 5 pontos de atividades por dia);</li>
+        <li>Peça a assinatura do seu responsável (campo “Assinatura do responsável” em cada dia). A assinatura fica salva e não vale pontos;</li>
+        <li>Traga as atividades que você completou para o Village e receba seu prêmio!</li>
+      </ol>
+    </details>
+
+    <section class="calendar-section">
+      <h2>Calendar</h2>
+      <div class="legend" id="legend"></div>
+      <div class="months">
+        <div class="month"><h3>December 2026</h3><div class="grid" id="gDec"></div><p class="note">25 Christmas · 31 New Year’s Eve</p></div>
+        <div class="month"><h3>January 2027</h3><div class="grid" id="gJan"></div></div>
+      </div>
+    </section>
+
+    <section class="materials">
+      <div class="card">
+        <h3 id="matTitle">Lista de materiais</h3>
+        <ul id="matList">
+          <li>Calendário da Vacation Bridge;</li>
+          <li>Um caderno para anotar;</li>
+          <li>O script do Brain Heart Coherence.</li>
+        </ul>
+      </div>
+      <div class="card bhc">
+        <h3 id="bhcTitle">Brain Heart Coherence</h3>
+        <div id="bhcGuide">
+          <ol>
+            <li>Get comfortable and close your eyes.</li>
+            <li>Take a deep breath in… out…</li>
+            <li>Now focus on your heart area. Think of the word “HAPPY”. Let yourself FEEL happy.</li>
+            <li>With your super powers, send happiness to your friends… Family… Brasília… Brasil…</li>
+            <li>Now gently go back to your happy heart.</li>
+            <li>Take a deep breath in… out…</li>
+            <li>Put a smile on your heart and a smile on your face.</li>
+            <li>When you are ready, open your eyes!</li>
+          </ol>
+        </div>
+        <div class="bhc-tracker" aria-label="Progresso do Brain Heart Coherence">
+          <div class="bhc-head">
+            <span class="bhc-title">Pratique 10 vezes durante as férias</span>
+            <span class="bhc-badge" id="bhcBadge">0/10 · +5 pts na 🏁</span>
+          </div>
+          <div class="bhc-boxes" id="bhcBoxes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Recursos Digitais</h2>
+      <div class="res" id="res"></div>
+    </section>
+
+    <section class="card village-summary">
+      <h2>Resumo para o Village</h2>
+      <p class="lead">Os dias concluídos aparecem aqui. Copie e envie para a teacher, ou mostre esta tela na aula.</p>
+      <textarea id="sumtxt" readonly aria-label="Resumo dos dias concluídos"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBtn" type="button">Copiar resumo</button>
+        <span class="flash" id="flash" role="status"></span>
+        <button class="btn warn" id="resetBtn" type="button">Apagar progresso</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dTitle"></dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
