@@ -22,7 +22,7 @@ Leia integralmente [AGENTS.md](AGENTS.md) e [PROJECT_STATUS.md](PROJECT_STATUS.m
 | `README.md` | Configuração e execução local |
 | `.gitignore` | Exclusões de arquivos locais e sensíveis |
 
-O cliente usa JavaScript sem framework, `localStorage`, `fetch`, Clipboard e SVG inline. A fonte DM Sans vem do Google Fonts; músicas, vídeos e playlists abrem no YouTube e as folhas obrigatórias abrem no Wizer.me. O cliente calcula os pontos de atividades/sequência; sincronização e bônus manual da teacher dependem de um Google Apps Script cujo código não está versionado aqui.
+O cliente usa JavaScript sem framework, `localStorage`, `fetch`, Clipboard e SVG inline. A fonte DM Sans vem do Google Fonts; atividades e recursos abrem no YouTube, Wordwall ou Wizer.me. O cliente calcula os pontos de atividades, sequência e Brain Heart Coherence (BHC); sincronização, bônus manual da teacher e feedback por IA dependem de um Google Apps Script cujo código não está versionado aqui.
 
 Não há `package.json`, instalação de dependências ou etapa de build. Não há leitura de variáveis de ambiente. O [GitHub Pages do repositório](https://joyfulvillage23.github.io/joyful-village-vacation-bridge/) foi consultado em 02/12/2026 e correspondeu à versão antiga da `main`; configuração, responsáveis pelo deploy e ambiente de teste continuam pendentes de confirmação.
 
@@ -34,7 +34,7 @@ A apresentação segue o [Brand Kit do Ecossistema Joyful Village](https://docs.
 
 O tema escuro segue a seção Dark Mode do guia: fundo `#17121F`, cards `#231A30`, superfícies elevadas e cabeçalho `#30233D`, ação `#C39BE8`, hover `#D2B1EF` e foco amarelo `#FCBB0B`. A faixa da marca acompanha o tema. A logo original fica no claro; no dark aparece a versão branca/amarela fornecida em 06/12/2026. Ambos os PNGs permanecem originais, com transparência real e sem base própria ou filtros; apenas uma logo fica visível conforme o tema efetivo. Categorias mantêm a relação com a legenda; os estados concluídos têm ajustes de contraste para os números.
 
-Nos cinco cards da tela inicial, fundos e bordas recebem tons suaves das camisetas: verde em Cubs 0, amarelo em Cubs 1, laranja em Cubs 2, vermelho em Wolves e roxo em Advanced. São misturas das cores institucionais com as superfícies existentes, com intensidade própria para claro/escuro. Em 07/12, por solicitação do usuário, as tags acima dos títulos foram retiradas e o card vermelho passou a exibir “Wolves 2 & 3”. Descrições, ordem, cores, destinos e conteúdo das trilhas foram preservados. Os metadados de idade e nomes usados nas abas/resumos continuam iguais; o ajuste de texto é somente na página inicial.
+Nos cards da tela inicial, fundos e bordas recebem tons suaves das camisetas: verde em Cubs 0, amarelo em Cubs 1, laranja em Cubs 2, vermelho em Wolves e roxo em Advanced. São misturas das cores institucionais com as superfícies existentes, com intensidade própria para claro/escuro. Em 07/12, por solicitação do usuário, as tags acima dos títulos foram retiradas e o card vermelho passou a exibir “Wolves 2 & 3”. A main integrada em 11/12 acrescenta Cubbies como primeiro card, em azul suave, e deixa vazios os metadados de idade das três trilhas Cubs. Esses arquivos foram importados sem ajustes adicionais de design.
 
 ## Clonar e configurar
 
@@ -51,6 +51,8 @@ git rev-list --left-right --count HEAD...origin/desenvolvimento-henrique
 ```
 
 Em cópia existente, execute o protocolo do `AGENTS.md` e preserve alterações locais antes de trocar de branch ou sincronizar. Não use `git pull` automaticamente diante de divergências.
+
+Nesta branch, `git pull` consulta `origin/desenvolvimento-henrique`. Atualizações feitas somente na `main` exigem integração separada de `origin/main` na branch de desenvolvimento, após fetch, diagnóstico e autorização aplicável. Um push do desenvolvimento não abre PR nem integra alterações na `main`.
 
 ## Executar localmente
 
@@ -70,26 +72,28 @@ O comando Python é uma instrução de execução; sua execução nesta tarefa n
 
 ## Comportamento atual
 
-- Níveis: Wolf Cubs 0, Wolf Cubs 1, Wolf Cubs 2, Wolves e Wolves 4 & Advanced, acessíveis por `#wolf-cubs-0`, `#wolf-cubs-1`, `#wolf-cubs-2`, `#wolves` e `#advanced`.
-- Cada nível tem 40 folhas obrigatórias em `WIZER_BY_LEVEL` (200 no total). A folha do dia abre no Wizer.me; o aluno marca sua conclusão na caixinha, sem verificação automática com a plataforma. O índice 30 em `acts` registra essa conclusão, valendo 3 pontos e desbloqueando os extras.
+- Níveis: Cubbies, Wolf Cubs 0, Wolf Cubs 1, Wolf Cubs 2, Wolves e Wolves 4 & Advanced, acessíveis por `#cubbies`, `#wolf-cubs-0`, `#wolf-cubs-1`, `#wolf-cubs-2`, `#wolves` e `#advanced`.
+- Cada nível tem 40 atividades obrigatórias em `WIZER_BY_LEVEL` (240 no total). Na versão da main `16ba00a`, são 40 links YouTube para Cubbies, 178 Wordwall e 22 Wizer.me. O aluno marca sua conclusão na caixinha, sem verificação automática com as plataformas. O índice 30 em `acts` registra essa conclusão, valendo 3 pontos e desbloqueando os extras.
 - Extras mantêm as categorias Songs, Relationships, Mindfulness, Video e Goals; até dois por dia, 1 ponto cada. As três trilhas Cubs compartilham as listas antigas e recursos, com folhas obrigatórias e instruções curtas próprias.
 - Respostas escritas e emoções em atividades aplicáveis, notas e assinatura digitada do responsável.
-- Dia concluído exige a marcação do Wizer.me; barra e resumo usam essa regra. São até 5 pontos de atividades por dia; assinatura salva vale 0. O total também inclui o bônus existente de sequência (5 por bloco de cinco dias consecutivos) e o bônus manual da teacher recebido do servidor. A interface discrimina essas parcelas; “Day Streak!” representa a quantidade de dias concluídos.
+- Dia concluído exige a marcação da obrigatória; barra e resumo usam essa regra. São até 5 pontos de atividades por dia; assinatura salva vale 0. O total também inclui o bônus de sequência (5 por bloco de cinco dias consecutivos), BHC e o bônus manual da teacher recebido do servidor. A interface discrimina essas parcelas; “Day Streak!” representa a quantidade de dias concluídos.
+- Tracker Brain Heart Coherence: contador `S.bhc` por nível, de 0 a 10; completar 10 acrescenta 5 pontos. Estado local antigo sem o campo carrega com zero; o salvamento online envia `state.bhc`.
+- Botões de feedback de escrita por IA enviam `action: "ai_feedback"`, nível, enunciado e texto ao Apps Script. A interface foi recebida da main; funcionamento e contrato do servidor publicado ainda não foram verificados.
 - Salvamento no navegador separado por nível, sob chaves `vb2026-<nível>`. Não há separação local por aluno.
 - Cadastro/conexão por primeiro nome + inicial do sobrenome, teacher, sessão e PIN de quatro dígitos; sincronização automática após conexão, preservando essa identidade e o contrato recebido do Apps Script.
 - Apagamento do progresso local mediante segundo clique de confirmação. Não equivale a apagar dados no servidor.
-- Layout ajustado à largura do aparelho, com textos e campos maiores, botões com altura mínima de 48px e meses empilhados em telas menores. Diálogos aproveitam a largura do celular e mantêm o cabeçalho/fechar visíveis durante a rolagem. As cinco abas usam duas colunas no celular, com a última ocupando a largura inteira.
+- Layout ajustado à largura do aparelho, com textos e campos maiores, botões com altura mínima de 48px e meses empilhados em telas menores. Diálogos aproveitam a largura do celular e mantêm o cabeçalho/fechar visíveis durante a rolagem. As seis abas usam duas colunas no celular.
 - Recursos Digitais em duas colunas com cards quadrados até 600px e três colunas acima disso, preservando títulos, tipos e links.
 - Logo original transparente no cabeçalho claro; versão branca/amarela transparente exclusivamente no dark, sem base própria atrás das imagens.
 - Interruptor de sol/lua, sem menu, alterna entre claro/escuro por clique, toque ou arraste horizontal. Sem escolha manual salva, acompanha o dispositivo; sem preferência detectável, usa claro. Enter/Espaço alternam e as setas esquerda/direita escolhem claro/escuro; a animação respeita movimento reduzido.
 - A escolha manual fica em `vb-theme`, é independente do progresso e se sincroniza entre abas da mesma origem. Se o armazenamento estiver indisponível, a troca funciona na página atual. Não há opção visual “Sistema”; o comportamento automático é usado quando não existe preferência manual válida.
-- Temas claro/escuro e layouts verificados em Chrome com larguras de 320 a 1920px. Validação em aparelhos físicos, Safari e auditoria completa de acessibilidade permanecem pendentes.
+- Temas claro/escuro e layouts das versões anteriores verificados em Chrome com larguras de 320 a 1920px. A integração de 11/12 teve verificações estáticas e de estado local em Node.js, sem nova rodada no navegador. Validação em aparelhos físicos, Safari e auditoria completa de acessibilidade permanecem pendentes.
 
 Consulte o status para a classificação de verificação de cada funcionalidade e os riscos conhecidos. A existência desses fluxos no código não comprova funcionamento integral da integração online.
 
 O `Code.gs` recebido em 03/12/2026 identifica o cadastro por nível + sessão + teacher + nome, ignorando acentos, maiúsculas/minúsculas e espaços excedentes em teacher/nome. O cliente guarda a teacher usada na conexão para salvar e reconectar com a mesma identidade. Conexões antigas sem essa informação pedem entrada novamente, preservando dias e respostas locais. O campo orienta a inicial do sobrenome, mas não exige um formato específico. Homônimos com a mesma combinação ainda podem colidir; o ID único foi adiado pelo usuário. O armazenamento local continua separado apenas por nível.
 
-O guia e o servidor recebidos em 04/12/2026 atualizam os cinco níveis e as regras acima, mantendo essa identificação. Esse Apps Script está fora do Git e não foi publicado nesta tarefa. A autora coordenará sua atualização com a do cliente; a versão recebida não comprova o código em produção. Não publicar o cliente novo com servidor antigo: ele pode rejeitar os novos níveis ou descartar o índice 30. Fazer backup da planilha e combinar a atualização antes de qualquer publicação/migração.
+O guia e o servidor recebidos em 04/12/2026 cobrem os cinco níveis anteriores e mantêm essa identificação. A main integrada em 11/12 acrescenta Cubbies, BHC e feedback por IA no cliente; não foi recebido nem validado um servidor correspondente nesta tarefa. Esse Apps Script está fora do Git e não foi publicado pelo agente. A autora coordenará sua atualização com a do cliente; a versão recebida não comprova o código em produção. Antes de publicar, confirmar suporte aos seis níveis, índice 30, `state.bhc` e `ai_feedback`, fazer backup da planilha e combinar qualquer atualização/migração.
 
 O documento do servidor contém uma linha literal `|---|` entre `clean_` e `norm_`, inválida em JavaScript. A autora deve conferir e remover esse separador se estiver no editor antes do deploy. Nos testes locais ele foi retirado apenas da cópia temporária de teste; documento, Apps Script e planilha reais não foram modificados.
 
@@ -113,7 +117,7 @@ git diff --check
 git status --short --branch
 ```
 
-Não há suíte automatizada versionada. Para uma alteração funcional, verificar localmente os fluxos afetados e eventuais regressões: navegação nos cinco níveis; folha correta por data; bloqueio dos extras antes da obrigatória; 3 + até 2 pontos e assinatura zero; abertura/fechamento de dias; respostas, notas e assinatura; recarga e isolamento de armazenamento; recuperação do Cubs antigo sem sobrescrever dados; resumo e cópia; confirmação de apagamento; responsividade, tema e teclado. Usar exclusivamente dados fictícios. Testes online exigem ambiente de teste designado e conferência do estado no servidor; esse ambiente ainda precisa ser identificado.
+Não há suíte automatizada versionada. Para uma alteração funcional, verificar localmente os fluxos afetados e eventuais regressões: navegação nos seis níveis; atividade correta por data; bloqueio dos extras antes da obrigatória; 3 + até 2 pontos e assinatura zero; BHC e seu bônus; abertura/fechamento de dias; respostas, notas e assinatura; recarga e isolamento de armazenamento; recuperação do Cubs antigo sem sobrescrever dados; resumo e cópia; confirmação de apagamento; responsividade, tema e teclado. Usar exclusivamente dados fictícios. Testes online de cadastro, sincronização e IA exigem ambiente de teste designado e conferência do estado no servidor; esse ambiente ainda precisa ser identificado.
 
 Antes de encerrar uma tarefa, registrar resultados e limites no `PROJECT_STATUS.md`, inclusive quando só houver análise estática ou simulação.
 
