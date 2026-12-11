@@ -137,14 +137,257 @@ var LEVELS={
 /* Cubs tracks share the original extra activities and digital resources. */
 var cubsExtras=LEVELS["wolf-cubs"];
 LEVELS={
- "wolf-cubs-0":{name:"Wolf Cubs 0",age:"Age 5",blurb:"Letras, vocabulário e escuta com atividades curtinhas no Wordwall e Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
- "wolf-cubs-1":{name:"Wolf Cubs 1",age:"Age 6",blurb:"Leitura inicial, sons, rimas e frases curtas no Wordwall e Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
- "wolf-cubs-2":{name:"Wolf Cubs 2",age:"Ages 7–8",blurb:"Ortografia, prefixos/sufixos e histórias curtas no Wordwall e Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
+ "cubbies":{name:"Cubbies",age:"",blurb:"Histórias animadas (Mabi Tales) e músicas curtinhas em inglês para assistir em família.",res:[["The Alphabet Hip-Hop","song"],["Phonics Song (Gracie's Corner)","song"],["If You're Happy and You Know It","song"],["Apples and Bananas Song","song"],["Affirmation","song"],["Happy","song"],["Merry Christmas","song"]],lists:cubsExtras.lists},
+ "wolf-cubs-0":{name:"Wolf Cubs 0",age:"",blurb:"Letras, vocabulário e escuta com atividades curtinhas no Wordwall e Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
+ "wolf-cubs-1":{name:"Wolf Cubs 1",age:"",blurb:"Leitura inicial, sons, rimas e frases curtas no Wordwall e Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
+ "wolf-cubs-2":{name:"Wolf Cubs 2",age:"",blurb:"Ortografia, prefixos/sufixos e histórias curtas no Wordwall e Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
  wolves:LEVELS.wolves,advanced:LEVELS.advanced
 };
 
 /* Daily activities: Wordwall (178 days) + Wizer.me (22 days). */
 var WIZER_BY_LEVEL = {
+  "cubbies": {
+      "12-23": {
+          "g": "Mabi Tales",
+          "t": "Brown Bear, Brown Bear, What Do You See?",
+          "u": "https://youtu.be/cOfzTsIN7xc?si=gRcQf112X72c-Fwv",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "12-24": {
+          "g": "Mabi Tales",
+          "t": "Little Red Riding Hood",
+          "u": "https://youtu.be/RT-EwqgHqCk?feature=shared",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "12-25": {
+          "g": "Mabi Tales",
+          "t": "The Night Before Christmas",
+          "u": "https://youtu.be/3BNq2EP6U90?si=4F5rfR3yVHVcgf7b",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "12-26": {
+          "g": "Mabi Tales",
+          "t": "The Three Little Pigs",
+          "u": "https://youtu.be/NnQzOZRkhx4?si=Seh4IxO93-tmnD1n",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "12-27": {
+          "g": "Mabi Tales",
+          "t": "The Very Hungry Caterpillar",
+          "u": "https://youtu.be/75NQK-Sm1YY?feature=shared",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "12-28": {
+          "g": "Mabi Tales",
+          "t": "Goldilocks And The Three Bears",
+          "u": "https://youtu.be/qOJ_A5tgBKM?feature=shared",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "12-29": {
+          "g": "Mabi Tales",
+          "t": "Jack and the Beanstalk",
+          "u": "https://youtu.be/Sg0Bf2VAvlk?feature=shared",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "12-30": {
+          "g": "Mabi Tales",
+          "t": "Cinderella",
+          "u": "https://youtu.be/BXDsucz23OA?feature=shared",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "12-31": {
+          "g": "Mabi Tales",
+          "t": "Going on a Bear Hunt",
+          "u": "https://youtu.be/5_ShP3fiEhU?si=AMT_ay2xptmPIWh7",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "1-1": {
+          "g": "Mabi Tales",
+          "t": "The Gingerbread Man",
+          "u": "https://youtu.be/YoQyyB5xvLk?feature=shared",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "1-2": {
+          "g": "Mabi Tales",
+          "t": "Pete the Cat: I Love My White Shoes",
+          "u": "https://youtu.be/ew20Wt69Uls?si=OKiBNZztBmQMhI-J",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "1-3": {
+          "g": "Mabi Tales",
+          "t": "Elmer the Patchwork Elephant",
+          "u": "https://youtu.be/DmD02WayhbA?si=AvUd1V2E0dQfLc7D",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "1-4": {
+          "g": "Mabi Tales",
+          "t": "Snow White",
+          "u": "https://youtu.be/k9vcFAZBzt0?si=oUASzeIPGBw3uGHR",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "1-5": {
+          "g": "Mabi Tales",
+          "t": "The Little Red Hen",
+          "u": "https://youtu.be/CLqGLE5zTIk?si=m7XiIjwKLHnHSWne",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "1-6": {
+          "g": "Mabi Tales",
+          "t": "The Napping House",
+          "u": "https://youtu.be/9zxmgpKLgDw?si=RW64-tVqioIFQENj",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "1-7": {
+          "g": "Mabi Tales",
+          "t": "Pinocchio",
+          "u": "https://youtu.be/X12Kdn03JkY?si=HYQoenzd-5CBNo9v",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "1-8": {
+          "g": "Mabi Tales",
+          "t": "Pete's A Pizza",
+          "u": "https://youtu.be/zFT5mKv7oJg?si=8NJSdyA0OuiMgkMc",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "1-9": {
+          "g": "Mabi Tales",
+          "t": "The Lion and the Mouse",
+          "u": "https://youtu.be/iZ9xK7xIYmI?si=Or8OS1A1Bj754SYp",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "1-10": {
+          "g": "Mabi Tales",
+          "t": "The Ugly Duckling",
+          "u": "https://youtu.be/X4o5_8cEAHs?si=rdc1PnzxZ78UnNN2",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "1-11": {
+          "g": "Mabi Tales",
+          "t": "Ten Apples Up on Top!",
+          "u": "https://youtu.be/8mKE7xOxaoA?si=M2izBEsJG6mKRTyh",
+          "d": "Watch the Mabi Tale together in English!"
+      },
+      "1-12": {
+          "g": "Mabi Tales",
+          "t": "Brown Bear, Brown Bear, What Do You See?",
+          "u": "https://youtu.be/cOfzTsIN7xc?si=gRcQf112X72c-Fwv",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-13": {
+          "g": "Mabi Tales",
+          "t": "Little Red Riding Hood",
+          "u": "https://youtu.be/RT-EwqgHqCk?feature=shared",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-14": {
+          "g": "Mabi Tales",
+          "t": "The Night Before Christmas",
+          "u": "https://youtu.be/3BNq2EP6U90?si=4F5rfR3yVHVcgf7b",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-15": {
+          "g": "Mabi Tales",
+          "t": "The Three Little Pigs",
+          "u": "https://youtu.be/NnQzOZRkhx4?si=Seh4IxO93-tmnD1n",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-16": {
+          "g": "Mabi Tales",
+          "t": "The Very Hungry Caterpillar",
+          "u": "https://youtu.be/75NQK-Sm1YY?feature=shared",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-17": {
+          "g": "Mabi Tales",
+          "t": "Goldilocks And The Three Bears",
+          "u": "https://youtu.be/qOJ_A5tgBKM?feature=shared",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-18": {
+          "g": "Mabi Tales",
+          "t": "Jack and the Beanstalk",
+          "u": "https://youtu.be/Sg0Bf2VAvlk?feature=shared",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-19": {
+          "g": "Mabi Tales",
+          "t": "Cinderella",
+          "u": "https://youtu.be/BXDsucz23OA?feature=shared",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-20": {
+          "g": "Mabi Tales",
+          "t": "Going on a Bear Hunt",
+          "u": "https://youtu.be/5_ShP3fiEhU?si=AMT_ay2xptmPIWh7",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-21": {
+          "g": "Mabi Tales",
+          "t": "The Gingerbread Man",
+          "u": "https://youtu.be/YoQyyB5xvLk?feature=shared",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-22": {
+          "g": "Mabi Tales",
+          "t": "Pete the Cat: I Love My White Shoes",
+          "u": "https://youtu.be/ew20Wt69Uls?si=OKiBNZztBmQMhI-J",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-23": {
+          "g": "Mabi Tales",
+          "t": "Elmer the Patchwork Elephant",
+          "u": "https://youtu.be/DmD02WayhbA?si=AvUd1V2E0dQfLc7D",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-24": {
+          "g": "Mabi Tales",
+          "t": "Snow White",
+          "u": "https://youtu.be/k9vcFAZBzt0?si=oUASzeIPGBw3uGHR",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-25": {
+          "g": "Mabi Tales",
+          "t": "The Little Red Hen",
+          "u": "https://youtu.be/CLqGLE5zTIk?si=m7XiIjwKLHnHSWne",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-26": {
+          "g": "Mabi Tales",
+          "t": "The Napping House",
+          "u": "https://youtu.be/9zxmgpKLgDw?si=RW64-tVqioIFQENj",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-27": {
+          "g": "Mabi Tales",
+          "t": "Pinocchio",
+          "u": "https://youtu.be/X12Kdn03JkY?si=HYQoenzd-5CBNo9v",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-28": {
+          "g": "Mabi Tales",
+          "t": "Pete's A Pizza",
+          "u": "https://youtu.be/zFT5mKv7oJg?si=8NJSdyA0OuiMgkMc",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-29": {
+          "g": "Mabi Tales",
+          "t": "The Lion and the Mouse",
+          "u": "https://youtu.be/iZ9xK7xIYmI?si=Or8OS1A1Bj754SYp",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-30": {
+          "g": "Mabi Tales",
+          "t": "The Ugly Duckling",
+          "u": "https://youtu.be/X4o5_8cEAHs?si=rdc1PnzxZ78UnNN2",
+          "d": "Rewatch and point out favorite characters or words together!"
+      },
+      "1-31": {
+          "g": "Mabi Tales",
+          "t": "Ten Apples Up on Top!",
+          "u": "https://youtu.be/8mKE7xOxaoA?si=M2izBEsJG6mKRTyh",
+          "d": "Rewatch and point out favorite characters or words together!"
+      }
+  },
   "wolf-cubs-0": {
     "12-23": {
       "g": "Letters",
@@ -1290,7 +1533,11 @@ var URLS={
  "I Forgive You":"https://youtu.be/2c9dsAu7jVc?si=B3BhiZi23mYJJ0sq",
  "Embrace Your Mistakes":"https://youtu.be/QVZfl5fTfs4?si=lOfdjLMm229fDZzy",
  "Think 1":"https://youtube.com/playlist?list=PL2y4YLn5dvph1tV-yUMf-UPtcCFipjjxf&si=j23YN8-ou6bWAFDQ",
- "Think 3":"https://youtube.com/playlist?list=PL2y4YLn5dvpif1RJEYvFb4srSlrvnKTFi&si=SYtgRSzPYanXSk6T"
+ "Think 3":"https://youtube.com/playlist?list=PL2y4YLn5dvpif1RJEYvFb4srSlrvnKTFi&si=SYtgRSzPYanXSk6T",
+ "The Alphabet Hip-Hop":"https://youtu.be/JhVAHfKm9Fw?si=WQZX55XF2csa_88F",
+ "Phonics Song (Gracie's Corner)":"https://youtu.be/ptk68qC1woI?si=ViER_QvyZ0_t9mcO",
+ "If You're Happy and You Know It":"https://www.youtube.com/watch?v=bKYCQkFDYjs&list=RDbKYCQkFDYjs&start_radio=1",
+ "Apples and Bananas Song":"https://youtu.be/9yt2Dki5aVk?si=eWRcH9b5p7rDi8"
 };
 
 var level=null,S={days:{},bhc:0,name:"",teacher:""};
@@ -1403,7 +1650,7 @@ function renderLanding(){
 }
 function renderTabs(){
   $("#tabs").innerHTML=Object.keys(LEVELS).map(function(id){var L=LEVELS[id];
-    return '<a class="tab" href="#'+id+'"'+(id===level?' aria-current="page"':'')+'>'+esc(L.name)+' · '+esc(L.age)+'</a>'}).join("");
+    return '<a class="tab" href="#'+id+'"'+(id===level?' aria-current="page"':'')+'>'+esc(L.name)+(L.age?' · '+esc(L.age):'')+'</a>'}).join("");
 }
 function renderLegend(){
   $("#legend").innerHTML=ORDER.map(function(k){return '<span class="chip '+k+'">'+ico(k)+CAT[k]+'</span>'}).join("");
@@ -1445,7 +1692,7 @@ function renderRes(){
       :'<div class="rcard soon">'+inner+'<span>Link em breve</span></div>';
   }).join("");
 }
-function platformOf(wz){return wz&&wz.u&&wz.u.indexOf("wordwall.net")>-1?"Wordwall":"Wizer.me"}
+function platformOf(wz){return wz&&wz.u&&wz.u.indexOf("wordwall.net")>-1?"Wordwall":(wz&&wz.u&&(wz.u.indexOf("youtu.be")>-1||wz.u.indexOf("youtube.com")>-1)?"YouTube":"Wizer.me")}
 function renderBhc(){
   var box=$("#bhcBoxes"),badge=$("#bhcBadge");if(!box||!badge)return;
   var count=clampBhc(S.bhc),done=count>=10;
@@ -1469,7 +1716,7 @@ function renderBhc(){
 function monthName(m){return m===12?"Dec":"Jan"}
 function summary(){
   var L=LEVELS[level],lines=[],points=localSummary();
-  lines.push("Vacation Bridge · "+L.name+" "+L.age);
+  lines.push("Vacation Bridge · "+L.name+(L.age?" "+L.age:""));
   lines.push("Name: "+(S.name||"—")+"   Teacher: "+(S.teacher||"—")+(S.session?"   Session: "+S.session:""));
   lines.push("Dias concluídos: "+points.days+" de "+DAYS.length);
   lines.push("Pontos: "+points.total+" (Atividades "+points.activities+" · Sequência "+points.streakBonus+" · BHC "+points.bhcBonus+" ["+points.bhc+"/10] · Teacher "+points.bonus+")");
@@ -1687,7 +1934,7 @@ function route(){
   }
   load();
   landing.hidden=true;app.hidden=false;app.style.display="flex";tabs.hidden=false;
-  $("#sub").textContent=LEVELS[level].name+" · "+LEVELS[level].age+" · December 23 – January 31";
+  $("#sub").textContent=LEVELS[level].name+(LEVELS[level].age?" · "+LEVELS[level].age:"")+" · December 23 – January 31";
   renderTabs();renderLegend();renderRes();
   $("#fName").value=S.name;$("#fTeacher").value=S.teacher;
   if(S.online&&(!S.online.session||!S.online.teacher))S.online=null;
