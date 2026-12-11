@@ -137,1142 +137,1142 @@ var LEVELS={
 /* Cubs tracks share the original extra activities and digital resources. */
 var cubsExtras=LEVELS["wolf-cubs"];
 LEVELS={
- "wolf-cubs-0":{name:"Wolf Cubs 0",age:"Age 5",blurb:"Letras, vocabulário e escuta com atividades curtinhas do Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
- "wolf-cubs-1":{name:"Wolf Cubs 1",age:"Age 6",blurb:"Leitura inicial, sons, rimas e frases curtas com Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
- "wolf-cubs-2":{name:"Wolf Cubs 2",age:"Ages 7–8",blurb:"Ortografia, prefixos/sufixos e histórias curtas com Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
+ "wolf-cubs-0":{name:"Wolf Cubs 0",age:"Age 5",blurb:"Letras, vocabulário e escuta com atividades curtinhas no Wordwall e Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
+ "wolf-cubs-1":{name:"Wolf Cubs 1",age:"Age 6",blurb:"Leitura inicial, sons, rimas e frases curtas no Wordwall e Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
+ "wolf-cubs-2":{name:"Wolf Cubs 2",age:"Ages 7–8",blurb:"Ortografia, prefixos/sufixos e histórias curtas no Wordwall e Wizer.me.",res:cubsExtras.res,lists:cubsExtras.lists},
  wolves:LEVELS.wolves,advanced:LEVELS.advanced
 };
 
-/* Daily worksheets supplied in the author's guide and linked Cubs source docs. */
-var WIZER_BY_LEVEL={
+/* Daily activities: Wordwall (178 days) + Wizer.me (22 days). */
+var WIZER_BY_LEVEL = {
   "wolf-cubs-0": {
     "12-23": {
-      "t": "Match uppercase and lowercase letters",
       "g": "Letters",
-      "u": "https://app.wizer.me/category/ela/AZD1YY-uppercase-and-lowercase-matching",
+      "t": "Letters(A-Z) match",
+      "u": "https://wordwall.net/resource/3036344/lettersa-z-match",
       "d": "Match letters A–M."
     },
     "12-24": {
-      "t": "Alphabet match",
       "g": "Letters",
-      "u": "https://app.wizer.me/category/ela/VMPGJ1-uppercase-and-lowercase-matching",
+      "t": "Alphabet match",
+      "u": "https://wordwall.net/resource/110873327/esl/alphabet-match",
       "d": "Find and match five capital letters."
     },
     "12-25": {
-      "t": "Alphabet song and picture words",
       "g": "Alphabet listening",
-      "u": "https://app.wizer.me/category/ela/OGTLPW-week-2-aprende-en-casa-ciclo-1",
+      "t": "Phonics (Beginning Sounds)",
+      "u": "https://wordwall.net/resource/116927872/phonics-beginning-sounds",
       "d": "Play the Day 1 alphabet song. Sing along."
     },
     "12-26": {
-      "t": "Body parts",
       "g": "Body words",
-      "u": "https://app.wizer.me/category/biology/LSWARF-match-the-body-parts",
+      "t": "Body parts",
+      "u": "https://wordwall.net/resource/9429353/body-parts-match-up",
       "d": "Play the audio and match the first three body parts."
     },
     "12-27": {
-      "t": "Clothes and weather",
       "g": "Clothing",
-      "u": "https://app.wizer.me/category/english/46PTBB-final-worksheet",
+      "t": "Clothes, weather, seasons, activities",
+      "u": "https://wordwall.net/resource/14605971/clothes-weather-seasons-activities",
       "d": "Sort the clothes for hot or cold days."
     },
     "12-28": {
-      "t": "Listen for feelings",
       "g": "Feelings",
-      "u": "https://app.wizer.me/category/english/JNM83O-wizer-11-feelings-1st-grade",
+      "t": "Feelings and emotions",
+      "u": "https://wordwall.net/resource/21717280/feelings-and-emotions",
       "d": "Play the first two listening questions and choose the feelings."
     },
     "12-29": {
-      "t": "Weather pictures",
       "g": "Weather",
-      "u": "https://app.wizer.me/category/worksheet/K3P3OS-weather-seasons-and-clothes",
+      "t": "Weather (sunny, rainy, snowy, cloudy)",
+      "u": "https://wordwall.net/resource/115542394/weather-sunny-rainy-snowy-cloudy",
       "d": "Find the sunny and rainy pictures."
     },
     "12-30": {
-      "t": "Lunch pictures",
       "g": "Food words",
-      "u": "https://app.wizer.me/category/worksheet/4K0ISP-cefr-year-1-unit-4-lunchtime",
+      "t": "Nursery 4 - WC Food",
+      "u": "https://wordwall.net/resource/116692665/nursery-4-wc-food",
       "d": "In Pre-Lesson Activity 2, match the first three foods."
     },
     "12-31": {
-      "t": "Food words",
       "g": "Food words",
-      "u": "https://app.wizer.me/category/english/XZQ9AL-i-like...-i-don-t-like...",
+      "t": "I LIKE I DON'T LIKE - FOOD",
+      "u": "https://wordwall.net/resource/23643381/i-like-i-dont-like-food",
       "d": "Look at the first food pictures. Say the food names."
     },
     "1-1": {
-      "t": "School supplies",
       "g": "School words",
-      "u": "https://app.wizer.me/category/english/10I98O-grammar-worksheet---school-supplies",
+      "t": "SCHOOL SUPPLIES",
+      "u": "https://wordwall.net/resource/67788690/esl/school-supplies-tchr-vivi",
       "d": "Do the picture match. Find the book, desk and chair."
     },
     "1-2": {
-      "t": "Family words",
       "g": "Family words",
-      "u": "https://app.wizer.me/category/english/7X53NS-english-short-quiz-family-members",
+      "t": "Family - Flash cards",
+      "u": "https://wordwall.net/resource/120504267/english/family",
       "d": "In the picture match, find the people you can name."
     },
     "1-3": {
-      "t": "Story listening",
       "g": "Story listening",
-      "u": "https://app.wizer.me/category/english/NZIC0G-listen-to-the-story-and-answer-the-questions.",
+      "t": "Story listening",
+      "u": "https://app.wizer.me/learn/H85A1N",
       "d": "Play the story. Listen for who it is about."
     },
     "1-4": {
-      "t": "Rhyming pairs",
       "g": "Rhyming",
-      "u": "https://app.wizer.me/category/worksheet/0ZZBDI-where-are-they",
+      "t": "Kindergarten Nursery Rhymes",
+      "u": "https://wordwall.net/resource/96311254/ckla-domain-1-kindergarten-nursery-rhymes",
       "d": "Play the song. Listen for cat and hat."
     },
     "1-5": {
-      "t": "Greetings and classroom words",
       "g": "Classroom language",
-      "u": "https://app.wizer.me/category/english/CZGW0D-greetings-and-classroom-commands",
+      "t": "Greetings and classroom commands",
+      "u": "https://wordwall.net/resource/99710413/english/greetings-and-classroom-commands",
       "d": "Open the greetings activity and try the first items."
     },
     "1-6": {
-      "t": "Where is the cat?",
       "g": "Position words",
-      "u": "https://app.wizer.me/worksheets/023IC4-prepositions-of-place",
+      "t": "IN ON UNDER - PREPOSITIONS",
+      "u": "https://wordwall.net/resource/75282180/ingl%C3%A9s/in-on-under-prepositions",
       "d": "Do the picture match. Find in, on and under."
     },
     "1-7": {
-      "t": "Animal homes",
       "g": "Habitat words",
-      "u": "https://app.wizer.me/worksheets/RDPK7S-habitats",
+      "t": "Animal homes",
+      "u": "https://wordwall.net/resource/14723500/animal-homes",
       "d": "In the first activity, match the ocean and desert pictures."
     },
     "1-8": {
-      "t": "Body-part review",
       "g": "Body words",
-      "u": "https://app.wizer.me/category/biology/LSWARF-match-the-body-parts",
+      "t": "Head Shoulders knees toes",
+      "u": "https://wordwall.net/resource/60305392/esl-reader/head-shoulders-knees-toes",
       "d": "Listen again and match three body parts without looking at your earlier answers."
     },
     "1-9": {
-      "t": "Beach pictures",
       "g": "Action phrases",
-      "u": "https://app.wizer.me/category/english/8M15OC-english-exercises-unit-9",
+      "t": "Find the Summer words",
+      "u": "https://wordwall.net/resource/63743656/find-the-summer-words",
       "d": "In part A, match the first three phrases to pictures."
     },
     "1-10": {
-      "t": "Listen and blend CVC words",
       "g": "Sound blending",
-      "u": "https://app.wizer.me/category/worksheet/CM6UFI-cvc-blending-short-vowel-review",
+      "t": "Blending CVC words",
+      "u": "https://wordwall.net/resource/27776611/phonics/blending-cvc-words",
       "d": "Say the sounds, then blend three words."
     },
     "1-11": {
-      "t": "Write CVC words",
       "g": "Short-word spelling",
-      "u": "https://app.wizer.me/category/worksheet/XAJF2V-write-cvc-words",
+      "t": "CVC WORDS - BLENDING",
+      "u": "https://wordwall.net/resource/115618714/cvc-words-blending",
       "d": "Look at the pictures and write two short words."
     },
     "1-12": {
-      "t": "Match uppercase and lowercase letters",
       "g": "Letters",
-      "u": "https://app.wizer.me/category/ela/AZD1YY-uppercase-and-lowercase-matching",
+      "t": "Letters(A-Z) match",
+      "u": "https://wordwall.net/resource/3036344/lettersa-z-match",
       "d": "Match letters N–Z."
     },
     "1-13": {
-      "t": "Alphabet match",
       "g": "Letters",
-      "u": "https://app.wizer.me/category/ela/VMPGJ1-uppercase-and-lowercase-matching",
+      "t": "Alphabet match",
+      "u": "https://wordwall.net/resource/110873327/esl/alphabet-match",
       "d": "Match five different capital letters."
     },
     "1-14": {
-      "t": "Alphabet song and picture words",
       "g": "Alphabet listening",
-      "u": "https://app.wizer.me/category/ela/OGTLPW-week-2-aprende-en-casa-ciclo-1",
+      "t": "Phonics (Beginning Sounds)",
+      "u": "https://wordwall.net/resource/116927872/phonics-beginning-sounds",
       "d": "Play the Day 1 song again. Point to the letters you recognize."
     },
     "1-15": {
-      "t": "Body parts",
       "g": "Body words",
-      "u": "https://app.wizer.me/category/biology/LSWARF-match-the-body-parts",
+      "t": "Body parts",
+      "u": "https://wordwall.net/resource/9429353/body-parts-match-up",
       "d": "Play the audio and match the next three body parts."
     },
     "1-16": {
-      "t": "Clothes and weather",
       "g": "Clothing",
-      "u": "https://app.wizer.me/category/english/46PTBB-final-worksheet",
+      "t": "Clothes, weather, seasons, activities",
+      "u": "https://wordwall.net/resource/14605971/clothes-weather-seasons-activities",
       "d": "Play the clothing audio and tap the matching picture."
     },
     "1-17": {
-      "t": "Listen for feelings",
       "g": "Feelings",
-      "u": "https://app.wizer.me/category/english/JNM83O-wizer-11-feelings-1st-grade",
+      "t": "Feelings and emotions",
+      "u": "https://wordwall.net/resource/21717280/feelings-and-emotions",
       "d": "Play the next two listening questions and choose the feelings."
     },
     "1-18": {
-      "t": "Weather pictures",
       "g": "Weather",
-      "u": "https://app.wizer.me/category/worksheet/K3P3OS-weather-seasons-and-clothes",
+      "t": "Weather (sunny, rainy, snowy, cloudy)",
+      "u": "https://wordwall.net/resource/115542394/weather-sunny-rainy-snowy-cloudy",
       "d": "Find the snowy picture, then match the seasons."
     },
     "1-19": {
-      "t": "Lunch pictures",
       "g": "Food words",
-      "u": "https://app.wizer.me/category/worksheet/4K0ISP-cefr-year-1-unit-4-lunchtime",
+      "t": "Nursery 4 - WC Food",
+      "u": "https://wordwall.net/resource/116692665/nursery-4-wc-food",
       "d": "In Pre-Lesson Activity 2, finish matching the foods."
     },
     "1-20": {
-      "t": "Food words",
       "g": "Food words",
-      "u": "https://app.wizer.me/category/english/XZQ9AL-i-like...-i-don-t-like...",
-      "d": "Look at the same pictures. Say “I like” and name one food."
+      "t": "I LIKE I DON'T LIKE - FOOD",
+      "u": "https://wordwall.net/resource/23643381/i-like-i-dont-like-food",
+      "d": "Look at the same pictures. Say \"I like\" and name one food."
     },
     "1-21": {
-      "t": "School supplies",
       "g": "School words",
-      "u": "https://app.wizer.me/category/english/10I98O-grammar-worksheet---school-supplies",
+      "t": "SCHOOL SUPPLIES",
+      "u": "https://wordwall.net/resource/67788690/esl/school-supplies-tchr-vivi",
       "d": "Finish the picture match with the smaller classroom items."
     },
     "1-22": {
-      "t": "Family words",
       "g": "Family words",
-      "u": "https://app.wizer.me/category/english/7X53NS-english-short-quiz-family-members",
+      "t": "Family - Flash cards",
+      "u": "https://wordwall.net/resource/120504267/english/family",
       "d": "Finish the family picture match."
     },
     "1-23": {
-      "t": "Story listening",
       "g": "Story listening",
-      "u": "https://app.wizer.me/category/english/NZIC0G-listen-to-the-story-and-answer-the-questions.",
+      "t": "Story listening",
+      "u": "https://app.wizer.me/learn/H85A1N",
       "d": "Play the story again and try the first questions."
     },
     "1-24": {
-      "t": "Rhyming pairs",
       "g": "Rhyming",
-      "u": "https://app.wizer.me/category/worksheet/0ZZBDI-where-are-they",
+      "t": "Kindergarten Nursery Rhymes",
+      "u": "https://wordwall.net/resource/96311254/ckla-domain-1-kindergarten-nursery-rhymes",
       "d": "Try the rhyme match. Start with cat/hat and fish/dish."
     },
     "1-25": {
-      "t": "Greetings and classroom words",
       "g": "Classroom language",
-      "u": "https://app.wizer.me/category/english/CZGW0D-greetings-and-classroom-commands",
+      "t": "Greetings and classroom commands",
+      "u": "https://wordwall.net/resource/99710413/english/greetings-and-classroom-commands",
       "d": "Try the classroom words in the worksheet."
     },
     "1-26": {
-      "t": "Where is the cat?",
       "g": "Position words",
-      "u": "https://app.wizer.me/worksheets/023IC4-prepositions-of-place",
+      "t": "IN ON UNDER - PREPOSITIONS",
+      "u": "https://wordwall.net/resource/75282180/ingl%C3%A9s/in-on-under-prepositions",
       "d": "Do the picture match again. Try three new pictures."
     },
     "1-27": {
-      "t": "Animal homes",
       "g": "Habitat words",
-      "u": "https://app.wizer.me/worksheets/RDPK7S-habitats",
+      "t": "Animal homes",
+      "u": "https://wordwall.net/resource/14723500/animal-homes",
       "d": "In the first activity, match the other habitat pictures."
     },
     "1-28": {
-      "t": "Body-part review",
       "g": "Body words",
-      "u": "https://app.wizer.me/category/biology/LSWARF-match-the-body-parts",
+      "t": "Head Shoulders knees toes",
+      "u": "https://wordwall.net/resource/60305392/esl-reader/head-shoulders-knees-toes",
       "d": "Play each item once, then replay any word you want to hear again."
     },
     "1-29": {
-      "t": "Beach pictures",
       "g": "Action phrases",
-      "u": "https://app.wizer.me/category/english/8M15OC-english-exercises-unit-9",
+      "t": "Find the Summer words",
+      "u": "https://wordwall.net/resource/63743656/find-the-summer-words",
       "d": "In part A, match three more phrases to pictures."
     },
     "1-30": {
-      "t": "Listen and blend CVC words",
       "g": "Sound blending",
-      "u": "https://app.wizer.me/category/worksheet/CM6UFI-cvc-blending-short-vowel-review",
+      "t": "Blending CVC words",
+      "u": "https://wordwall.net/resource/27776611/phonics/blending-cvc-words",
       "d": "Blend three more words. Say each whole word."
     },
     "1-31": {
-      "t": "Write CVC words",
       "g": "Short-word spelling",
-      "u": "https://app.wizer.me/category/worksheet/XAJF2V-write-cvc-words",
+      "t": "CVC WORDS - BLENDING",
+      "u": "https://wordwall.net/resource/115618714/cvc-words-blending",
       "d": "Write two more short words. Say each sound before you type."
     }
   },
   "wolf-cubs-1": {
     "12-23": {
-      "t": "Alphabet and picture words",
       "g": "Alphabet and words",
-      "u": "https://app.wizer.me/category/ela/OGTLPW-week-2-aprende-en-casa-ciclo-1",
+      "t": "Beginning Sounds / Alphabet",
+      "u": "https://wordwall.net/resource/119113088/beginning-sounds-alphabet",
       "d": "Do the Day 1 picture match after the alphabet song."
     },
     "12-24": {
-      "t": "Read school words",
       "g": "School words",
-      "u": "https://app.wizer.me/category/english/10I98O-grammar-worksheet---school-supplies",
+      "t": "Classroom words",
+      "u": "https://wordwall.net/resource/107684185/f21-classroom-words",
       "d": "Match the school words to the pictures."
     },
     "12-25": {
-      "t": "Feelings vocabulary",
       "g": "Feelings",
-      "u": "https://app.wizer.me/category/english/JNM83O-wizer-11-feelings-1st-grade",
+      "t": "Emotions (happy, angry, sad, scared, sleepy)",
+      "u": "https://wordwall.net/resource/89244335/emotions-happy-angry-sad-scared-sleepy",
       "d": "Match the feelings words and pictures."
     },
     "12-26": {
-      "t": "Rhyme review",
       "g": "Rhyming",
-      "u": "https://app.wizer.me/category/worksheet/0ZZBDI-where-are-they",
+      "t": "Does it Rhyme with -at? CVC",
+      "u": "https://wordwall.net/resource/120333142/does-it-rhyme-with-at-cvc",
       "d": "Match the rhyming words."
     },
     "12-27": {
-      "t": "School objects",
       "g": "Picture comprehension",
-      "u": "https://app.wizer.me/category/english/PKUNNE-school-objects",
+      "t": "School objects",
+      "u": "https://wordwall.net/resource/79179335/tt0-school-objects-match-up",
       "d": "Look at the pictures and answer the first four questions."
     },
     "12-28": {
-      "t": "Rooms and objects",
       "g": "Room vocabulary",
-      "u": "https://app.wizer.me/category/english/27QX01-2b-home-sweet-home-house-vocabulary",
+      "t": "Furniture and Rooms",
+      "u": "https://wordwall.net/resource/111970080/esol-furniture-and-rooms-bedroom-bathroom-living-room",
       "d": "Label the bedroom picture using the word bank."
     },
     "12-29": {
-      "t": "Hello and goodbye",
       "g": "Greetings",
-      "u": "https://app.wizer.me/category/english/78FR1M-hello-and-goodbye",
+      "t": "Hello / Goodbye",
+      "u": "https://wordwall.net/resource/118568273/hello-goodbye",
       "d": "Sort the short greetings and goodbyes."
     },
     "12-30": {
-      "t": "Animals and homes",
       "g": "Animal vocabulary",
-      "u": "https://app.wizer.me/category/english/PJTA30-weekend-task-grade2-q2-week16",
+      "t": "Animals Habitats",
+      "u": "https://wordwall.net/resource/12484708/animals-habitats",
       "d": "Match the animal and home words to pictures."
     },
     "12-31": {
-      "t": "Feelings in sentences",
       "g": "Sentence reading",
-      "u": "https://app.wizer.me/category/english/41XAG5-feelings",
+      "t": "Feelings (How are you? I am...)",
+      "u": "https://wordwall.net/resource/36538957/feelings-how-are-you-i-am",
       "d": "Read the first sentences and choose the feelings."
     },
     "1-1": {
-      "t": "Jobs at home",
       "g": "Action phrases",
-      "u": "https://app.wizer.me/worksheets/BUFT7D-vocabulary-housework-household-chores",
+      "t": "Chores: jobs at home",
+      "u": "https://wordwall.net/resource/113788156/englisch/chores-jobs-at-home",
       "d": "Watch the video and say three action phrases."
     },
     "1-2": {
-      "t": "At the zoo",
       "g": "Video comprehension",
-      "u": "https://app.wizer.me/worksheets/PQPMLZ-peppa-pig-at-the-zoo--class-4",
+      "t": "Zoo animals",
+      "u": "https://wordwall.net/resource/112090889/yp-zoo-animals",
       "d": "Watch the video and answer the first quiz questions."
     },
     "1-3": {
-      "t": "Days of the week",
       "g": "Days of the week",
-      "u": "https://app.wizer.me/category/worksheet/JX7VN4-cefr-year-2-unit-5-freetime-1",
+      "t": "Days of the week (order)",
+      "u": "https://wordwall.net/resource/52512097/days-of-the-week-order",
       "d": "Put the days in order in Activity 1."
     },
     "1-4": {
-      "t": "Listen for plural endings",
       "g": "Plural sounds",
-      "u": "https://app.wizer.me/category/english/FA1DJS-student-s-book-u2---where-are-my-keys",
+      "t": "Plural nouns (s, es, ies)",
+      "u": "https://wordwall.net/resource/106376798/airplane-plural-nouns-s-es-ies",
       "d": "In section 4, listen and repeat the plural words."
     },
     "1-5": {
-      "t": "Plural endings",
       "g": "Plural endings",
-      "u": "https://app.wizer.me/category/worksheet/GY7HTS-english-plural-forms",
+      "t": "Plural nouns + es",
+      "u": "https://wordwall.net/resource/19299399/plural-nouns-es",
       "d": "In the first activity, try three regular plurals ending in -s."
     },
     "1-6": {
-      "t": "Silent-e words",
       "g": "Silent e",
-      "u": "https://app.wizer.me/category/ela/F56Y25-word-sort-for-long-a-a-e-ai-ay",
+      "t": "Silent e (long a words)",
+      "u": "https://wordwall.net/resource/123291845/silent-e-long-a-words",
       "d": "Find five a-e words in the long A sort."
     },
     "1-7": {
-      "t": "Long A with ai and ay",
       "g": "Long A vowel teams",
-      "u": "https://app.wizer.me/category/ela/WB2HH1-phonics-ai-ay-ai-ay-say-the-long-a-sound",
+      "t": "Short A / Long A / AI & AY",
+      "u": "https://wordwall.net/resource/24871237/english/219-sort-19-within-short-a-long-a-long-ai-ay-open",
       "d": "Watch the video. Find an ai word and an ay word."
     },
     "1-8": {
-      "t": "Choose a long A word",
       "g": "Long A spelling",
-      "u": "https://app.wizer.me/category/ela/0XW3DZ-long-a-ai-ay",
+      "t": "Long a patterns - ai, ay, a_e",
+      "u": "https://wordwall.net/resource/110860689/%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A/copy-1-of-long-a",
       "d": "Choose the spelling for the first three sentences."
     },
     "1-9": {
-      "t": "Find long A in sentences",
       "g": "Long A in context",
-      "u": "https://app.wizer.me/category/ela/ZVBHIJ-long-vowel-a-sound--ay-and--ai",
+      "t": "Find long a words",
+      "u": "https://wordwall.net/resource/23995923/find-long-a-words",
       "d": "Sort three ai words and three ay words."
     },
     "1-10": {
-      "t": "The Monkey and the Bird’s Nest",
       "g": "Story comprehension",
-      "u": "https://app.wizer.me/category/worksheet/GEHM8J-reading-u6",
+      "t": "The Monkey and the Bird's Nest",
+      "u": "https://app.wizer.me/learn/APO2PM",
       "d": "Try the first three story matches."
     },
     "1-11": {
-      "t": "Read about Nelly",
       "g": "Short text comprehension",
-      "u": "https://app.wizer.me/category/english/F6YCGE-elementary-exercise-2",
+      "t": "\"The Odd Pet\" by Julia Donaldson",
+      "u": "https://app.wizer.me/learn/D571JH",
       "d": "Read the first part about Nelly and try question 1."
     },
     "1-12": {
-      "t": "Alphabet and picture words",
       "g": "Alphabet and words",
-      "u": "https://app.wizer.me/category/ela/OGTLPW-week-2-aprende-en-casa-ciclo-1",
+      "t": "Beginning Sounds / Alphabet",
+      "u": "https://wordwall.net/resource/119113088/beginning-sounds-alphabet",
       "d": "Redo the Day 1 picture match. Read each word aloud."
     },
     "1-13": {
-      "t": "Read school words",
       "g": "School words",
-      "u": "https://app.wizer.me/category/english/10I98O-grammar-worksheet---school-supplies",
+      "t": "Classroom words",
+      "u": "https://wordwall.net/resource/107684185/f21-classroom-words",
       "d": "Choose the names of three school supplies."
     },
     "1-14": {
-      "t": "Feelings vocabulary",
       "g": "Feelings",
-      "u": "https://app.wizer.me/category/english/JNM83O-wizer-11-feelings-1st-grade",
+      "t": "Emotions (happy, angry, sad, scared, sleepy)",
+      "u": "https://wordwall.net/resource/89244335/emotions-happy-angry-sad-scared-sleepy",
       "d": "Play the listening questions and choose the feelings."
     },
     "1-15": {
-      "t": "Rhyme review",
       "g": "Rhyming",
-      "u": "https://app.wizer.me/category/worksheet/0ZZBDI-where-are-they",
+      "t": "Does it Rhyme with -at? CVC",
+      "u": "https://wordwall.net/resource/120333142/does-it-rhyme-with-at-cvc",
       "d": "Say each rhyme pair aloud. Listen for the ending."
     },
     "1-16": {
-      "t": "School objects",
       "g": "Picture comprehension",
-      "u": "https://app.wizer.me/category/english/PKUNNE-school-objects",
+      "t": "School objects",
+      "u": "https://wordwall.net/resource/79179335/tt0-school-objects-match-up",
       "d": "Answer the rest of the picture questions."
     },
     "1-17": {
-      "t": "Rooms and objects",
       "g": "Room vocabulary",
-      "u": "https://app.wizer.me/category/english/27QX01-2b-home-sweet-home-house-vocabulary",
+      "t": "Furniture and Rooms",
+      "u": "https://wordwall.net/resource/111970080/esol-furniture-and-rooms-bedroom-bathroom-living-room",
       "d": "Label the bathroom picture using the word bank."
     },
     "1-18": {
-      "t": "Hello and goodbye",
       "g": "Greetings",
-      "u": "https://app.wizer.me/category/english/78FR1M-hello-and-goodbye",
+      "t": "Hello / Goodbye",
+      "u": "https://wordwall.net/resource/118568273/hello-goodbye",
       "d": "Finish sorting the longer phrases."
     },
     "1-19": {
-      "t": "Animals and homes",
       "g": "Animal vocabulary",
-      "u": "https://app.wizer.me/category/english/PJTA30-weekend-task-grade2-q2-week16",
+      "t": "Animals Habitats",
+      "u": "https://wordwall.net/resource/12484708/animals-habitats",
       "d": "Sort the pictures into Animals and Homes."
     },
     "1-20": {
-      "t": "Feelings in sentences",
       "g": "Sentence reading",
-      "u": "https://app.wizer.me/category/english/41XAG5-feelings",
+      "t": "Feelings (How are you? I am...)",
+      "u": "https://wordwall.net/resource/36538957/feelings-how-are-you-i-am",
       "d": "Try the sentence-matching activity."
     },
     "1-21": {
-      "t": "Jobs at home",
       "g": "Action phrases",
-      "u": "https://app.wizer.me/worksheets/BUFT7D-vocabulary-housework-household-chores",
+      "t": "Chores: jobs at home",
+      "u": "https://wordwall.net/resource/113788156/englisch/chores-jobs-at-home",
       "d": "Match three action phrases to the pictures."
     },
     "1-22": {
-      "t": "At the zoo",
       "g": "Video comprehension",
-      "u": "https://app.wizer.me/worksheets/PQPMLZ-peppa-pig-at-the-zoo--class-4",
+      "t": "Zoo animals",
+      "u": "https://wordwall.net/resource/112090889/yp-zoo-animals",
       "d": "Watch again and finish the quiz."
     },
     "1-23": {
-      "t": "Days of the week",
       "g": "Days of the week",
-      "u": "https://app.wizer.me/category/worksheet/JX7VN4-cefr-year-2-unit-5-freetime-1",
+      "t": "Days of the week (order)",
+      "u": "https://wordwall.net/resource/52512097/days-of-the-week-order",
       "d": "Start at Monday and check the order again."
     },
     "1-24": {
-      "t": "Listen for plural endings",
       "g": "Plural sounds",
-      "u": "https://app.wizer.me/category/english/FA1DJS-student-s-book-u2---where-are-my-keys",
+      "t": "Plural nouns (s, es, ies)",
+      "u": "https://wordwall.net/resource/106376798/airplane-plural-nouns-s-es-ies",
       "d": "Listen again and say the last sound you hear."
     },
     "1-25": {
-      "t": "Plural endings",
       "g": "Plural endings",
-      "u": "https://app.wizer.me/category/worksheet/GY7HTS-english-plural-forms",
+      "t": "Plural nouns + es",
+      "u": "https://wordwall.net/resource/19299399/plural-nouns-es",
       "d": "In the first activity, find glass and bus. Try their -es plurals."
     },
     "1-26": {
-      "t": "Silent-e words",
       "g": "Silent e",
-      "u": "https://app.wizer.me/category/ela/F56Y25-word-sort-for-long-a-a-e-ai-ay",
+      "t": "Silent e (long a words)",
+      "u": "https://wordwall.net/resource/123291845/silent-e-long-a-words",
       "d": "Read five a-e words. Say the long A sound."
     },
     "1-27": {
-      "t": "Long A with ai and ay",
       "g": "Long A vowel teams",
-      "u": "https://app.wizer.me/category/ela/WB2HH1-phonics-ai-ay-ai-ay-say-the-long-a-sound",
+      "t": "Short A / Long A / AI & AY",
+      "u": "https://wordwall.net/resource/24871237/english/219-sort-19-within-short-a-long-a-long-ai-ay-open",
       "d": "Sort the first six words by ai or ay."
     },
     "1-28": {
-      "t": "Choose a long A word",
       "g": "Long A spelling",
-      "u": "https://app.wizer.me/category/ela/0XW3DZ-long-a-ai-ay",
+      "t": "Long a patterns - ai, ay, a_e",
+      "u": "https://wordwall.net/resource/110860689/%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A/copy-1-of-long-a",
       "d": "Choose the spelling for the next three sentences."
     },
     "1-29": {
-      "t": "Find long A in sentences",
       "g": "Long A in context",
-      "u": "https://app.wizer.me/category/ela/ZVBHIJ-long-vowel-a-sound--ay-and--ai",
+      "t": "Find long a words",
+      "u": "https://wordwall.net/resource/23995923/find-long-a-words",
       "d": "Look for ai and ay in the sentences."
     },
     "1-30": {
-      "t": "The Monkey and the Bird’s Nest",
       "g": "Story comprehension",
-      "u": "https://app.wizer.me/category/worksheet/GEHM8J-reading-u6",
+      "t": "The Monkey and the Bird's Nest",
+      "u": "https://app.wizer.me/learn/APO2PM",
       "d": "Try three more story matches."
     },
     "1-31": {
-      "t": "Read about Nelly",
       "g": "Short text comprehension",
-      "u": "https://app.wizer.me/category/english/F6YCGE-elementary-exercise-2",
+      "t": "\"The Odd Pet\" by Julia Donaldson",
+      "u": "https://app.wizer.me/learn/D571JH",
       "d": "Read the text again and try the true-or-false questions."
     }
   },
   "wolf-cubs-2": {
     "12-23": {
-      "t": "Sight words",
       "g": "Sight words",
-      "u": "https://app.wizer.me/category/worksheet/158CJQ-sight-words---wc2",
+      "t": "2nd grade sight words",
+      "u": "https://wordwall.net/resource/118743953/hadley-2nd-grade-sight-words",
       "d": "Practice five words from the worksheet."
     },
     "12-24": {
-      "t": "Compound words",
       "g": "Compound words",
-      "u": "https://app.wizer.me/category/worksheet/D7DQXF-3.2-compound-words",
+      "t": "Compound Words",
+      "u": "https://wordwall.net/resource/27097934/compound-words-match-up",
       "d": "Match five pairs of smaller words."
     },
     "12-25": {
-      "t": "Long A spelling",
       "g": "Long A",
-      "u": "https://app.wizer.me/category/ela/S0OD1F-spelling-option-with-ai-ay-and-a-e",
+      "t": "Long A phoneme - AI / AY / A_E",
+      "u": "https://wordwall.net/resource/31914380/english/tricky-spellings-long-a-phoneme-ai-ay-ae",
       "d": "Choose the spelling in the first five questions."
     },
     "12-26": {
-      "t": "Long I spelling",
       "g": "Long I",
-      "u": "https://app.wizer.me/category/ela/04E1WB-long-i-i-ie-y-igh",
+      "t": "Long I (i_e, i, igh, ie, y)",
+      "u": "https://wordwall.net/resource/31109825/orton-gillingham/long-i-ie-i-igh-ie-y",
       "d": "Try the sentences with words ending in y."
     },
     "12-27": {
-      "t": "The ph sound",
       "g": "PH digraph",
-      "u": "https://app.wizer.me/category/english/XC9ECJ-ph-ph-phonics",
+      "t": "ph digraph",
+      "u": "https://wordwall.net/resource/30698455/phonics/ph-digraph",
       "d": "Find five ph words in the word hunt."
     },
     "12-28": {
-      "t": "R-controlled vowels",
       "g": "R-controlled vowels",
-      "u": "https://app.wizer.me/category/ela/IHER79-spelling-week-6-r-controlled-vowels",
+      "t": "R-controlled vowels",
+      "u": "https://wordwall.net/resource/39663857/alphabets/g6-estar7-u3-r-controlled-vowels",
       "d": "Choose the spelling in the first few questions."
     },
     "12-29": {
-      "t": "Sort r-controlled spellings",
       "g": "R-controlled vowels",
-      "u": "https://app.wizer.me/category/worksheet/OIEZB7-u-1-w-4-orange-spelling",
+      "t": "R-controlled sort",
+      "u": "https://wordwall.net/resource/122232191/ela/r-controlled-sort",
       "d": "Start the sort with ar and or words."
     },
     "12-30": {
-      "t": "Irregular plurals",
       "g": "Plural forms",
-      "u": "https://app.wizer.me/worksheets/SSL12V-regular-and-irregular-plural-nouns",
+      "t": "Match Irregular plurals",
+      "u": "https://wordwall.net/resource/5449977/match-irregular-plurals",
       "d": "Match the singular nouns to their plurals."
     },
     "12-31": {
-      "t": "Irregular verb review",
       "g": "Irregular verbs",
-      "u": "https://app.wizer.me/category/worksheet/UFR5X0-irregular-verb",
+      "t": "Irregular verbs - past tense",
+      "u": "https://wordwall.net/resource/57722069/irregular-verbs-past-tense",
       "d": "Try the first few items on the worksheet."
     },
     "1-1": {
-      "t": "Regular -ed verbs",
       "g": "Regular past tense",
-      "u": "https://app.wizer.me/category/worksheet/0CPW13-what-did-you-do-last-weekend",
+      "t": "Regular Past Tense -ed Spelling",
+      "u": "https://wordwall.net/resource/120160927/regular-past-tense-ed-spelling-quiz",
       "d": "Find three regular verbs in the grid."
     },
     "1-2": {
-      "t": "Homophones",
       "g": "Homophones",
-      "u": "https://app.wizer.me/category/ela/NBY4FT-homophones-using-context-to-determine-word-spelling",
+      "t": "Homophones",
+      "u": "https://wordwall.net/resource/84457295/ela/hmh-module-4-week-2-homophones-46",
       "d": "Choose a spelling in the first three sentences."
     },
     "1-3": {
-      "t": "Prefixes",
       "g": "Prefixes",
-      "u": "https://app.wizer.me/category/ela/QKDOIP-practice-with-dis--un--re--mis--and-pre--prefixes",
+      "t": "Prefixes un-, re-, pre-",
+      "u": "https://wordwall.net/resource/107469832/prefixes-un-re-pre-anagram",
       "d": "Match re- and un- to their meanings."
     },
     "1-4": {
-      "t": "Suffixes",
       "g": "Suffixes",
-      "u": "https://app.wizer.me/category/ela/IU8CB8-new-suffixes--ful--less--ment--ness--ish--en--able",
+      "t": "Suffixes -ment, -ness, and -ful",
+      "u": "https://wordwall.net/resource/112133083/suffixes-ment-ness-and-ful",
       "d": "Try the items with -ful and -less."
     },
     "1-5": {
-      "t": "Word parts review",
       "g": "Word parts",
-      "u": "https://app.wizer.me/category/ela/WBR29S-2--affixes-prefixes-and-suffixes",
+      "t": "Prefix - Suffix Game",
+      "u": "https://wordwall.net/resource/99806712/prefix-suffix-game",
       "d": "Try the first three suffix questions."
     },
     "1-6": {
-      "t": "Money vocabulary",
       "g": "Word meanings",
-      "u": "https://app.wizer.me/category/ela/HTPG4Q-6.4-money-madness-vocabulary",
+      "t": "Counting Money",
+      "u": "https://wordwall.net/resource/109829650/counting-money-match-up",
       "d": "Choose the meanings in questions 1–3."
     },
     "1-7": {
-      "t": "Tarra and Bella",
       "g": "Story reading",
-      "u": "https://app.wizer.me/worksheets/21IQLN-week-2-day-2-reading-comprehension",
+      "t": "Tarra and Bella",
+      "u": "https://app.wizer.me/learn/R0E326",
       "d": "Read the story and try the first questions."
     },
     "1-8": {
-      "t": "My House",
       "g": "Short text comprehension",
-      "u": "https://app.wizer.me/category/english/1SWZ36-reading-comprehension-my-house",
+      "t": "Parts of a story",
+      "u": "https://app.wizer.me/learn/4E0142",
       "d": "Read the first part and try the first question."
     },
     "1-9": {
-      "t": "Library Lion",
       "g": "Story listening",
-      "u": "https://app.wizer.me/category/ela/EDU5P2-library-lion-reading-comprehension-quiz",
+      "t": "Library Lion",
+      "u": "https://app.wizer.me/learn/2HVI7Y",
       "d": "Watch the story and answer questions 1 and 2."
     },
     "1-10": {
-      "t": "I Need My Monster",
       "g": "Story elements",
-      "u": "https://app.wizer.me/category/worksheet/IJ62EH-language-arts---------mr.-herrera",
+      "t": "I Need My Monster",
+      "u": "https://app.wizer.me/learn/OUPSXL",
       "d": "Watch and answer the character question."
     },
     "1-11": {
-      "t": "Ali and the Magic Carpet",
       "g": "Story sequence",
-      "u": "https://app.wizer.me/worksheets/4QP15X-activity-2-w4-u5-seasons-and-weather",
-      "d": "Read or watch the story and find Ali’s first stop."
+      "t": "The Rough Face Girl Comprehension Check",
+      "u": "https://app.wizer.me/learn/EQGYVF",
+      "d": "Read or watch the story and find Ali's first stop."
     },
     "1-12": {
-      "t": "Sight words",
       "g": "Sight words",
-      "u": "https://app.wizer.me/category/worksheet/158CJQ-sight-words---wc2",
+      "t": "2nd grade sight words",
+      "u": "https://wordwall.net/resource/118743953/hadley-2nd-grade-sight-words",
       "d": "Practice five different words."
     },
     "1-13": {
-      "t": "Compound words",
       "g": "Compound words",
-      "u": "https://app.wizer.me/category/worksheet/D7DQXF-3.2-compound-words",
+      "t": "Compound Words",
+      "u": "https://wordwall.net/resource/27097934/compound-words-match-up",
       "d": "Try the compound-word sorting activity."
     },
     "1-14": {
-      "t": "Long A spelling",
       "g": "Long A",
-      "u": "https://app.wizer.me/category/ela/S0OD1F-spelling-option-with-ai-ay-and-a-e",
+      "t": "Long A phoneme - AI / AY / A_E",
+      "u": "https://wordwall.net/resource/31914380/english/tricky-spellings-long-a-phoneme-ai-ay-ae",
       "d": "Choose the spelling in the next five questions."
     },
     "1-15": {
-      "t": "Long I spelling",
       "g": "Long I",
-      "u": "https://app.wizer.me/category/ela/04E1WB-long-i-i-ie-y-igh",
+      "t": "Long I (i_e, i, igh, ie, y)",
+      "u": "https://wordwall.net/resource/31109825/orton-gillingham/long-i-ie-i-igh-ie-y",
       "d": "Try the sentences with igh words."
     },
     "1-16": {
-      "t": "The ph sound",
       "g": "PH digraph",
-      "u": "https://app.wizer.me/category/english/XC9ECJ-ph-ph-phonics",
+      "t": "ph digraph",
+      "u": "https://wordwall.net/resource/30698455/phonics/ph-digraph",
       "d": "Choose the correct ph spellings in the quiz."
     },
     "1-17": {
-      "t": "R-controlled vowels",
       "g": "R-controlled vowels",
-      "u": "https://app.wizer.me/category/ela/IHER79-spelling-week-6-r-controlled-vowels",
+      "t": "R-controlled vowels",
+      "u": "https://wordwall.net/resource/39663857/alphabets/g6-estar7-u3-r-controlled-vowels",
       "d": "Choose the spelling in the next few questions."
     },
     "1-18": {
-      "t": "Sort r-controlled spellings",
       "g": "R-controlled vowels",
-      "u": "https://app.wizer.me/category/worksheet/OIEZB7-u-1-w-4-orange-spelling",
+      "t": "R-controlled sort",
+      "u": "https://wordwall.net/resource/122232191/ela/r-controlled-sort",
       "d": "Find three spellings with ear or ore."
     },
     "1-19": {
-      "t": "Irregular plurals",
       "g": "Plural forms",
-      "u": "https://app.wizer.me/worksheets/SSL12V-regular-and-irregular-plural-nouns",
+      "t": "Match Irregular plurals",
+      "u": "https://wordwall.net/resource/5449977/match-irregular-plurals",
       "d": "Try three sentences in the fill-in activity."
     },
     "1-20": {
-      "t": "Irregular verb review",
       "g": "Irregular verbs",
-      "u": "https://app.wizer.me/category/worksheet/UFR5X0-irregular-verb",
+      "t": "Irregular verbs - past tense",
+      "u": "https://wordwall.net/resource/57722069/irregular-verbs-past-tense",
       "d": "Review your first answers and try two more items."
     },
     "1-21": {
-      "t": "Regular -ed verbs",
       "g": "Regular past tense",
-      "u": "https://app.wizer.me/category/worksheet/0CPW13-what-did-you-do-last-weekend",
+      "t": "Regular Past Tense -ed Spelling",
+      "u": "https://wordwall.net/resource/120160927/regular-past-tense-ed-spelling-quiz",
       "d": "Sort five verbs as regular or irregular."
     },
     "1-22": {
-      "t": "Homophones",
       "g": "Homophones",
-      "u": "https://app.wizer.me/category/ela/NBY4FT-homophones-using-context-to-determine-word-spelling",
+      "t": "Homophones",
+      "u": "https://wordwall.net/resource/84457295/ela/hmh-module-4-week-2-homophones-46",
       "d": "Choose a spelling in the next three sentences."
     },
     "1-23": {
-      "t": "Prefixes",
       "g": "Prefixes",
-      "u": "https://app.wizer.me/category/ela/QKDOIP-practice-with-dis--un--re--mis--and-pre--prefixes",
+      "t": "Prefixes un-, re-, pre-",
+      "u": "https://wordwall.net/resource/107469832/prefixes-un-re-pre-anagram",
       "d": "Try five matches in the prefix activity."
     },
     "1-24": {
-      "t": "Suffixes",
       "g": "Suffixes",
-      "u": "https://app.wizer.me/category/ela/IU8CB8-new-suffixes--ful--less--ment--ness--ish--en--able",
+      "t": "Suffixes -ment, -ness, and -ful",
+      "u": "https://wordwall.net/resource/112133083/suffixes-ment-ness-and-ful",
       "d": "Try three more suffix questions."
     },
     "1-25": {
-      "t": "Word parts review",
       "g": "Word parts",
-      "u": "https://app.wizer.me/category/ela/WBR29S-2--affixes-prefixes-and-suffixes",
+      "t": "Prefix - Suffix Game",
+      "u": "https://wordwall.net/resource/99806712/prefix-suffix-game",
       "d": "Try the next three word-part questions."
     },
     "1-26": {
-      "t": "Money vocabulary",
       "g": "Word meanings",
-      "u": "https://app.wizer.me/category/ela/HTPG4Q-6.4-money-madness-vocabulary",
+      "t": "Counting Money",
+      "u": "https://wordwall.net/resource/109829650/counting-money-match-up",
       "d": "Try questions 4–6."
     },
     "1-27": {
-      "t": "Tarra and Bella",
       "g": "Story reading",
-      "u": "https://app.wizer.me/worksheets/21IQLN-week-2-day-2-reading-comprehension",
+      "t": "Tarra and Bella",
+      "u": "https://app.wizer.me/learn/R0E326",
       "d": "Reread and answer the remaining questions."
     },
     "1-28": {
-      "t": "My House",
       "g": "Short text comprehension",
-      "u": "https://app.wizer.me/category/english/1SWZ36-reading-comprehension-my-house",
+      "t": "Parts of a story",
+      "u": "https://app.wizer.me/learn/4E0142",
       "d": "Reread and answer the questions about rooms."
     },
     "1-29": {
-      "t": "Library Lion",
       "g": "Story listening",
-      "u": "https://app.wizer.me/category/ela/EDU5P2-library-lion-reading-comprehension-quiz",
+      "t": "Library Lion",
+      "u": "https://app.wizer.me/learn/2HVI7Y",
       "d": "Watch again and answer the next two questions."
     },
     "1-30": {
-      "t": "I Need My Monster",
       "g": "Story elements",
-      "u": "https://app.wizer.me/category/worksheet/IJ62EH-language-arts---------mr.-herrera",
+      "t": "I Need My Monster",
+      "u": "https://app.wizer.me/learn/OUPSXL",
       "d": "Answer the question about where the story happens."
     },
     "1-31": {
-      "t": "Ali and the Magic Carpet",
       "g": "Story sequence",
-      "u": "https://app.wizer.me/worksheets/4QP15X-activity-2-w4-u5-seasons-and-weather",
+      "t": "The Rough Face Girl Comprehension Check",
+      "u": "https://app.wizer.me/learn/EQGYVF",
       "d": "Use the story to put the stops in order."
     }
   },
   "wolves": {
     "12-23": {
-      "t": "There is/there are — Grade 3 English",
+      "t": "There is/There are",
       "g": "Existence (There is/are)",
-      "u": "https://app.wizer.me/category/english/YR4UVS-there-is-there-are"
+      "u": "https://wordwall.net/resource/104156713/ingl%C3%A9s/there-is-there-are-quiz"
     },
     "12-24": {
-      "t": "Subject-Verb agreement",
+      "t": "Present Simple he/she/it +s",
       "g": "Super S / Agreement",
-      "u": "https://app.wizer.me/preview-legacy/U4CI8X"
+      "u": "https://wordwall.net/resource/10976301/present-simple-he-she-it-s"
     },
     "12-25": {
-      "t": "\"Wh\" Questions",
+      "t": "Wh-Questions",
       "g": "WH-Questions",
-      "u": "https://app.wizer.me/preview-legacy/NN0EXD"
+      "u": "https://wordwall.net/resource/61481303/wh-questions-english-grammar-lesson"
     },
     "12-26": {
-      "t": "Modal Verb Can — Grade 4 English",
+      "t": "Can/can't quiz",
       "g": "Modal Verbs (Ability)",
-      "u": "https://app.wizer.me/worksheets/VP9XO0-modal-verb-can"
+      "u": "https://wordwall.net/resource/21919805/can-cant-quiz"
     },
     "12-27": {
-      "t": "Irregular Verbs — Grade 2 English",
+      "t": "Irregular verbs Past Simple (part 1)",
       "g": "Irregular Verbs",
-      "u": "https://app.wizer.me/category/english/NI0RA1-irregular-verbs"
+      "u": "https://wordwall.net/resource/80052476/irregular-verbs-past-simple-part1"
     },
     "12-28": {
-      "t": "past simple (regular verbs)",
+      "t": "Past Simple Regular Verbs",
       "g": "Regular Past (-ed)",
-      "u": "https://app.wizer.me/preview-legacy/FVM11G"
+      "u": "https://wordwall.net/resource/115018277/english/ef-beginner-11a-past-simple-regular-verbs"
     },
     "12-29": {
-      "t": "Have \\ Has — Grade 5 English",
+      "t": "Have / Has",
       "g": "Possession & Agreement",
-      "u": "https://app.wizer.me/category/english/FI1KTA-have-has"
+      "u": "https://wordwall.net/resource/117754493/have-has"
     },
     "12-30": {
-      "t": "Auxiliary verbs do, does, don't, doesn't",
+      "t": "Present Simple: do / does / don't / doesn't",
       "g": "Questions & Auxiliaries",
-      "u": "https://app.wizer.me/worksheets/4F918H-auxiliary-verbs-do-does-don-t-doesn-t"
+      "u": "https://wordwall.net/resource/118487725/a1-english-grammar-activity-present-simple-do-does-dont"
     },
     "12-31": {
-      "t": "can + can't — Grade 4 English",
+      "t": "Can, can't - Match up",
       "g": "Modal Verbs (Ability/Negative)",
-      "u": "https://app.wizer.me/worksheets/267PUU-can-can-t"
+      "u": "https://wordwall.net/resource/2612853/can-cant"
     },
     "1-1": {
-      "t": "Simple Past Tense was/were",
+      "t": "Was/Were - Past simple",
       "g": "Simple Past (was/were)",
-      "u": "https://app.wizer.me/category/english/A7NTJA-simple-past-tense-was-were"
+      "u": "https://wordwall.net/resource/37732171/inglese/was-were-a-past-simple-quiz"
     },
     "1-2": {
-      "t": "Regular and Irregular Verbs — Grade 4 ELA",
+      "t": "Regular and Irregular verbs in past",
       "g": "Irregular & Regular Verbs",
-      "u": "https://app.wizer.me/category/ela/D3W2LF-regular-and-irregular-verbs"
+      "u": "https://wordwall.net/resource/111193734/a2-u5b-vocabulary-regular-and-irregular-verbs-in-past"
     },
     "1-3": {
-      "t": "Present Simple — Grade 5 English",
+      "t": "Present Simple - Quiz",
       "g": "Super S & Present Simple",
-      "u": "https://app.wizer.me/category/english/JCWYHX-present-simple"
+      "u": "https://wordwall.net/resource/122924426/present-simple"
     },
     "1-4": {
-      "t": "there is/ there are. how many, can, posses.adj",
+      "t": "How Many / There is / There are",
       "g": "Existence, Modals & Questions",
-      "u": "https://app.wizer.me/preview-legacy/RPJMPH"
+      "u": "https://wordwall.net/resource/115123261/kb2-unit-2-back-to-school-how-many-there-is-there-are"
     },
     "1-5": {
-      "t": "Past regular verbs",
+      "t": "Past Tense (Regular Verbs)",
       "g": "Regular Past (-ed Pronunciation)",
-      "u": "https://app.wizer.me/category/english/PN2OQ7-past-regular-verbs"
+      "u": "https://wordwall.net/resource/34447675/past-tense-regular-verbs"
     },
     "1-6": {
-      "t": "Wh questions",
+      "t": "Who, What, Where, When",
       "g": "WH-Questions",
-      "u": "https://app.wizer.me/category/english/35LE4O-wh-questions"
+      "u": "https://wordwall.net/resource/114821040/english/who-what-where-when"
     },
     "1-7": {
-      "t": "Irregular verbs — Grade 5 English",
+      "t": "Irregular verbs Past Simple (part 2)",
       "g": "Irregular Verbs",
-      "u": "https://app.wizer.me/worksheets/JNML74-irregular-verbs"
+      "u": "https://wordwall.net/resource/68238703/english/irregular-verbs-past-simple-part2"
     },
     "1-8": {
-      "t": "Subject-Verb Agreement — Grade 5 ELA",
+      "t": "Subject-Verb Agreement - Quiz",
       "g": "Subject-Verb Agreement",
-      "u": "https://app.wizer.me/worksheets/IESL4R-subject-verb-agreement"
+      "u": "https://wordwall.net/resource/6511884/subject-verb-agreement-quiz"
     },
     "1-9": {
-      "t": "PAST SIMPLE: AFFIRMATIVE & NEGATIVE",
+      "t": "Past Simple (Affirmative / Negative / Questions)",
       "g": "Simple Past (Affirmative & Negative)",
-      "u": "https://app.wizer.me/category/worksheet/CNX35E-past-simple-affirmative-negative"
+      "u": "https://wordwall.net/resource/114265421/ingl%C3%A9s/past-simple-affirmative-negative-questions"
     },
     "1-10": {
-      "t": "Have to/don't have to, can/can't",
+      "t": "Must, mustn't, have to, don't have to",
       "g": "Modal Verbs (Obligation & Ability)",
-      "u": "https://app.wizer.me/worksheets/5HBFEK-have-to-don-t-have-to-can-can-t"
+      "u": "https://wordwall.net/resource/115854215/english-file-pre-inter-7c-must-mustnt-have-to-dont-have-to"
     },
     "1-11": {
-      "t": "Simple past tense",
+      "t": "Past Simple mixed sentences",
       "g": "Simple Past & Auxiliaries",
-      "u": "https://app.wizer.me/category/english/KLXC83-simple-past-tense"
+      "u": "https://wordwall.net/resource/119929481/past-simple-mixed-sentences"
     },
     "1-12": {
-      "t": "Subject-Verb Agreement (Grade 4)",
+      "t": "3rd Person Present Simple",
       "g": "Subject-Verb Agreement",
-      "u": "https://app.wizer.me/preview-legacy/1ILJON"
+      "u": "https://wordwall.net/resource/82137902/3rd-person-present-simple"
     },
     "1-13": {
-      "t": "Past Simple irregular verbs",
+      "t": "Past simple 10 irregular verbs",
       "g": "Irregular Verbs",
-      "u": "https://app.wizer.me/preview-legacy/PNSIY7"
+      "u": "https://wordwall.net/resource/117348189/past-simple-10-irregular-verbs-linkt-it-2"
     },
     "1-14": {
-      "t": "Making Questions and word order",
+      "t": "Word order questions Present Simple",
       "g": "Question Word Order",
-      "u": "https://app.wizer.me/worksheets/AOOG6S-making-questions-and-word-order"
+      "u": "https://wordwall.net/resource/67024443/english/word-order-questions-present-simple"
     },
     "1-15": {
-      "t": "PAST SIMPLE Regular Verbs",
+      "t": "Regular Past Tense - Speaking cards",
       "g": "Regular Past (-ed)",
-      "u": "https://app.wizer.me/worksheets/RCIMTH-past-simple-regular-verbs"
+      "u": "https://wordwall.net/resource/64993419/verb-cards-regular-past-tense"
     },
     "1-16": {
-      "t": "Modal verbs (must, should, might, may)",
+      "t": "Modal Verbs (Must / Should / Have to / May / Might / Can)",
       "g": "Modal Verbs (Advice, Obligation, Possibility)",
-      "u": "https://app.wizer.me/category/english/SZEPZB-modal-verbs-"
+      "u": "https://wordwall.net/resource/89404784/modal-verbs-must-should-have-to-may-might-can"
     },
     "1-17": {
-      "t": "The Past Simple Tense",
+      "t": "Simple Past Quiz",
       "g": "Simple Past Mixed",
-      "u": "https://app.wizer.me/preview-legacy/DS11YQ"
+      "u": "https://wordwall.net/resource/3907074/simple-past-quiz"
     },
     "1-18": {
-      "t": "Subject-Verb Agreement Part 1",
+      "t": "Subject Verb agreement review",
       "g": "Subject-Verb Agreement",
-      "u": "https://app.wizer.me/preview-legacy/AKUYMP"
+      "u": "https://wordwall.net/resource/30533575/subject-verb-agreement-review"
     },
     "1-19": {
-      "t": "Question words",
+      "t": "Ask a Question - WHO WHAT WHERE WHEN WHY",
       "g": "Question Words",
-      "u": "https://app.wizer.me/worksheets/4SAOXQ-question-words"
+      "u": "https://wordwall.net/resource/10398016/speech-language/ask-a-question-who-what-where-when-why"
     },
     "1-20": {
-      "t": "B - English test: past simple",
+      "t": "Past Simple - Grammar Review",
       "g": "Regular Past (-ed Pronunciation)",
-      "u": "https://app.wizer.me/category/worksheet/OEDDRF-b---english-test-past-simple"
+      "u": "https://wordwall.net/resource/28867846/teens-past-simple-grammar-review"
     },
     "1-21": {
-      "t": "test IRREGULAR VERBS nº1 to 10",
+      "t": "Irregular Past Simple Whack",
       "g": "Irregular Verbs",
-      "u": "https://app.wizer.me/worksheets/13LBMA-test-irregular-verbs-no1-to-10-escola-el-turo"
+      "u": "https://wordwall.net/resource/24327806/a2-irregular-past-simple-whack"
     },
     "1-22": {
-      "t": "Modal verbs — Grade 6 English",
+      "t": "Should, must, have to",
       "g": "Modal Verbs Mixed",
-      "u": "https://app.wizer.me/worksheets/1A3N78-modal-verbs"
+      "u": "https://wordwall.net/resource/101251998/should-must-have-to"
     },
     "1-23": {
-      "t": "Simple Past Tense Regular Verbs",
+      "t": "Past Simple (regular verbs) - spelling rules",
       "g": "Simple Past Regular Verbs",
-      "u": "https://app.wizer.me/category/english/LH45Z8-simple-past-tense-regular-verbs"
+      "u": "https://wordwall.net/resource/113425615/past-simple-regular-verbs-spelling-rules"
     },
     "1-24": {
-      "t": "QUIZ WH- QUESTIONS/COUNTABLE-UNCOUNTABLE NOUNS",
+      "t": "Countable/uncountable (How much/How many?)",
       "g": "WH-Questions & Nouns",
-      "u": "https://app.wizer.me/worksheets/QPPCP9-quiz-wh--questions-countable-uncountable-nouns"
+      "u": "https://wordwall.net/resource/100040956/english/speakout-a2-revision-unit-2-food-countable"
     },
     "1-25": {
-      "t": "Past simple - Irregular verbs 7th grade",
+      "t": "Past tense irregular verbs - Maze chase",
       "g": "Irregular Verbs",
-      "u": "https://app.wizer.me/worksheets/R1YD0K-past-simple---irregular-verbs-7th-grade"
+      "u": "https://wordwall.net/resource/99775313/esl/past-tense-irregular-verbs"
     },
     "1-26": {
-      "t": "Subject Verb Agreement (Grade 4)",
+      "t": "Subject-Verb Agreement Challenge",
       "g": "Subject-Verb Agreement (Mixed Tenses)",
-      "u": "https://app.wizer.me/preview-legacy/U4D2OZ"
+      "u": "https://wordwall.net/resource/98152851/subject-verb-agreement-challenge"
     },
     "1-27": {
-      "t": "Past Simple",
+      "t": "Past Simple Quiz",
       "g": "Past Simple (Positive/Negative/Questions)",
-      "u": "https://app.wizer.me/preview-legacy/MCM608"
+      "u": "https://wordwall.net/resource/96840690/past-simple-quiz-a2-kids"
     },
     "1-28": {
-      "t": "past simple - exercises",
+      "t": "Regular Past Tense - Negative",
       "g": "Past Simple Spelling & Rules",
-      "u": "https://app.wizer.me/preview-legacy/VLHYPB"
+      "u": "https://wordwall.net/resource/69760371/ingilizce/6-7-regular-past-tense-negative"
     },
     "1-29": {
-      "t": "Past Simple regular & irregular verbs (Melita Antunovic)",
+      "t": "Past Simple regular and irregular",
       "g": "Past Simple Regular & Irregular + Song",
-      "u": "https://app.wizer.me/preview-legacy/58M2XQ"
+      "u": "https://wordwall.net/resource/101675972/past-simple-regular-and-irregular"
     },
     "1-30": {
-      "t": "Past Simple regular & irregular verbs (Kamila Zápecová)",
+      "t": "Review Past Simple (Regular / Irregular / -ed Pronunciation)",
       "g": "Past Simple Regular & Irregular + Video Quiz",
-      "u": "https://app.wizer.me/preview-legacy/M91NOE"
+      "u": "https://wordwall.net/resource/20524939/review-past-simple-regular-irregular-verbs-pronunciation-ed-id"
     },
     "1-31": {
-      "t": "UNIT 4 TEST (level 5)",
+      "t": "Vocabulary and Grammar review",
       "g": "Past Simple & Past Continuous Review",
-      "u": "https://app.wizer.me/category/english/F0UKTE-unit-4-test-level-5"
+      "u": "https://wordwall.net/resource/91962569/english-quiz-vocabulary-and-grammar-review"
     }
   },
   "advanced": {
     "12-23": {
-      "t": "Simple Past Tense was/were — Grade 6 English",
+      "t": "WAS / WERE - SIMPLE PAST",
       "g": "Simple Past (was/were)",
-      "u": "https://app.wizer.me/category/english/A7NTJA-simple-past-tense-was-were"
+      "u": "https://wordwall.net/resource/117969074/was-were-quiz-simple-past"
     },
     "12-24": {
-      "t": "Prepositions of Time \"in, on, at\" — Grade 6",
+      "t": "IN ON AT",
       "g": "Time Expressions",
-      "u": "https://app.wizer.me/worksheets/WTDF4T-prepositions-of-time-in-on-at"
+      "u": "https://wordwall.net/resource/10493081/inglese/in-on-at"
     },
     "12-25": {
-      "t": "Conditionals Types Zero and First — Grade 6 English",
+      "t": "Zero and first conditional II",
       "g": "Conditionals (Zero & 1st)",
-      "u": "https://app.wizer.me/worksheets/HQU3ID-conditionals-types-zero-and-first"
+      "u": "https://wordwall.net/resource/24372758/zero-and-first-conditional-ii"
     },
     "12-26": {
       "t": "More School? Persuasive Writing Practice",
       "g": "6-Step Argument (Persuasion)",
-      "u": "https://app.wizer.me/worksheets/IIAF9P-more-school-persuasive-writing-practice"
+      "u": "https://app.wizer.me/learn/E1H373"
     },
     "12-27": {
-      "t": "Past Simple — Grade 6 English",
-      "g": "Past Simple",
-      "u": "https://app.wizer.me/worksheets/UYV7CZ-past-simple"
+      "t": "Past Simple (Affirmative / Negative / Questions)",
+      "g": "Simple Past (Regular & Negative)",
+      "u": "https://wordwall.net/resource/114265421/ingl%C3%A9s/past-simple-affirmative-negative-questions"
     },
     "12-28": {
-      "t": "Zero and First Conditional Quiz — Grade 6 English",
+      "t": "Zero and First Conditional Quiz",
       "g": "Conditionals (Zero & 1st Quiz)",
-      "u": "https://app.wizer.me/worksheets/CA8IBC-zero-and-first-conditional-quiz"
+      "u": "https://wordwall.net/pl/resource/89561831/angielski/zero-and-first-conditional-quiz"
     },
     "12-29": {
-      "t": "Past Simple regular & irregular verbs — Grade 7 ELA",
+      "t": "Past Simple regular/irregular verbs",
       "g": "Simple Past (Regular & Irregular)",
-      "u": "https://app.wizer.me/worksheets/6MIIMS-past-simple-regular-irregular-verbs"
+      "u": "https://wordwall.net/resource/83095217/past-simple-regular-irregular-verbs"
     },
     "12-30": {
-      "t": "Prepositions of time \"in, on, at\" — Grade 6",
+      "t": "Prepositions of time - IN, ON, AT",
       "g": "Time Expressions",
-      "u": "https://app.wizer.me/worksheets/PILE3N-prepositions-of-time-in-on-at"
+      "u": "https://wordwall.net/pt/resource/9375172/prepositions-of-time-in-on-at-new"
     },
     "12-31": {
-      "t": "Fact and Opinion — Grade 4 ELA",
-      "g": "Fact and Opinion",
-      "u": "https://app.wizer.me/worksheets/7AVQBM-fact-and-opinion"
+      "t": "Fact or Opinion?",
+      "g": "6-Step Argument (Claim & Evidence)",
+      "u": "https://wordwall.net/resource/35898145/ingilizce/fact-or-opinion-5th-gr"
     },
     "1-1": {
-      "t": "Simple past tense (was/were, did, regular vs. irregular)",
+      "t": "Review Past Simple (Regular / Irregular Verbs)",
       "g": "Simple Past & Auxiliaries",
-      "u": "https://app.wizer.me/category/english/KLXC83-simple-past-tense"
+      "u": "https://wordwall.net/resource/20524939/review-past-simple-regular-irregular-verbs-pronunciation-ed-id"
     },
     "1-2": {
-      "t": "The FIRST CONDITIONAL",
+      "t": "First conditional",
       "g": "Conditionals (1st Conditional)",
-      "u": "https://app.wizer.me/preview-legacy/U0GCU9"
+      "u": "https://wordwall.net/resource/29076756/first-conditional-quiz"
     },
     "1-3": {
-      "t": "Past simple - Irregular verbs 7th grade",
+      "t": "Irregular verbs Past Simple (part 1)",
       "g": "Irregular Verbs (Older Kids)",
-      "u": "https://app.wizer.me/worksheets/R1YD0K-past-simple---irregular-verbs-7th-grade"
+      "u": "https://wordwall.net/resource/80052476/irregular-verbs-past-simple-part1"
     },
     "1-4": {
-      "t": "Past Continuous Quiz — Grade 6 English",
-      "g": "Past Continuous",
-      "u": "https://app.wizer.me/preview/FB6UL7"
+      "t": "Past Continuous - Was/Were",
+      "g": "Time Expressions & Past Progressive",
+      "u": "https://wordwall.net/resource/123266579/past-continuous-was-were-quiz"
     },
     "1-5": {
-      "t": "Pros and cons of using mobile phones (speaking, listening, writing) — Grade 8 English",
-      "g": "Speaking, Listening & Writing",
-      "u": "https://app.wizer.me/worksheets/P65AVX-pros-and-cons-of-using-mobile-phones-speaking-listening-writing"
+      "t": "Pros and cons of using mobile phones",
+      "g": "6-Step Argument (Claims & Counterargument)",
+      "u": "https://app.wizer.me/learn/WUIQOS"
     },
     "1-6": {
-      "t": "Simple Past Tense Regular Verbs — Grade 8 English",
+      "t": "Simple Past (Regular Verbs) - affirmative and negative",
       "g": "Simple Past (Regular Verbs)",
-      "u": "https://app.wizer.me/category/english/LH45Z8-simple-past-tense-regular-verbs"
+      "u": "https://wordwall.net/pl/resource/68866286/simple-past-regular-verbs-affirmative-and-negative"
     },
     "1-7": {
-      "t": "THE Present Perfect Simple with for and since — Grade 7",
+      "t": "Present Perfect (since/for)",
       "g": "Time Expressions (for & since)",
-      "u": "https://app.wizer.me/worksheets/G46SW7-the-present-perfect-simple-with-for-and-since"
+      "u": "https://wordwall.net/resource/75173907/present-perfect-since-for"
     },
     "1-8": {
-      "t": "Modal verbs & 2nd conditional (Year 6)",
+      "t": "Second Conditional",
       "g": "Conditionals (Modals & 2nd Conditional)",
-      "u": "https://app.wizer.me/preview-legacy/EQKHAO"
+      "u": "https://wordwall.net/resource/68462398/english-file-pre-inter-9a-second-conditional"
     },
     "1-9": {
-      "t": "Past Simple regular & irregular verbs — Grade 8 ELA",
+      "t": "PAST SIMPLE regular/irregular",
       "g": "Simple Past (Regular & Irregular)",
-      "u": "https://app.wizer.me/worksheets/93HWTM-past-simple-regular-irregular-verbs"
+      "u": "https://wordwall.net/resource/104403174/past-simple-regular-irregular"
     },
     "1-10": {
-      "t": "Past Simple - Past Progressive (when / while)",
+      "t": "Past simple & Past continuous (While - When)",
       "g": "Time Expressions (when / while)",
-      "u": "https://app.wizer.me/category/worksheet/TF9W4C-past-simple---past-progressive"
+      "u": "https://wordwall.net/resource/121904826/past-simple-past-continuous-while-when"
     },
     "1-11": {
-      "t": "FIRST CONDITIONAL — Grade 8 English",
+      "t": "First conditional (B1)",
       "g": "Conditionals (1st Conditional)",
-      "u": "https://app.wizer.me/category/english/0QXJTS-first-conditional"
+      "u": "https://wordwall.net/resource/67620592/esl/first-conditional-nef-int-b1"
     },
     "1-12": {
-      "t": "Writing your argument for a debate — Grade 8",
+      "t": "Debate: Should Instagram Get Rid of Likes?",
       "g": "6-Step Argument (Debate)",
-      "u": "https://app.wizer.me/worksheets/GBP3DA-writing-your-argument-for-a-debate"
+      "u": "https://app.wizer.me/learn/4RB9ZK"
     },
     "1-13": {
-      "t": "IRREGULAR VERBS 2 — Grade 8 English",
+      "t": "Irregular verbs intermediate",
       "g": "Irregular Verbs (Older Kids)",
-      "u": "https://app.wizer.me/worksheets/M608QI-irregular-verbs-2"
+      "u": "https://wordwall.net/resource/96973556/irregular-verbs-intermediate"
     },
     "1-14": {
-      "t": "Past simple and PRESENT PERFECT - test — Grade 7",
+      "t": "Past simple vs Present Perfect",
       "g": "Time Expressions & Present Perfect",
-      "u": "https://app.wizer.me/worksheets/6EONMK-past-simple-and-present-perfect---test"
+      "u": "https://wordwall.net/resource/87470025/acpb-b06-past-simple-vs-present-perfect"
     },
     "1-15": {
-      "t": "Zero, first and second conditionals — Grade 7–8",
+      "t": "Zero, first, second and incorrect conditionals",
       "g": "Conditionals (0, 1st & 2nd)",
-      "u": "https://app.wizer.me/worksheets/1CC0PW-zero-first-and-second-conditionals"
+      "u": "https://wordwall.net/resource/117355285/zero-first-second-and-incorrect-conditionals"
     },
     "1-16": {
-      "t": "Past Progressive - Past Simple #2 — Grade 8",
+      "t": "Past Simple Past Continuous",
       "g": "Simple Past & Progressive",
-      "u": "https://app.wizer.me/worksheets/5QNTQ6-past-progressive--past-simple-2"
+      "u": "https://wordwall.net/resource/111968612/past-simple-past-continuous"
     },
     "1-17": {
-      "t": "WRITING: OPINION ESSAYS",
+      "t": "Opinion Writing Prompt",
       "g": "6-Step Argument (Opinion Essays)",
-      "u": "https://app.wizer.me/category/ela/28FYXZ-writing-opinion-essays"
+      "u": "https://app.wizer.me/learn/THBDGO"
     },
     "1-18": {
-      "t": "second conditional — Grade 8 English",
+      "t": "Second conditional (Unjumble)",
       "g": "Conditionals (2nd Conditional)",
-      "u": "https://app.wizer.me/worksheets/P46R0P-second-conditional"
+      "u": "https://wordwall.net/resource/32578098/second-conditional"
     },
     "1-19": {
-      "t": "Present perfect — Grade 8 English",
+      "t": "Present Perfect: ever, never, already, yet, just, still, since, for",
       "g": "Time Expressions",
-      "u": "https://app.wizer.me/worksheets/EF677S-present-perfect"
+      "u": "https://wordwall.net/resource/117327043/present-perfect-ever-never-already-yet-just-still-since-for"
     },
     "1-20": {
-      "t": "IRREGULAR VERBS - 5 — Grade 8 English",
+      "t": "Irregular Verbs Challenge",
       "g": "Irregular Verbs (Older Kids)",
-      "u": "https://app.wizer.me/worksheets/Y37L93-irregular-verbs---5"
+      "u": "https://wordwall.net/resource/121833225/irregular-verbs-challenge"
     },
     "1-21": {
-      "t": "Conjunctions (despite, although, even though)",
+      "t": "Despite/in spite of/although/even though",
       "g": "6-Step Argument (Contrast Connectors)",
-      "u": "https://app.wizer.me/worksheets/V3VRMB-conjuctions-despite-although-..."
+      "u": "https://wordwall.net/resource/52558785/despite-in-spite-of-although-even-though"
     },
     "1-22": {
-      "t": "First & Second Conditional — Grade 8 English",
+      "t": "First vs. Second Conditional",
       "g": "Conditionals (1st & 2nd)",
-      "u": "https://app.wizer.me/worksheets/F4JS4O-first-second-conditional"
+      "u": "https://wordwall.net/resource/117455171/island-rule-discovery-first-vs-second-conditional"
     },
     "1-23": {
-      "t": "Present perfect vs past simple",
+      "t": "Present Perfect and Past Simple Time markers",
       "g": "Time Expressions",
-      "u": "https://app.wizer.me/preview-legacy/ED6E1T"
+      "u": "https://wordwall.net/pl/resource/94748850/present-perfect-and-past-simple-time-markers"
     },
     "1-24": {
-      "t": "Argumentative Essay Structure & Linking Words",
+      "t": "R.A.C.E. Pre-Assessment",
       "g": "6-Step Argument (Essay & Linking)",
-      "u": "https://app.wizer.me/category/english/FQQOFO-argumentative-essay"
+      "u": "https://app.wizer.me/learn/1Q5120"
     },
     "1-25": {
-      "t": "Irregular verbs - p. 140 (A) — Grade 9 English",
+      "t": "Irregular verbs (forgive-lie)",
       "g": "Irregular Verbs (Older Kids)",
-      "u": "https://app.wizer.me/worksheets/MRC2FF-irregular-verbs---p.-140-a"
+      "u": "https://wordwall.net/resource/117672200/irregular-verbs-p3-forgive-lie-quiz"
     },
     "1-26": {
-      "t": "ZERO AND FIRST CONDITIONAL — Grade 8–10",
+      "t": "Zero and First Conditional Review",
       "g": "Conditionals (Zero & 1st Review)",
-      "u": "https://app.wizer.me/category/english/MXWEKR-zero-and-first-conditional"
+      "u": "https://wordwall.net/resource/17598549/zero-and-first-conditional-review"
     },
     "1-27": {
-      "t": "Past Simple/Present Perfect Time Expressions — Grade 9",
+      "t": "Present Perfect vs Past Simple time expressions",
       "g": "Time Expressions (Drag & Drop)",
-      "u": "https://app.wizer.me/worksheets/W9AW13-past-simple-present-perfect-simple-present-perfect-continuous"
+      "u": "https://wordwall.net/pl/resource/85414959/angielski/present-perfect-vs-past-simple-time-expressions"
     },
     "1-28": {
-      "t": "Connectors — Grade 9 English",
+      "t": "CONNECTORS",
       "g": "6-Step Argument (Connectors)",
-      "u": "https://app.wizer.me/worksheets/QY068H-connectors"
+      "u": "https://wordwall.net/resource/113938820/connectors"
     },
     "1-29": {
-      "t": "Conditionals — Grade 8 English",
+      "t": "Conditional 0 1 2",
       "g": "Conditionals (Mixed)",
-      "u": "https://app.wizer.me/worksheets/0Q0DTX-conditionals"
+      "u": "https://wordwall.net/resource/116634965/conditional-0-1-2"
     },
     "1-30": {
-      "t": "PRESENT PERFECT Simple and Continuous — Grade 9",
+      "t": "Present Perfect Simple/Continuous",
       "g": "Time Expressions (Simple & Continuous)",
-      "u": "https://app.wizer.me/worksheets/6DZ56M-present-perfect-simple-and-continuous"
+      "u": "https://wordwall.net/resource/118725699/acpb-i03-present-perfect-simple-continuous-discussion"
     },
     "1-31": {
-      "t": "Right on 2 Test M6",
+      "t": "Reading Comprehension (6th grade)",
       "g": "Comprehensive Past & Reading Review",
-      "u": "https://app.wizer.me/preview/CWVEND"
+      "u": "https://app.wizer.me/learn/RI6LJ0"
     }
   }
 };
@@ -1293,7 +1293,8 @@ var URLS={
  "Think 3":"https://youtube.com/playlist?list=PL2y4YLn5dvpif1RJEYvFb4srSlrvnKTFi&si=SYtgRSzPYanXSk6T"
 };
 
-var level=null,S={days:{},name:"",teacher:""};
+var level=null,S={days:{},bhc:0,name:"",teacher:""};
+function clampBhc(v){var n=Number(v);return Number.isFinite(n)&&n>=0?Math.min(10,Math.floor(n)):0}
 function skey(){return "vb2026-"+level}
 function load(){
   var raw=null;
@@ -1301,6 +1302,7 @@ function load(){
   var o=null;try{o=raw?JSON.parse(raw):null}catch(e){}
   S=(o&&typeof o==="object")?o:{};
   if(!S.days||typeof S.days!=="object")S.days={};
+  S.bhc=clampBhc(S.bhc);
   S.name=S.name||"";S.teacher=S.teacher||"";
 }
 function rawSave(){try{localStorage.setItem(skey(),JSON.stringify(S))}catch(e){}}
@@ -1326,9 +1328,11 @@ function localSummary(){
     }else{streakBonus+=Math.floor(run/5)*5;run=0}
   });
   streakBonus+=Math.floor(run/5)*5;
+  var bhc=clampBhc(S.bhc),bhcBonus=bhc>=10?5:0;
   var bonus=S.online&&S.sum&&Number.isFinite(Number(S.sum.bonus))?Number(S.sum.bonus):0;
   return {days:doneCount(),activities:activities,signed:signed,streakBonus:streakBonus,
-    auto:activities+streakBonus,bonus:bonus,total:activities+streakBonus+bonus,best:best};
+    bhc:bhc,bhcBonus:bhcBonus,
+    auto:activities+streakBonus+bhcBonus,bonus:bonus,total:activities+streakBonus+bhcBonus+bonus,best:best};
 }
 
 
@@ -1341,8 +1345,8 @@ function renderPts(){
   var el=$("#pts");if(!el||!level)return;
   var s=localSummary();
   el.textContent=s.total;
-  $("#ptsNote").textContent="Wizer.me: 3 pts · Extras: até 2 pts (1 pt cada). Atividades "+s.activities+
-    " · Sequência "+s.streakBonus+" · Teacher "+s.bonus+" · Assinaturas "+s.signed+" (0 pts).";
+  $("#ptsNote").textContent="Obrigatória: 3 pts · Extras: até 2 pts (1 pt cada). Atividades "+s.activities+
+    " · Sequência "+s.streakBonus+" · BHC "+s.bhcBonus+" ("+s.bhc+"/10) · Teacher "+s.bonus+" · Assinaturas "+s.signed+" (0 pts).";
 }
 
 function applySummary(s){S.sum=s;renderPts();if(level)$("#sumtxt").value=summary()}
@@ -1352,7 +1356,7 @@ function push(){
   if(!API||!o)return;
   if(busy){again=true;return}
   busy=true;
-  post({action:"save",level:level,name:o.name,pin:o.pin,session:o.session,teacher:o.teacher,state:{days:S.days},answers:answersList()})
+  post({action:"save",level:level,name:o.name,pin:o.pin,session:o.session,teacher:o.teacher,state:{days:S.days,bhc:clampBhc(S.bhc)},answers:answersList()})
    .then(function(j){S.dirty=false;applySummary(j.summary);rawSave();setMsg("Salvo online ✓ ("+o.name+")")})
    .catch(function(e){S.dirty=true;rawSave();setMsg("Não deu para salvar online agora. Seu progresso continua salvo neste aparelho. ("+e.message+")",true)})
    .then(function(){busy=false;if(again){again=false;push()}});
@@ -1373,6 +1377,7 @@ function enter(){
   post({action:"enter",level:level,name:name,pin:pin,session:sess,teacher:teacher}).then(function(j){
     S.name=name;S.teacher=teacher;S.session=sess;S.online={name:name,pin:pin,session:sess,teacher:teacher};
     S.days=mergeDays(S.days,j.state&&j.state.days);
+    S.bhc=Math.max(clampBhc(S.bhc),clampBhc(j.state&&j.state.bhc));
     applySummary(j.summary);rawSave();refresh();
     setMsg((j.created?"Cadastro criado! ":"Bem-vindo de volta! ")+"Salvo online ✓");
     push();
@@ -1383,7 +1388,9 @@ function resume(){
   post({action:"enter",level:lv,name:o.name,pin:o.pin,session:o.session,teacher:o.teacher}).then(function(j){
     if(lv!==level||!S.online)return;
     var sv=j.state&&j.state.days;
+    var svBhc=clampBhc(j.state&&j.state.bhc);
     S.days=S.dirty?mergeDays(sv,S.days):mergeDays(S.days,sv);
+    S.bhc=S.dirty?Math.max(clampBhc(S.bhc),svBhc):svBhc;
     applySummary(j.summary);rawSave();refresh();push();
   }).catch(function(){setMsg("Sem conexão com o servidor. Seu progresso está salvo neste aparelho.",true)});
 }
@@ -1438,23 +1445,45 @@ function renderRes(){
       :'<div class="rcard soon">'+inner+'<span>Link em breve</span></div>';
   }).join("");
 }
+function platformOf(wz){return wz&&wz.u&&wz.u.indexOf("wordwall.net")>-1?"Wordwall":"Wizer.me"}
+function renderBhc(){
+  var box=$("#bhcBoxes"),badge=$("#bhcBadge");if(!box||!badge)return;
+  var count=clampBhc(S.bhc),done=count>=10;
+  badge.textContent=done?"🏁 +5 pts conquistados!":count+"/10 · +5 pts na 🏁";
+  badge.classList.toggle("done",done);
+  var h="";
+  for(var i=0;i<10;i++){
+    var ck=i<count;
+    h+='<label class="bhc-box"><input type="checkbox" data-bhc="'+i+'"'+(ck?' checked':'')+' aria-label="Brain Heart Coherence '+(i+1)+' de 10"><span>'+(ck?'✓':(i+1))+'</span></label>';
+  }
+  h+='<span class="bhc-goal'+(done?' done':'')+'" title="Meta: 10 vezes = +5 pts" aria-hidden="true">🏁</span>';
+  box.innerHTML=h;
+  box.querySelectorAll("input[data-bhc]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      var idx=+cb.getAttribute("data-bhc");
+      S.bhc=(idx<clampBhc(S.bhc))?idx:idx+1;
+      save();refresh();
+    });
+  });
+}
 function monthName(m){return m===12?"Dec":"Jan"}
 function summary(){
   var L=LEVELS[level],lines=[],points=localSummary();
   lines.push("Vacation Bridge · "+L.name+" "+L.age);
   lines.push("Name: "+(S.name||"—")+"   Teacher: "+(S.teacher||"—")+(S.session?"   Session: "+S.session:""));
   lines.push("Dias concluídos: "+points.days+" de "+DAYS.length);
-  lines.push("Pontos: "+points.total+" (Atividades "+points.activities+" · Sequência "+points.streakBonus+" · Teacher "+points.bonus+")");
+  lines.push("Pontos: "+points.total+" (Atividades "+points.activities+" · Sequência "+points.streakBonus+" · BHC "+points.bhcBonus+" ["+points.bhc+"/10] · Teacher "+points.bonus+")");
   DAYS.forEach(function(x){
     var r=S.days[x.key];if(!r)return;
     var list=L.lists[x.cat],extras=extraIndexes(r,list),done=isDayDone(r),wz=WIZER_BY_LEVEL[level][x.key];
     if(!done&&!extras.length&&!r.sig&&!r.note&&!(r.emo||[]).some(Boolean)&&!Object.keys(r.ans||{}).length)return;
     lines.push("");
     lines.push(monthName(x.m)+" "+x.d+" · "+CAT[x.cat]+(r.sig?" · Assinado: "+r.sig+" (0 pts)":" · Sem assinatura"));
+    var plat=platformOf(wz);
     if(done){
-      lines.push("  • [Obrigatória · 3 pts] Wizer.me ("+wz.g+": "+wz.t+")");
+      lines.push("  • [Obrigatória · 3 pts] "+plat+" ("+wz.g+": "+wz.t+")");
       if(wz.d)lines.push("      → "+wz.d);
-    }else lines.push("  • Wizer.me pendente; extras ainda não pontuam.");
+    }else lines.push("  • "+plat+" pendente; extras ainda não pontuam.");
     extras.sort(function(a,b){return a-b}).forEach(function(i){
       var it=list[i],t=typeof it==="string"?it:it.t,an=ansOf(r,i,t);
       lines.push("  - ["+(done?"Extra · 1 pt":"Extra pendente · 0 pts")+"] "+t);
@@ -1465,7 +1494,7 @@ function summary(){
   return lines.join("\n");
 }
 
-function refresh(){renderCal();renderStreak();renderPts();$("#sumtxt").value=summary();renderLegacyCubs()}
+function refresh(){renderCal();renderStreak();renderBhc();renderPts();$("#sumtxt").value=summary();renderLegacyCubs()}
 
 var RULES=[[/Affirmation/,"Affirmation"],[/song “Happy”/,"Happy"],[/We wish you a merry christmas/i,"Merry Christmas"],[/Be kind to others/i,"Be Kind"],[/Two Wolves/,"Two Wolves"],[/Super Minds 2/,"Super Minds 2"],[/perseverance/i,"Perseverance"],[/Power Up 1/,"Power Up 1"],[/I Forgive You/,"I Forgive You"],[/Embrace your Mistakes/i,"Embrace Your Mistakes"],[/Think 1/,"Think 1"],[/Think 3/,"Think 3"]];
 var ACT={video:"Abrir vídeo",song:"Abrir música",playlist:"Abrir playlist"};
@@ -1517,11 +1546,12 @@ function openDay(key){
     var t=typeof it==="string"?it:it.t;
     return '<div class="item extra-item" data-i="'+i+'"><label><input type="checkbox" data-i="'+i+'"'+(r.acts.indexOf(i)>-1?' checked':'')+'><span>'+esc(t)+'</span></label>'+linkHtml(t)+inputsHtml(t)+'</div>';
   }).join("");
+  var plat=platformOf(wz);
   var mandatory='<section class="item wizer-card" aria-labelledby="wizerTitle">'+
     '<h3 id="wizerTitle">Atividade obrigatória · 3 pts</h3><p class="wizer-topic"><strong>'+esc(wz.g)+'</strong> — '+esc(wz.t)+'</p>'+
     (wz.d?'<p class="wizer-direction">'+esc(wz.d)+'</p>':'')+
-    '<a class="btn wizer-link" href="'+esc(wz.u)+'" target="_blank" rel="noopener noreferrer">Abrir folha no Wizer.me</a>'+
-    '<label><input type="checkbox" id="wizer_check_30" data-i="30"'+(isDayDone(r)?' checked':'')+'><span>Concluí a atividade no Wizer.me</span></label>'+
+    '<a class="btn wizer-link" href="'+esc(wz.u)+'" target="_blank" rel="noopener noreferrer">Abrir atividade no '+plat+'</a>'+
+    '<label><input type="checkbox" id="wizer_check_30" data-i="30"'+(isDayDone(r)?' checked':'')+'><span>Concluí a atividade no '+plat+'</span></label>'+
     '<p class="note">Ao desmarcar, os extras também serão desmarcados. Respostas, notas e assinatura continuam salvas.</p></section>';
   dlg.innerHTML='<div class="dh"><span class="ic">'+ico(day.cat)+'</span><div><h2 id="dTitle">'+esc(label)+'</h2><p>'+CAT[day.cat]+'</p></div><button type="button" class="x" id="dClose" aria-label="Fechar">&times;</button></div>'+
     '<div class="db">'+mandatory+'<h3 class="extras-title">Atividades extras · até 2 (1 pt cada)</h3><p class="hint" id="dHint" role="status"></p>'+items+
@@ -1542,7 +1572,7 @@ function openDay(key){
         else{a.removeAttribute("aria-disabled");a.removeAttribute("tabindex")}
       });
     });
-    $("#dHint").textContent=!done?"Conclua e marque a atividade obrigatória do Wizer.me para desbloquear os extras. Extras antigos permanecem salvos, mas só pontuam depois da obrigatória.":
+    $("#dHint").textContent=!done?"Conclua e marque a atividade obrigatória ("+plat+") para desbloquear os extras. Extras antigos permanecem salvos, mas só pontuam depois da obrigatória.":
       (n===0?"Escolha até 2 extras, em qualquer ordem.":n===1?"1 de 2 extras escolhido. Você pode marcar mais 1.":"2 de 2 extras escolhidos. Muito bem!");
   }
   dlg.querySelectorAll('input[type="checkbox"]').forEach(function(cb){
@@ -1618,7 +1648,7 @@ function renderLegacyCubs(){
 }
 $("#importLegacyBtn").addEventListener("click",function(){
   var data=legacyCubs();if(!data||!canRecoverCubs()||recoveredCubsLevel()){renderLegacyCubs();return}
-  S={days:JSON.parse(JSON.stringify(data.days)),name:typeof data.name==="string"?data.name:"",teacher:typeof data.teacher==="string"?data.teacher:"",
+  S={days:JSON.parse(JSON.stringify(data.days)),bhc:0,name:typeof data.name==="string"?data.name:"",teacher:typeof data.teacher==="string"?data.teacher:"",
     session:typeof data.session==="string"?data.session:"",legacySource:"wolf-cubs"};
   rawSave();$("#fName").value=S.name;$("#fTeacher").value=S.teacher;$("#fSess").value=S.session;$("#fPin").value="";
   refresh();setMsg("Progresso anterior recuperado neste nível. Confira seus dados e entre novamente para salvar online.");
@@ -1660,7 +1690,7 @@ $("#resetBtn").addEventListener("click",function(){
   var b=this;
   if(!b.classList.contains("armed")){b.classList.add("armed");b.textContent="Toque de novo para apagar tudo";clearTimeout(armT);armT=setTimeout(function(){b.classList.remove("armed");b.textContent="Apagar progresso"},4000);return}
   clearTimeout(armT);b.classList.remove("armed");b.textContent="Apagar progresso";
-  S={days:{},name:"",teacher:""};save();
+  S={days:{},bhc:0,name:"",teacher:""};save();
   $("#fName").value="";$("#fTeacher").value="";refresh();flash("Progresso apagado neste aparelho.");
 });
 $("#goBtn").addEventListener("click",enter);
