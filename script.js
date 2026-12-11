@@ -1751,7 +1751,7 @@ function renderBhc(){
   if(title&&guide){
     if(isFive){
       title.textContent="5-Finger Breathing (MindUP Brain Break)";
-      guide.innerHTML='<div class="five-finger"><p class="five-finger-note">Passe o dedo indicador bem devagar pelo contorno da outra mão: <strong>inspire</strong> ao subir cada dedo e <strong>expire</strong> ao descer.</p><img class="five-finger-img" src="assets/five-finger-breathing.jpg" alt="Respiração dos 5 Dedos: comece na estrela, inspire ao subir o dedo e expire ao descer"></div>';
+      guide.innerHTML='<div class="five-finger"><p class="five-finger-note">Passe o dedo indicador bem devagar pelo contorno da outra mão: <strong>inspire</strong> ao subir cada dedo e <strong>expire</strong> ao descer.</p><img class="five-finger-img" src="assets/five-finger-breathing.jpeg" alt="Respiração dos 5 Dedos: comece na estrela, inspire ao subir o dedo e expire ao descer"></div>';
     }else{
       title.textContent="Brain Heart Coherence";
       guide.innerHTML='<ol><li>Get comfortable and close your eyes.</li><li>Take a deep breath in… out…</li><li>Now focus on your heart area. Think of the word “HAPPY”. Let yourself FEEL happy.</li><li>With your super powers, send happiness to your friends… Family… Brasília… Brasil…</li><li>Now gently go back to your happy heart.</li><li>Take a deep breath in… out…</li><li>Put a smile on your heart and a smile on your face.</li><li>When you are ready, open your eyes!</li></ol>';
