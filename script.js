@@ -1990,12 +1990,12 @@ function route(){
   level=LEVELS[h]?h:null;
   var app=$("#app"),landing=$("#landing"),tabs=$("#tabs");
   if(!level){
-    landing.hidden=false;app.hidden=true;app.style.display="none";tabs.hidden=true;$("#homeBtn").hidden=true;
+    landing.hidden=false;app.hidden=true;app.style.display="none";tabs.hidden=true;var hb=$("#homeBtn");if(hb)hb.hidden=true;
     $("#sub").textContent="Atividades de férias em inglês, de 23 de dezembro a 31 de janeiro.";
     renderLanding();renderLegacyCubs();return;
   }
   load();
-  landing.hidden=true;app.hidden=false;app.style.display="flex";tabs.hidden=false;$("#homeBtn").hidden=false;
+  landing.hidden=true;app.hidden=false;app.style.display="flex";tabs.hidden=false;var hb=$("#homeBtn");if(hb)hb.hidden=false;
   $("#sub").textContent=LEVELS[level].name+(LEVELS[level].age?" · "+LEVELS[level].age:"")+" · December 23 – January 31";
   renderTabs();renderLegend();renderRes();
   $("#fName").value=S.name;$("#fTeacher").value=S.teacher;
