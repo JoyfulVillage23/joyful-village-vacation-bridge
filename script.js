@@ -124,7 +124,7 @@ var LEVELS={
    goals:["Listen to a song that has adjectives (big, small, fast, slow, etc.) in the lyrics, write it down and show it in class;","Look around and find 3 objects that you don’t know the name in English and research their names;","Record a video about your routine or do a Get Ready With Me;","Look around and name as many objects in English as you can in 1 minute, see if you can name more on the second try;","Go for a walk, take 3 photos of numbers on signs, clocks, or other places, then, write the numbers down in full;","Play mimics with your family using a specific vocabulary you learned at Village. Example: actions, nature elements, etc;","Make a list with the presents that you got for Christmas;","Teach your mom/dad 3 words they don’t know in English;","Write a note with 3 questions for your future self in English; 30 days later… Answer your past self’s questions!"],
    rel:["Watch a movie in English with your family;","Have a dance party with people you like;","Teach someone how to play a game you’ve learned at Village;","Write a message to a Village friend asking “How was your week?”, then, answer with an audio about your own!","Cook something using a recipe in English;","Ask “How can I help you today?” to someone in your house;","Say “Thank you for being here” to someone important to you;","Ask “Good morning, what did you dream about?” to 2 people;","Count how many things written in English you can find during the day and take pictures of them, then write them down and send them to a Village Friend, and see who has more items;","Call a Village friend and invite them to play an online game whilst doing the “Stay in English” Challenge for 15 minutes!"]
   }},
- "advanced":{name:"Wolves 4 & Advanced",age:"Advanced",blurb:"Desafios de tradução, escrita e criação para alunos avançados.",
+ "advanced":{name:"Wolves 4 & Advanced",age:"",blurb:"Desafios de tradução, escrita e criação para alunos avançados.",
   res:[["Embrace Your Mistakes","video"],["Think 1","playlist"],["Think 3","playlist"]],
   lists:{
    songs:["Translate a Brazilian song from Portuguese to English and show it in class;","Learn the lyrics of a song in English that you like;","Have a Karaoke session in English;","Listen to a song in English and write down as many new words as you can;","Make a list/playlist of your favorite songs in English;","Translate the Village Song (“Some people like presents…”) to someone in your family and explain it;","Watch a concert of your favorite artist in English;","Pick a song, then, look for the top 3 most repeated words;","With your family or friends, play songs from movies and see who can guess the correct movie the most times;","Use your creativity, let’s see if YOU can create a new village song!"],
@@ -1734,6 +1734,10 @@ function renderRes(){
 }
 function platformOf(wz){return wz&&wz.u&&wz.u.indexOf("wordwall.net")>-1?"Wordwall":(wz&&wz.u&&(wz.u.indexOf("youtu.be")>-1||wz.u.indexOf("youtube.com")>-1)?"YouTube":"Wizer.me")}
 function renderMaterials(){
+  var s3=$("#step3");
+  if(s3)s3.textContent=(level==="cubbies")
+    ?"Toque no dia, abra a história obrigatória (Mabi Tales / YouTube) e conclua (cada vídeo vale por 2 dias seguidos);"
+    :"Toque no dia, abra a atividade obrigatória (Wordwall ou Wizer.me) e conclua;";
   var t=$("#matTitle"),l=$("#matList");if(!t||!l)return;
   if(level==="cubbies"){
     t.textContent="Como funciona o Cubbies";
@@ -1932,7 +1936,7 @@ function openDay(key){
     var old=btn.textContent;btn.disabled=true;btn.textContent="Analisando…";
     box.hidden=false;box.classList.remove("err");box.textContent="Lendo seu texto e preparando dicas…";
     post({action:"ai_feedback",level:level,prompt:promptText,text:txt})
-      .then(function(j){box.classList.remove("err");box.textContent=j.feedback||"Sem resposta."})
+      .then(function(j){box.classList.remove("err");var fb=esc(j.feedback||"Sem resposta.").replace(/^\s*[\*\-]\s+/gm,"• ").replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*([^\*\n]+?)\*/g,"<em>$1</em>");box.innerHTML=fb;})
       .catch(function(e){box.classList.add("err");box.textContent=e.message||"Erro ao pedir feedback."})
       .then(function(){btn.disabled=false;btn.textContent=old});
   }
@@ -1945,7 +1949,7 @@ function openDay(key){
     });
   });
   sync();
-  if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}}
+  if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}}dlg.scrollTop=0;
 }
 
 $("#dlg").addEventListener("click",function(e){if(e.target===this)this.close()});
