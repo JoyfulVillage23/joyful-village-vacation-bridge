@@ -1732,7 +1732,7 @@ function renderRes(){
       :'<div class="rcard soon">'+inner+'<span>Link em breve</span></div>';
   }).join("");
 }
-function platformOf(wz){return wz&&wz.u&&wz.u.indexOf("wordwall.net")>-1?"Wordwall":(wz&&wz.u&&(wz.u.indexOf("youtu.be")>-1||wz.u.indexOf("youtube.com")>-1)?"YouTube":"Wizer.me")}
+function platformOf(wz){return wz&&wz.u&&wz.u.indexOf("wordwall.net")>-1?"Wordwall":(wz&&wz.u&&(wz.u.indexOf("youtu.be")>-1||wz.u.indexOf("youtube.com")>-1)?"YouTube":(wz&&wz.u&&(wz.u.indexOf("share.gemini.google")>-1||wz.u.indexOf("gemini.google.com")>-1)?"Gemini":"Wizer.me"))}
 function renderMaterials(){
   var s3=$("#step3");
   if(s3)s3.textContent=(level==="cubbies")
