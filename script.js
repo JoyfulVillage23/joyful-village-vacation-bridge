@@ -914,10 +914,10 @@ var WIZER_BY_LEVEL = {
   },
   "wolf-cubs-2": {
     "12-23": {
-      "g": "Sight words",
-      "t": "2nd grade sight words",
-      "u": "https://wordwall.net/resource/118743953/hadley-2nd-grade-sight-words",
-      "d": "Practice five words from the worksheet."
+      "g": "Existence & Possession",
+      "t": "There Is / There Are vs. Have / Has",
+      "u": "https://share.gemini.google/I8F6c50xdpWk",
+      "d": "Complete the 10-question quiz comparing There is/are and Have/Has."
     },
     "12-24": {
       "g": "Compound words",
@@ -1156,9 +1156,9 @@ var WIZER_BY_LEVEL = {
   },
   "wolves": {
     "12-23": {
-      "t": "There is/There are",
-      "g": "Existence (There is/are)",
-      "u": "https://wordwall.net/resource/104156713/ingl%C3%A9s/there-is-there-are-quiz"
+      "t": "There Is / There Are vs. Have / Has",
+      "g": "Existence & Possession (There is/are vs. Have/Has)",
+      "u": "https://share.gemini.google/I8F6c50xdpWk"
     },
     "12-24": {
       "t": "Present Simple he/she/it +s",
@@ -1358,9 +1358,9 @@ var WIZER_BY_LEVEL = {
   },
   "advanced": {
     "12-23": {
-      "t": "WAS / WERE - SIMPLE PAST",
-      "g": "Simple Past (was/were)",
-      "u": "https://wordwall.net/resource/117969074/was-were-quiz-simple-past"
+      "t": "There Is / There Are vs. Have / Has",
+      "g": "Existence & Possession (There is/are vs. Have/Has)",
+      "u": "https://share.gemini.google/I8F6c50xdpWk"
     },
     "12-24": {
       "t": "IN ON AT",
