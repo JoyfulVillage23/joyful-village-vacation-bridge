@@ -1375,7 +1375,7 @@ var WIZER_BY_LEVEL = {
     "12-26": {
       "t": "More School? Persuasive Writing Practice",
       "g": "6-Step Argument (Persuasion)",
-      "u": "https://app.wizer.me/learn/E1H373"
+      "u": "https://app.wizer.me/worksheets/IIAF9P-more-school-persuasive-writing-practice"
     },
     "12-27": {
       "t": "Past Simple (Affirmative / Negative / Questions)",
@@ -1425,7 +1425,7 @@ var WIZER_BY_LEVEL = {
     "1-5": {
       "t": "Pros and cons of using mobile phones",
       "g": "6-Step Argument (Claims & Counterargument)",
-      "u": "https://app.wizer.me/learn/WUIQOS"
+      "u": "https://app.wizer.me/worksheets/P65AVX-pros-and-cons-of-using-mobile-phones-speaking-listening-writing"
     },
     "1-6": {
       "t": "Simple Past (Regular Verbs) - affirmative and negative",
@@ -1460,7 +1460,7 @@ var WIZER_BY_LEVEL = {
     "1-12": {
       "t": "Debate: Should Instagram Get Rid of Likes?",
       "g": "6-Step Argument (Debate)",
-      "u": "https://app.wizer.me/learn/4RB9ZK"
+      "u": "https://app.wizer.me/worksheets/V14GPE-debate-should-instagram-get-rid-of-likes"
     },
     "1-13": {
       "t": "Irregular verbs intermediate",
@@ -1485,7 +1485,7 @@ var WIZER_BY_LEVEL = {
     "1-17": {
       "t": "Opinion Writing Prompt",
       "g": "6-Step Argument (Opinion Essays)",
-      "u": "https://app.wizer.me/learn/THBDGO"
+      "u": "https://app.wizer.me/worksheets/EDCNLG-opinion-writing-prompt"
     },
     "1-18": {
       "t": "Second conditional (Unjumble)",
@@ -1520,7 +1520,7 @@ var WIZER_BY_LEVEL = {
     "1-24": {
       "t": "R.A.C.E. Pre-Assessment",
       "g": "6-Step Argument (Essay & Linking)",
-      "u": "https://app.wizer.me/learn/1Q5120"
+      "u": "https://app.wizer.me/worksheets/F0OIBS-r.a.c.e.-pre-assessment"
     },
     "1-25": {
       "t": "Irregular verbs (forgive-lie)",
@@ -1555,7 +1555,7 @@ var WIZER_BY_LEVEL = {
     "1-31": {
       "t": "Reading Comprehension (6th grade)",
       "g": "Comprehensive Past & Reading Review",
-      "u": "https://app.wizer.me/learn/RI6LJ0"
+      "u": "https://app.wizer.me/worksheets/8FP206-reading-comprehension-6th-grade"
     }
   }
 };
